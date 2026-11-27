@@ -9,17 +9,20 @@
  *
  *   npm run release:prepare [-- --dry-run] [-- --commit]
  *       Run on a release branch cut from develop. Replaces every planned page with
- *       the "Planned update" placeholder, deletes figures used only by planned pages,
+ *       the "Planned update" placeholder, deletes figures used only by planned pages
+ *       and figures that no published page refers to, and German originals replaced by an
+ *       -ro copy (except paths under "keep"),
  *       deletes the paths listed under "exclude", removes Jira keys from the change
  *       notes, and runs verify. Refuses to run on develop,
  *       main or main_upstream. A release branch is never merged back.
  *
  *   npm run release:verify [-- --base <ref>]
  *       Release check: fails if an excluded path is still present, if a file refers
- *       to one, or if a Jira key is left in a tracked file.
- *       Leak check: fails if distinctive text of a planned page (as it is on --base,
+ *       to one, if a Jira key is left in a tracked file, or if a figure that no
+ *       published page refers to is left (except paths under "keep").
+ *       Leak check: fails if distinctive text of a planned or excluded page (as it is on --base,
  *       default develop) is still in the source tree or in build/, or if a PlantUML
- *       diagram rendered only for a planned page is still in static/generated/ or build/.
+ *       diagram rendered only for a planned or excluded page is still in static/generated/ or build/.
  *       Markup is reduced to plain text on both sides, so rendered HTML is matched too.
  */
 const fs = require("node:fs");
@@ -65,11 +68,12 @@ function stripYamlComment(line) {
     return line;
 }
 
-// Page entries ("<path>: true|false"), then the "exclude" list (- <path>). A quoted value follows
-// JSON string syntax.
+// Page entries ("<path>: true|false"), then the "exclude" and "keep" lists (- <path>). A quoted value
+// follows JSON string syntax.
 function loadManifest() {
     const entries = new Map();
     const exclude = [];
+    const keep = [];
     let section = null;
     fs.readFileSync(MANIFEST, "utf8").split(/\r?\n/).forEach((line, i) => {
         const where = `release-manifest.yml line ${i + 1}`;
@@ -80,7 +84,7 @@ function loadManifest() {
             try { return JSON.parse(s); } catch { return fail(`${where}: invalid quoted string ${s}`); }
         };
         if (!/^\s/.test(text)) {
-            const head = text.match(/^(exclude):$/);
+            const head = text.match(/^(exclude|keep):$/);
             section = head ? head[1] : null;
             if (head) return;
             const m = text.match(/^(.+?):\s*(true|false)$/);
@@ -89,18 +93,20 @@ function loadManifest() {
             return;
         }
         const item = text.trim();
-        if (section === "exclude") {
+        if (section === "exclude" || section === "keep") {
             const m = item.match(/^-\s+(.+)$/);
             if (!m) fail(`${where}: expected "- <path>", got "${line}"`);
-            exclude.push(value(m[1]));
+            (section === "exclude" ? exclude : keep).push(value(m[1]));
         } else {
             fail(`${where}: unexpected indented line "${line}"`);
         }
     });
-    return { entries, exclude };
+    return { entries, exclude, keep };
 }
 
 const isExcluded = (manifest, file) => manifest.exclude.some((p) => (p.endsWith("/") ? file.startsWith(p) : file === p));
+// "keep" paths are relative to architecture-proposal/, like the page entries.
+const isKept = (manifest, file) => manifest.keep.some((p) => (p.endsWith("/") ? file.startsWith(p) : file === p));
 
 function resolveFlag(entries, file) {
     if (ALWAYS_PUBLISHED.has(file)) return true;
@@ -119,7 +125,8 @@ function fail(message) {
 
 function pages(manifest = loadManifest()) {
     const { entries } = manifest;
-    const files = markdownFiles().sort();
+    // Pages below an excluded path are deleted on the release branch: neither published nor planned.
+    const files = markdownFiles().filter((f) => !isExcluded(manifest, `architecture-proposal/${f}`)).sort();
     const flags = new Map(files.map((f) => [f, resolveFlag(entries, f)]));
     // Unlisted pages are not in the menu; they need no entry and are published unless listed as false.
     const unlisted = files.filter((f) => flags.get(f) === undefined && /^unlisted:\s*true\s*$/m.test(splitFrontMatter(read(f)).front || ""));
@@ -273,10 +280,8 @@ function report(argv) {
             const at = text.split(/\r?\n/).flatMap((l, i) => (re.test(l) ? [i + 1] : []));
             if (at.length) found.push(`${label} x${at.length} (l.${at.slice(0, 5).join(", ")}${at.length > 5 ? ", ..." : ""})`);
         }
-        if (!f.startsWith("content/archive/")) {
-            const at = text.split(/\r?\n/).flatMap((l, i) => (GERMAN.test(l) ? [i + 1] : []));
-            if (at.length) found.push(`German wording x${at.length} (l.${at.slice(0, 5).join(", ")}${at.length > 5 ? ", ..." : ""})`);
-        }
+        const german = text.split(/\r?\n/).flatMap((l, i) => (GERMAN.test(l) ? [i + 1] : []));
+        if (german.length) found.push(`German wording x${german.length} (l.${german.slice(0, 5).join(", ")}${german.length > 5 ? ", ..." : ""})`);
         if (found.length) warnings.push(`${f}: ${found.join("; ")}`);
         for (const { abs, anchor } of localRefs(f, text)) {
             if (anchor && flags.get(rel(abs)) === false) warnings.push(`${f}: links to ${rel(abs)}#${anchor}, a planned page (anchor will not exist)`);
@@ -362,13 +367,31 @@ function verify(argv, offPages) {
         console.error("Run npm run release:prepare on the release branch, or fix the listed lines by hand.");
         process.exit(1);
     }
-    console.log(`Release check passed: ${manifest.exclude.length} excluded path(s) absent and not referred to; no Jira keys.`);
-
     const info = pages(manifest);
+    const orphans = unusedAssets(manifest, publishedRefs(info));
+    if (orphans.length) {
+        console.error(`Release check FAILED: ${orphans.length} figure file(s) that no published page refers to:`);
+        for (const p of orphans.slice(0, 30)) console.error(`  - ${rel(p)}`);
+        if (orphans.length > 30) console.error(`  ... and ${orphans.length - 30} more`);
+        console.error('Run npm run release:prepare on the release branch, delete them by hand, or list them under "keep" in release-manifest.yml.');
+        process.exit(1);
+    }
+    console.log(`Release check passed: ${manifest.exclude.length} excluded path(s) absent and not referred to; no Jira keys; no unused figures.`);
+
     const off = offPages || planned(info);
     const baseIdx = argv.indexOf("--base");
     const base = baseIdx >= 0 ? argv[baseIdx + 1] : "develop";
-    if (!off.length) return console.log("Leak check: no planned pages.");
+    // Markdown pages below an excluded path no longer exist here; read them from the base ref.
+    let excludedPages = [];
+    try {
+        excludedPages = git("ls-tree", "-r", "--name-only", base, "--", "architecture-proposal")
+            .split(/\r?\n/).filter((f) => f.endsWith(".md") && isExcluded(manifest, f));
+    } catch { fail(`cannot list files on ${base}; pass --base <ref>`); }
+    const sources = [
+        ...off.map((f) => ({ name: f, ref: `architecture-proposal/${f}` })),
+        ...excludedPages.map((f) => ({ name: f.replace(/^architecture-proposal\//, ""), ref: f })),
+    ];
+    if (!sources.length) return console.log("Leak check: no planned or excluded pages.");
 
     const published = info.files.filter((f) => info.flags.get(f));
     const publishedText = plain(published.map((f) => stripComments(read(f))).join("\n"), true);
@@ -376,13 +399,13 @@ function verify(argv, offPages) {
     const placeholderText = plain(PLACEHOLDER, true);
     const needles = new Map();
     const svgs = new Map();
-    for (const f of off) {
+    for (const { name, ref } of sources) {
         let original;
-        try { original = git("show", `${base}:architecture-proposal/${f}`); } catch { fail(`cannot read ${f} on ${base}; pass --base <ref>`); }
+        try { original = git("show", `${base}:${ref}`); } catch { fail(`cannot read ${name} on ${base}; pass --base <ref>`); }
         for (const l of distinctiveLines(original)) {
-            if (!publishedText.includes(l) && !placeholderText.includes(l)) needles.set(l, f);
+            if (!publishedText.includes(l) && !placeholderText.includes(l)) needles.set(l, name);
         }
-        for (const svg of plantumlSvgs(original)) if (!publishedSvgs.has(svg)) svgs.set(svg, f);
+        for (const svg of plantumlSvgs(original)) if (!publishedSvgs.has(svg)) svgs.set(svg, name);
     }
 
     const hits = new Map();
@@ -402,7 +425,7 @@ function verify(argv, offPages) {
         for (const [svg, page] of svgs) {
             const file = path.join(dir, svg);
             if (!fs.existsSync(file)) continue;
-            hits.set(`${path.relative(ROOT, file)} <- ${page}`, { count: 0, sample: "PlantUML diagram rendered only for the planned page" });
+            hits.set(`${path.relative(ROOT, file)} <- ${page}`, { count: 0, sample: "PlantUML diagram rendered only for the planned or excluded page" });
             staleSvgs += 1;
         }
     }
@@ -410,7 +433,7 @@ function verify(argv, offPages) {
     const hasBuild = fs.existsSync(BUILD);
     const buildNote = hasBuild ? "source and build/" : "source only (run npm run build to include build/)";
     if (hits.size) {
-        console.error(`Leak check FAILED: content of planned pages found in ${hits.size} file(s) (${buildNote}):`);
+        console.error(`Leak check FAILED: content of planned or excluded pages found in ${hits.size} file(s) (${buildNote}):`);
         for (const [key, h] of [...hits].slice(0, 30)) {
             const lineCount = h.count ? `${h.count} line(s), e.g. ` : "";
             console.error(`  - ${key}: ${lineCount}${h.sample}`);
@@ -420,7 +443,7 @@ function verify(argv, offPages) {
         if (hasBuild) console.error("If only build/ is listed, it is stale: run npm run build and verify again.");
         process.exit(1);
     }
-    console.log(`Leak check passed: ${needles.size} distinctive lines and ${svgs.size} PlantUML diagram(s) of ${off.length} planned page(s) not found in ${buildNote}.`);
+    console.log(`Leak check passed: ${needles.size} distinctive lines and ${svgs.size} PlantUML diagram(s) of ${off.length} planned and ${excludedPages.length} excluded page(s) not found in ${buildNote}.`);
 }
 
 // ---------------------------------------------------------------- prepare
@@ -439,6 +462,44 @@ const stem = (p) => {
 // editable sources (e.g. "X.excalidraw.svg", "X-ro.excalidraw.svg", "X-ro.excalidraw").
 const figure = (p) => path.join(path.dirname(p), stem(p));
 
+function assetFiles(dir = DOCS) {
+    return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) return assetFiles(p);
+        return ASSET_EXT.test(e.name) ? [p] : [];
+    });
+}
+
+// Files that published pages link to, as absolute paths.
+function publishedRefs(info) {
+    const used = new Set();
+    for (const f of info.files) {
+        if (info.flags.get(f)) for (const r of localRefs(f, read(f))) used.add(r.abs);
+    }
+    return used;
+}
+
+const isRoFile = (p) => {
+    let name = path.basename(p);
+    while (ASSET_EXT.test(name)) name = name.replace(ASSET_EXT, "");
+    return name.endsWith("-ro");
+};
+
+// Figure files to delete, except paths under "keep":
+// - every file of a figure that no published page refers to;
+// - in a figure that is used, the German original that no page refers to, once an -ro copy exists
+//   (the -ro copy and its editable source stay).
+function unusedAssets(manifest, used) {
+    const all = assetFiles();
+    const kept = new Set([...used].filter((p) => ASSET_EXT.test(p)).map(figure));
+    const hasRo = new Set(all.filter(isRoFile).map(figure));
+    return all.filter((p) => {
+        if (isKept(manifest, rel(p))) return false;
+        if (!kept.has(figure(p))) return true;
+        return hasRo.has(figure(p)) && !isRoFile(p) && !used.has(p);
+    });
+}
+
 function prepare(argv) {
     const dry = argv.includes("--dry-run");
     const manifest = loadManifest();
@@ -450,10 +511,7 @@ function prepare(argv) {
     if (branch === "HEAD" || PROTECTED_BRANCHES.has(branch)) fail(`run this on a release branch cut from develop, not on "${branch}"`);
 
     const originals = new Map(off.map((f) => [f, read(f)]));
-    const stillReferenced = new Set();
-    for (const f of info.files) {
-        if (info.flags.get(f)) for (const r of localRefs(f, read(f))) stillReferenced.add(r.abs);
-    }
+    const stillReferenced = publishedRefs(info);
     // A figure is kept whole while a published page uses any of its files, so the editable source of
     // an -ro copy survives even though no page links to it.
     const keptFigures = new Set([...stillReferenced].filter((p) => ASSET_EXT.test(p)).map(figure));
@@ -467,6 +525,10 @@ function prepare(argv) {
             }
         }
     }
+
+    // Figures that no published page refers to, also those that no planned page refers to either.
+    const unreferenced = new Set(unusedAssets(manifest, stillReferenced).filter((p) => !deletions.has(p)));
+    unreferenced.forEach((p) => deletions.add(p));
 
     // Everything that can fail is computed before the first file is changed.
     // New file contents, keyed by repository-relative path.
@@ -492,8 +554,8 @@ function prepare(argv) {
     console.log(`${prefix}Planned pages (${off.length}):`);
     off.forEach((f) => console.log(`  ${f}`));
     if (deletions.size) {
-        console.log(`Figures only used by planned pages (${deletions.size}):`);
-        deletions.forEach((p) => console.log(`  ${rel(p)}`));
+        console.log(`Figures deleted (${deletions.size}; ${unreferenced.size} used by no page):`);
+        deletions.forEach((p) => console.log(`  ${rel(p)}${unreferenced.has(p) ? "  (used by no page)" : ""}`));
     }
     console.log(`Excluded paths deleted (${excluded.length}): ${excluded.join(", ") || "none"}`);
     console.log(`Jira keys removed in ${keyFiles.length} file(s)`);
@@ -518,7 +580,7 @@ function prepare(argv) {
         const pageList = off.map((f) => "- " + f).join("\n");
         git("commit", "-m", "docs(ro): prepare release branch",
             "-m", `Pages replaced by the planned-update placeholder (${off.length}):\n${pageList || "- none"}`,
-            "-m", `Deleted: ${excluded.join(", ") || "none"}\nJira keys removed in ${keyFiles.length} file(s)`);
+            "-m", `Deleted: ${excluded.join(", ") || "none"}\nFigures deleted: ${deletions.size} (${unreferenced.size} used by no page)\nJira keys removed in ${keyFiles.length} file(s)`);
         console.log("Committed.");
     } else {
         console.log("Done. Review the changes, then run lint and build, and commit (or re-run with --commit).");

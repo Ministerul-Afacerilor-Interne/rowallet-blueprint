@@ -1,8 +1,10 @@
 # Release manifest. true = published, false = replaced by a "Planned update" placeholder
 # when a release branch is prepared (npm run release:prepare). index.md is always published.
 # Paths are relative to architecture-proposal/. An entry ending in "/" covers everything below
-# that folder; a more specific entry wins. Every page must be listed.
+# that folder; a more specific entry wins. Every page must be listed, except pages below an
+# excluded path: they are neither published nor planned.
 # The "exclude" list at the end applies to the whole repository.
+# The "keep" list names figure files and folders that stay although no published page refers to them.
 
 # Top level
 how-to-read-the-blueprint.md: true
@@ -16,10 +18,10 @@ content/ecosystem-vision-and-fundamentals/EUDI-value-proposition.md: true
 content/ecosystem-vision-and-fundamentals/governance-and-operation-model.md: true
 
 # Ecosystem Concepts
-content/ecosystem-concepts/index.md: false
-content/ecosystem-concepts/introduction-and-goals.md: false
-content/ecosystem-concepts/constraints-and-decisions.md: false
-content/ecosystem-concepts/building-block-view.md: false
+content/ecosystem-concepts/index.md: true
+content/ecosystem-concepts/introduction-and-goals.md: true
+content/ecosystem-concepts/constraints-and-decisions.md: true
+content/ecosystem-concepts/building-block-view.md: true
 content/ecosystem-concepts/deployment-view.md: false
 content/ecosystem-concepts/crosscutting-concepts/privacy-requirements.md: false
 content/ecosystem-concepts/crosscutting-concepts/security-requirements.md: false
@@ -36,7 +38,6 @@ content/ecosystem-concepts/trust/pki-and-trust-anchor.md: false
 content/ecosystem-concepts/trust/national-trust-list.md: false
 
 # Features
-content/features/PID/ro-pid-rulebook.md: false
 content/features/PID/design-decisions.md: false
 content/features/PID/runtime-views.md: false
 content/features/EAA/index.md: false
@@ -47,11 +48,8 @@ content/features/EAA/EAA-Issuance-OpenID4VC.md: false
 content/features/EAA/EAA-Presentation-OpenID4VC.md: false
 
 # Upcoming Features
-content/upcoming-features/index.md: false
+content/upcoming-features/index.md: true
 content/upcoming-features/qes/index.md: false
-
-# Archive (German-historical): one entry covers the whole folder
-content/archive/: false
 
 # Files and folders deleted on the release branch: internal, or not needed by the public version.
 # Paths are relative to the repository root; a folder ends in "/".
@@ -66,4 +64,7 @@ exclude:
   - .releaserc.json     # internal release pipeline; refers to CHANGELOG.md
   - cog.toml            # internal changelog tooling; refers to CHANGELOG.md
   - architecture-proposal/content/features/PID/german-pid-rulebook.md  # headings-only stub, not in the menu, German wording
+  - architecture-proposal/content/archive/  # German-historical archive; not published, kept on develop to avoid merge conflicts with German releases
 # Published files must not refer to an excluded path; release:verify fails if one does.
+keep:
+  - iso_specs/  # reference PDFs; no page links to them

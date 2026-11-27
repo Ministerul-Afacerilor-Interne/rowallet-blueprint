@@ -1,8 +1,8 @@
 ---
 format: md
 ---
-<!-- RO modification: Ecosystem Architecture -->
-# Ecosystem Architecture
+<!-- RO modification: RO Wallet Ecosystem Architecture -->
+# RO Wallet Ecosystem Architecture
 
 <!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
 

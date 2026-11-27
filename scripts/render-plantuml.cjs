@@ -49,12 +49,7 @@ async function main() {
         "generated",
         "plantuml",
     );
-    // No diagram on the page set (e.g. a release branch): the folder may not exist.
-    const existing = await fs.promises.readdir(assetDirectory).catch((error) => {
-        if (error.code === "ENOENT") return [];
-        throw error;
-    });
-    for (const filename of existing) {
+    for (const filename of await fs.promises.readdir(assetDirectory)) {
         if (filename.endsWith(".svg") && !expectedAssets.has(filename)) {
             await fs.promises.unlink(path.join(assetDirectory, filename));
         }

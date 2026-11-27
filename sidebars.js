@@ -131,10 +131,12 @@ module.exports = {
                     type: "category",
                     label: "PID",
                     items: [
-                        doc(
-                            "content/features/PID/ro-pid-rulebook",
-                            "Romanian PID Rulebook",
-                        ),
+                        // RO modification: the menu item opens the PID Rulebook GitHub repository directly.
+                        {
+                            type: "link",
+                            label: "Romanian PID Rulebook",
+                            href: "https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid",
+                        },
                         doc(
                             "content/features/PID/design-decisions",
                             "Design Decisions",
@@ -185,86 +187,7 @@ module.exports = {
                 ),
             ],
         },
-        // RO modification: the Archive category is hidden because the archive is not published.
-        // TODO: restore the category below once the archive is released.
-        /*
-        {
-            type: "category",
-            label: "Archive",
-            link: { type: "doc", id: "content/archive/index" },
-            items: [
-                doc(
-                    "content/archive/EUDI-link-governance",
-                    "EUDI Link Governance",
-                ),
-                doc(
-                    "content/archive/disclosure-policies/index",
-                    "EAA Disclosure Policies",
-                ),
-                {
-                    type: "category",
-                    label: "PID Issuance and Presentation Overview",
-                    link: {
-                        type: "doc",
-                        id: "content/archive/pid-issuance-and-presentation/index",
-                    },
-                    items: [
-                        doc(
-                            "content/archive/flows/PID-IssuerSigned",
-                            "Signed Credential with Secure Element (Option C)",
-                        ),
-                        doc(
-                            "content/archive/flows/PID-IssuerSigned-eIDcard",
-                            "Signed Credential with eID Card (Option C'')",
-                        ),
-                        doc(
-                            "content/archive/flows/PID-AuthenticatedChannel-secureElement",
-                            "Authenticated Channel with Secure Element (Option D)",
-                        ),
-                        doc(
-                            "content/archive/flows/PID-AuthenticatedChannel-cloud",
-                            "Authenticated Channel with Cloud Support (Option B')",
-                        ),
-                        doc(
-                            "content/archive/flows/PID-AuthenticatedChannel-eIDcard",
-                            "Authenticated Channel with eID Card (Option B)",
-                        ),
-                        doc(
-                            "content/archive/flows/PID-AuthenticatedChannel-eIDcard-RESTAPI",
-                            "Authenticated Channel with eID Card REST API",
-                        ),
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "(Q)EAA Issuance and Presentation Overview",
-                    link: {
-                        type: "doc",
-                        id: "content/archive/qeaa-issuance-and-presentation/index",
-                    },
-                    items: [
-                        doc(
-                            "content/archive/flows/Presentation-During-Issuance",
-                            "Credential Presentation during Issuance Flow",
-                        ),
-                    ],
-                },
-                doc(
-                    "content/archive/combined-presentation/index",
-                    "Combined Presentation",
-                ),
-                doc(
-                    "content/archive/flows/Wallet-Attestation",
-                    "Wallet Attestation",
-                ),
-                doc(
-                    "content/archive/flows/OID4VC-with-WRP-attestations",
-                    "OID4VC Protocol Integration",
-                ),
-                doc("content/archive/pseudonym/index", "Pseudonyms"),
-            ],
-        },
-        */
+        // Removed in RO Wallet -- Archive category (German-historical flows and chapters); the archive is not published and its pages are deleted on the release branch
         doc("content/glossary", "Glossary"),
     ],
 };

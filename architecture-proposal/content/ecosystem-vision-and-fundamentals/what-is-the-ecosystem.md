@@ -201,6 +201,6 @@ The Romanian eID card (CEI, *Cartea Electronică de Identitate*) serves as the m
 
 The CEI is issued by the General Directorate for Persons' Record (DGEP), within the Ministry of Internal Affairs (MAI), and contains an electronic chip storing the holder's identity data and two digital certificates: one for electronic authentication and one for electronic signing.
 
-The authentication certificate is used during the remote onboarding process for PID issuance, in accordance with requirement RO_PID_31 of the [Romanian PID Rulebook](../features/PID/ro-pid-rulebook.md), to authenticate the holder and support identity verification.
+The authentication certificate is used during the remote onboarding process for PID issuance, in accordance with requirement RO_PID_31 of the [Romanian PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid), to authenticate the holder and support identity verification.
 
 The CEI is not the authoritative source of PID attribute values. These attributes are retrieved from the National Register for Persons' Records (RNEP).

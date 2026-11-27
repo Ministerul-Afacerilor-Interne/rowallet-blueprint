@@ -18,7 +18,8 @@ Everything you need to understand the architecture, trust model, governance, and
 <strong>Ecosystem Concepts</strong>
 <span>Explore goals, constraints, building blocks, deployment concepts, security, privacy, and trust foundations.</span>
 </a>
-<a class="homepage-card" href="content/features/PID/ro-pid-rulebook/">
+<!-- RO modification: Landing page -- PID card links directly to the PID Rulebook GitHub repository -->
+<a class="homepage-card" href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid">
 <strong>PID</strong>
 <span>Read the Romanian PID Rulebook and the current design decisions and runtime views for PID issuance and presentation.</span>
 </a>
