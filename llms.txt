@@ -4,7 +4,7 @@
 
 Version: latest
 
-This file lists the main documentation pages for the RO Wallet Blueprint.
+This file lists the main documentation pages for the RO Wallet Blueprint.  
 
 ## Table of Contents
 
@@ -24,13 +24,13 @@ This file lists the main documentation pages for the RO Wallet Blueprint.
 - [Presentation during Issuance](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/archive/flows/Presentation-During-Issuance/): <!-- RO modification: Presentation during Issuance -->
 - [Wallet Attestation](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/archive/flows/Wallet-Attestation/): <!-- RO modification: Wallet Attestation -->
 - [Archive](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/archive/): <!-- RO modification: Archive -->
-- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/building-block-view/): <!-- RO modification: Ecosystem Architecture -->
-- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/): <!-- RO modification: Ecosystem Architecture -->
+- [RO Wallet Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/building-block-view/): RO Wallet Ecosystem Architecture
+- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/): <!-- RO modification: Constraints and Decisions -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/): <!-- RO modification: Ecosystem Architecture -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/security-requirements/): <!-- RO modification: Ecosystem Architecture -->
-- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/deployment-view/): <!-- RO modification: Ecosystem Architecture -->
-- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/): <!-- RO modification: Ecosystem Architecture -->
-- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/): <!-- RO modification: Ecosystem Architecture -->
+- [RO Wallet Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/deployment-view/): <!-- RO modification: RO Wallet Ecosystem Architecture -->
+- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/): Ecosystem Architecture
+- [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/): Ecosystem Architecture
 - [Trust in the RO Wallet Ecosystem](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/): <!-- RO modification: Trust in the RO Wallet Ecosystem -->
 - [Trust Management in the RO Wallet Ecosystem](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/): <!-- RO modification: Trust Management in the RO Wallet Ecosystem -->
 - [National RO Wallet Trust List Publication Procedure](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/national-trust-list/): <!-- RO modification: National RO Wallet Trust List Publication Procedure -->
@@ -57,7 +57,7 @@ This file lists the main documentation pages for the RO Wallet Blueprint.
 - [Romanian PID Rulebook](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/ro-pid-rulebook/): <!-- RO modification: Romanian PID Rulebook -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/): <!-- RO modification: Ecosystem Architecture -->
 - [Glossary](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/glossary/): <!-- RO modification: Glossary -->
-- [Upcoming Features](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/upcoming-features/): <!-- RO modification: Upcoming Features -->
+- [Upcoming Features](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/upcoming-features/): Upcoming Features
 - [Wallet Function: Qualified Electronic Signature (QES)](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/upcoming-features/qes/): <!-- RO modification: Wallet Function: Qualified Electronic Signature (QES) -->
 - [How to Read This Blueprint](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/how-to-read-the-blueprint/): <!-- RO modification: How to Read This Blueprint -->
 - [Blueprint for the RO Wallet Ecosystem in Romania](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/): <!-- RO modification: Landing page -->

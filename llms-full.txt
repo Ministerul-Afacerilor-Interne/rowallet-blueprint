@@ -214,29 +214,126 @@ This section will be completed and expanded in a future release.
 
 ---
 
-## Ecosystem Architecture
+## RO Wallet Ecosystem Architecture
 
-<!-- RO modification: Ecosystem Architecture -->
-# Ecosystem Architecture
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+<!-- RO modification: Building Block View -->
+## Building Block View
 
-**Planned update**
+### Global Context
 
-This section will be completed and expanded in a future release.
+```plantuml
+@startuml
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+!define GREY #CCCCCC
+!define LIGHTGREY #EEEEEE
+skinparam rectangle {
+  BackgroundColor WHITE
+  BorderColor BLACK
+}
+skinparam boxPadding 10
+skinparam ArrowColor GREY
+skinparam ArrowFontColor GREY
+rectangle "RO Wallet Ecosystem" as EUDI {
+  rectangle "Wallet Ecosystem" as WalletEcosystem GREY {
+    skinparam BackgroundColor WHITE
+  }
+}
+actor "RO Wallet User" as User LIGHTGREY
+rectangle "Relying Parties" as RPs LIGHTGREY
+rectangle "App Stores / OSs" as AppStores LIGHTGREY
+User -r[GREY,dashed]-> WalletEcosystem
+WalletEcosystem -d[GREY,dashed]-> AppStores
+RPs -l[GREY,dashed]-> WalletEcosystem
+@enduml
+```
+
+| Element | Description |
+| --- | --- |
+| `App Stores / OSs` | RO Wallet can be downloaded and installed from the Apple App Store or Google Play Store. The application supports both iOS and Android operating systems. |
+| `RO Wallet User` | Citizen using the RO Wallet application. |
+| `RO Wallet Ecosystem` | The ecosystem of entities, components, and interactions involved in the provision and use of the RO Wallet, as described in the following section. |
+| `Relying Parties` | A Relying Party (RP) is an entity — public or private — that interacts with RO Wallet to verify identity data or attributes for authentication, authorization, or service access. Both public and private Relying Parties must register and declare their intended use of RO Wallet data to ensure compliance with eIDAS and ecosystem rules. The ecosystem envisions multiple public, civic, and private Relying Parties. |
+
+### RO Wallet Ecosystem
+
+<!-- RO modification: Building Block View -- element "Registrar / EMP" (Ecosystem Operator with Ecosystem Management Portal) renamed to "WRP Registrar (STS)"; in Romania the Registrar is operated by STS -->
+```plantuml
+@startuml
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+!define GREY #CCCCCC
+!define LIGHTGREY #EEEEEE
+skinparam rectangle {
+  BackgroundColor WHITE
+  BorderColor BLACK
+}
+skinparam boxPadding 10
+skinparam ArrowColor GREY
+skinparam ArrowFontColor GREY
+rectangle "RO Wallet Ecosystem" as EUDI {
+  rectangle "WRP Registrar (STS)" as Registrar GREY {
+    skinparam BackgroundColor WHITE
+  }
+  rectangle "Access Certificate Provider (STS)" as ACP GREY {
+    skinparam BackgroundColor WHITE
+  }
+  rectangle "Wallet Unit" as Wallet GREY {
+    skinparam BackgroundColor WHITE
+  }
+  rectangle "Wallet Backend" as WB GREY {
+    skinparam BackgroundColor WHITE
+  }
+  rectangle "PID Provider (DGEP)" as PP GREY {
+    skinparam BackgroundColor WHITE
+  }
+}
+actor "RO Wallet User" as User LIGHTGREY
+rectangle "Relying Parties" as RPs LIGHTGREY
+rectangle "App Stores / OSs" as AppStores LIGHTGREY
+User -r[GREY,dashed]-> Wallet
+Registrar -r[GREY,dashed]-> ACP
+Wallet -r[GREY,dashed]-> PP
+Wallet <-d[GREY,dashed]-> WB
+Wallet <-u[GREY,dashed]-> Registrar
+RPs -d[GREY,dashed]-> Registrar
+WB -r[GREY,dashed]-> AppStores
+@enduml
+```
+
+| Element | Description |
+| --- | --- |
+| `WRP Registrar (STS)` | The Relying Party Registrar (WRP Registrar) is responsible for the registration, validation, and administration of Relying Parties interacting with RO Wallet.It ensures that participants declare their intended uses, comply with eIDAS requirements, and operate transparently to maintain trust and security. The RO Wallet Ecosystem envisions a single WRP Registrar.In Romania, the WRP Registrar is the Special Telecommunications Service (STS). |
+| `Wallet Unit` | RO Wallet application downloaded and installed by the Wallet User on their own compatible device. |
+| `Wallet Backend` | Backend component provided by the Wallet Provider. It verifies that the Wallet User has installed an authentic wallet application on a trusted device, issues Wallet Instance Attestations (WIAs) for valid Wallet Instances, securely manages the associated cryptographic keys through the Remote Wallet Secure Cryptographic Application (RWSCA), and maintains the revocation status of these instances. |
+| `Access Certificate Provider (STS)` | Provider of access certificates for central ecosystem components, including the PID Provider.In Romania, the Wallet Relying Party Access Certificate Provider is the Special Telecommunications Service (STS). |
+| `PID Provider (DGEP)` | A PID Provider is a trusted entity responsible for verifying the identity of the user in compliance with  Level of Assurance (LoA) high requirements, issuing a Person Identification Data (PID) credential to the RO Wallet, and making available, in a privacy-preserving manner, information that allows Relying Parties to verify the validity of the PID.The PID Provider ensures that person identification data - such as name and date of birth - is securely generated, validated, and made available to the wallet. The PID Provider is part of the core infrastructure of the RO Wallet Ecosystem. The current ecosystem foresees a single PID Provider.In Romania, the PID Provider is the General Directorate for Persons' Record (DGEP), within the Ministry of Internal Affairs (MAI). |
+| `App Stores / OSs` | RO Wallet can be downloaded and installed from the Apple App Store or Google Play Store. The application supports both iOS and Android operating systems. |
+| `RO Wallet User` | Citizen using the RO Wallet application. |
+| `Relying Parties` | A Relying Party (RP) is an entity - public or private - that interacts with RO Wallet to verify identity data or attributes for authentication, authorization, or service access. Both public and private Relying Parties must register and declare their intended use of RO Wallet data to ensure compliance with eIDAS and ecosystem rules. The ecosystem envisions multiple public, civic, and private Relying Parties. |
 
 ---
 
-## Ecosystem Architecture(Ecosystem-concepts)
+## Ecosystem Architecture
 
-<!-- RO modification: Ecosystem Architecture -->
+<!-- RO modification: Constraints and Decisions -->
+
 # Ecosystem Architecture
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Constraints and Decisions
 
-**Planned update**
+### Constraints
 
-This section will be completed and expanded in a future release.
+| Constraint  | Description                          |
+| ----------- | ------------------------------------ |
+| Compliance with eIDAS Regulation | The system architecture must comply with the Regulation (EU) [**910/2014**](https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng) ammended by [**2024/1183**](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng), which establishes a European framework for digital identity and trust services. This includes support for the European Digital Identity Wallet (EUDI Wallet), qualified electronic attestations of attributes (QEAA), and cross-border recognition of digital identities. The architecture must enable secure, privacy-preserving, and interoperable digital identity solutions in line with the technical, legal, and procedural requirements set out in eIDAS and its implementing acts.  |
+| Interoperability with the eIDAS Architecture and Reference Framework (ARF) | The system architecture should comply with the eIDAS Architectural Reference Framework (ARF) as defined by the European Union to ensure interoperability and mutual acceptance of electronic identification and trust services across Member States. |
+| Compliance with eIDAS Implementing Acts | The system architecture must adhere to the Implementing Acts adopted under Regulation (EU) 2024/1183 (eIDAS). These acts define binding technical and procedural specifications for components such as the European Digital Identity Wallet (EUDI Wallet), qualified electronic attestations of attributes (QEAA), trust service providers, and interoperability frameworks. The architecture must be designed to incorporate these requirements as they become applicable, ensuring legal compliance, interoperability, and alignment with the common European digital identity framework. |
 
 ---
 
@@ -266,42 +363,46 @@ This section will be completed and expanded in a future release.
 
 ---
 
+## RO Wallet Ecosystem Architecture(Ecosystem-concepts)
+
+<!-- RO modification: RO Wallet Ecosystem Architecture -->
+# RO Wallet Ecosystem Architecture
+
+<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+
+**Planned update**
+
+This section will be completed and expanded in a future release.
+
+---
+
+## Ecosystem Architecture(Ecosystem-concepts)
+
+
+<!-- RO modification: Ecosystem Architecture -->
+This chapter provides the normative definition of the ecosystem architecture for the RO Wallet Ecosystem. It reflects a multi-level approach, starting from the Implementing Acts, further specified by the ARF, and culminating in the national normative definition for Romania presented here.
+
+<!-- Removed in RO Wallet -- link to the German Open Online Consultations records on the decision process for Option C′; not applicable to the RO Wallet Ecosystem (no RO consultation record) -->
+
+---
+
 ## Ecosystem Architecture(4)
 
-<!-- RO modification: Ecosystem Architecture -->
-# Ecosystem Architecture
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+<!-- RO modification: Introduction and Goals -->
+## Introduction and Goals
 
-**Planned update**
+Infrastructure consists of components that are developed once and reused by multiple stakeholders.
 
-This section will be completed and expanded in a future release.
+### Stakeholders
 
----
-
-## Ecosystem Architecture(5)
-
-<!-- RO modification: Ecosystem Architecture -->
-# Ecosystem Architecture
-
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
-
-**Planned update**
-
-This section will be completed and expanded in a future release.
-
----
-
-## Ecosystem Architecture(6)
-
-<!-- RO modification: Ecosystem Architecture -->
-# Ecosystem Architecture
-
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
-
-**Planned update**
-
-This section will be completed and expanded in a future release.
+| Name | Function |
+| ---- | -------- |
+| Wallet Development Teams | Wallet development teams need information on what to develop and how to implement it. Therefore, they are particularly interested in the RO Wallet Ecosystem architecture. |
+| Technical writers | Technical writers can find the information needed to prepare technical documentation, such as onboarding guides. |
+| Other EU Member States | For getting information about the Romanian development process. |
+| Standardization Organizations | For getting deeper context information about the RO Wallet Ecosystem. |
+| Interested Public | For getting deeper information about the RO Wallet Ecosystem. |
 
 ---
 
@@ -1527,7 +1628,7 @@ The Romanian eID card (CEI, *Cartea Electronică de Identitate*) serves as the m
 
 The CEI is issued by the General Directorate for Persons' Record (DGEP), within the Ministry of Internal Affairs (MAI), and contains an electronic chip storing the holder's identity data and two digital certificates: one for electronic authentication and one for electronic signing.
 
-The authentication certificate is used during the remote onboarding process for PID issuance, in accordance with requirement RO_PID_31 of the [Romanian PID Rulebook](../features/PID/ro-pid-rulebook.md), to authenticate the holder and support identity verification.
+The authentication certificate is used during the remote onboarding process for PID issuance, in accordance with requirement RO_PID_31 of the [Romanian PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid), to authenticate the holder and support identity verification.
 
 The CEI is not the authoritative source of PID attribute values. These attributes are retrieved from the National Register for Persons' Records (RNEP).
 
@@ -1670,7 +1771,7 @@ This section will be completed and expanded in a future release.
 
 ---
 
-## Ecosystem Architecture(7)
+## Ecosystem Architecture(5)
 
 <!-- RO modification: Ecosystem Architecture -->
 # Ecosystem Architecture
@@ -1701,8 +1802,8 @@ This document uses the following terms and abbreviations:
 | **OAuth 2.0 Demonstrating Proof of Possession (DPoP):** | *DPoP binds a token to the client that requested it to protect against misuse.* | [DPoP](https://datatracker.ietf.org/doc/rfc9449/) |
 | **Electronic Attestation of Attributes (EAA):** | *‘Electronic Attestation of Attributes’ means an attestation in electronic form that allows the authentication of attributes.* | [eIDAS](https://www.europarl.europa.eu/doceo/document/TA-9-2024-0117_EN.html) Article 3 (44) |
 | **Elliptic-curve Diffie–Hellman (ECDH):** | *Elliptic-curve Diffie–Hellman (ECDH) is a key agreement protocol that allows two parties, each having an elliptic-curve public–private key pair, to establish a shared secret over an insecure channel. This shared secret may be directly used as a key, or to derive another key.* | [RFC6090](https://datatracker.ietf.org/doc/html/rfc6090) |
-| **Romanian electronic identity card (CEI):** | *Cartea electronică de identitate: the Romanian electronic identity card, issued by DGEP on the basis of RNEP. It contains an electronic chip holding the cardholder's identity data and two digital certificates issued by DGEP: one for authentication and one for electronic signing. The chip is used for PID enrolment; it is not a source of PID attribute values.* | [Romanian PID Rulebook](features/PID/ro-pid-rulebook.md) |
-| **eID Server (eID-Server):** | *Server operated by DGEP that receives data read from the Romanian electronic identity card (CEI) chip via NFC by the RO Wallet mobile application during PID enrolment and verifies the data against the records in the National Register of Persons (RNEP).* | [Romanian PID Rulebook](features/PID/ro-pid-rulebook.md) RO_PID_31 |
+| **Romanian electronic identity card (CEI):** | *Cartea electronică de identitate: the Romanian electronic identity card, issued by DGEP on the basis of RNEP. It contains an electronic chip holding the cardholder's identity data and two digital certificates issued by DGEP: one for authentication and one for electronic signing. The chip is used for PID enrolment; it is not a source of PID attribute values.* | [Romanian PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid) |
+| **eID Server (eID-Server):** | *Server operated by DGEP that receives data read from the Romanian electronic identity card (CEI) chip via NFC by the RO Wallet mobile application during PID enrolment and verifies the data against the records in the National Register of Persons (RNEP).* | [Romanian PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid) RO_PID_31 |
 | **eIDAS regulation (eIDAS):** | *Regulation of the European Parliament and of the Council amending Regulation (EU) No 910/2014 as regards establishing a framework for a European Digital Identity.* | [eIDAS](https://www.europarl.europa.eu/doceo/document/TA-9-2024-0117_EN.html) |
 | **European Digital Identity Wallet (EUDIW):** | *‘European Digital Identity Wallet’ means an electronic identification, which allows the user to securely store, manage and validate identity data and electronic attestations of attributes, to provide them to relying parties and to other users of European Digital Identity Wallets, and to sign by means of qualified electronic signatures or to seal by means of qualified electronic seals.* | [eIDAS](https://www.europarl.europa.eu/doceo/document/TA-9-2024-0117_EN.html) |
 | **(European Digital Identity) Wallet Provider (EUDIW Provider, Wallet Provider):** | *The obligation to provide an EUDIW arises from the eIDAS Regulation. The MS determines whether it provides the EUDIW itself, mandates the provider(s) or recognizes one or more Wallet Provider(s) by another organization.* | [eIDAS](https://www.europarl.europa.eu/doceo/document/TA-9-2024-0117_EN.html) |
@@ -1743,7 +1844,7 @@ This document uses the following terms and abbreviations:
 | **Mobile Device Vulnerability Management (MDVM):** | *Wallet Provider service that verifies platform attestation, device class and known vulnerabilities and issues time-limited MDVM tokens bound to the possession key of the Wallet Instance.* | |
 | **Remote Wallet Secure Cryptographic Application (RWSCA):** | *Wallet Provider service that lets an authenticated Wallet Instance use keys held in a Hardware Security Module (Remote WSCD); requires a possession factor and a PIN knowledge factor.* | |
 | **Wallet Provider Backend (WPB):** | *Wallet Provider service that manages Wallet Instance accounts and issues Wallet Instance Attestations (WIA), including revocation and purge handling.* | |
-| **Romanian National Register of Persons (RNEP):** | *Registrul Național de Evidență a Persoanelor, the authoritative source of the PID attribute values.* | [Romanian PID Rulebook](features/PID/ro-pid-rulebook.md) |
+| **Romanian National Register of Persons (RNEP):** | *Registrul Național de Evidență a Persoanelor, the authoritative source of the PID attribute values.* | [Romanian PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid) |
 | **National Register of Wallet Relying Parties (RNBP):** | *The national register operated and administered by the Special Telecommunications Service (STS), which records entities participating in the RO Wallet Ecosystem, including the PID Provider, electronic attestation of attributes providers (EAA, QEAA and Pub-EAA), and public and private relying parties. The register supports the registration and verification of these entities within the RO Wallet Ecosystem.* | |
 | **Wallet-Relying Party (WRP):** | *wallet-relying party means a relying party that intends to rely upon wallet units for the provision of public or private services by means of digital interaction.* | [eIDAS](https://www.europarl.europa.eu/doceo/document/TA-9-2024-0117_EN.html) Article 5b |
 
@@ -1751,14 +1852,9 @@ This document uses the following terms and abbreviations:
 
 ## Upcoming Features
 
-<!-- RO modification: Upcoming Features -->
-# Upcoming Features
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
-
-**Planned update**
-
-This section will be completed and expanded in a future release.
+!!! info "Disclaimer"
+    The contents of this section are not relevant for the current development phase but will be important for further develpment phases.
 
 ---
 
@@ -1845,6 +1941,8 @@ Understand the purpose, actors, value proposition, standards, and operating mode
 
 Ecosystem Concepts
 Explore goals, constraints, building blocks, deployment concepts, security, privacy, and trust foundations.
+
+<!-- RO modification: Landing page -- PID card links directly to the PID Rulebook GitHub repository -->
 
 PID
 Read the Romanian PID Rulebook and the current design decisions and runtime views for PID issuance and presentation.
