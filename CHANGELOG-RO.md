@@ -3,6 +3,15 @@
 
 Changes of the RO Wallet Blueprint.
 
+## 1.2.0
+
+### Added
+
+- Privacy Requirements published, adapted to the RO Wallet.
+- Trust Management overview and Decision Guide published.
+- PID Design Decisions and PID Runtime Views published, aligned with the Romanian PID Rulebook and the RO Wallet architecture. The PID Runtime Views use the user-journey figures of the RO Wallet app.
+- Glossary entries "eID Client", "Identity PIN" and "ISO/IEC 18013-5 (mdoc)".
+
 ## 1.1.0
 
 ### Added

@@ -23,10 +23,10 @@ content/ecosystem-concepts/introduction-and-goals.md: true
 content/ecosystem-concepts/constraints-and-decisions.md: true
 content/ecosystem-concepts/building-block-view.md: true
 content/ecosystem-concepts/deployment-view.md: false
-content/ecosystem-concepts/crosscutting-concepts/privacy-requirements.md: false
+content/ecosystem-concepts/crosscutting-concepts/privacy-requirements.md: true
 content/ecosystem-concepts/crosscutting-concepts/security-requirements.md: false
-content/ecosystem-concepts/trust/index.md: false
-content/ecosystem-concepts/trust/decision-guide.md: false
+content/ecosystem-concepts/trust/index.md: true
+content/ecosystem-concepts/trust/decision-guide.md: true
 content/ecosystem-concepts/trust/trust-validation.md: false
 content/ecosystem-concepts/trust/trust_pid_issuance_presentation.md: false
 content/ecosystem-concepts/trust/trust_eaa_issuance_presentation.md: false
@@ -38,8 +38,8 @@ content/ecosystem-concepts/trust/pki-and-trust-anchor.md: false
 content/ecosystem-concepts/trust/national-trust-list.md: false
 
 # Features
-content/features/PID/design-decisions.md: false
-content/features/PID/runtime-views.md: false
+content/features/PID/design-decisions.md: true
+content/features/PID/runtime-views.md: true
 content/features/EAA/index.md: false
 content/features/EAA/credential-anatomy.md: false
 content/features/EAA/design-recommendations.md: false
