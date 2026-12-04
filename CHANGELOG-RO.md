@@ -3,6 +3,13 @@
 
 Changes of the RO Wallet Blueprint.
 
+## 1.3.0
+
+### Added
+
+- Deployment View published, adapted to the RO Wallet ecosystem.
+- Trust Validation Overview and Overasking Protection published, adapted to the RO Wallet.
+
 ## 1.2.0
 
 ### Added
