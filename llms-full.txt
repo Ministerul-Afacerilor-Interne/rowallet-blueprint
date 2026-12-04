@@ -462,14 +462,144 @@ This section will be completed and expanded in a future release.
 
 ## RO Wallet Ecosystem Architecture(Ecosystem-concepts)
 
-<!-- RO modification: RO Wallet Ecosystem Architecture -->
+<!-- RO modification: Deployment View -->
 # RO Wallet Ecosystem Architecture
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+<!-- RO modification: Deployment View -->
+## Deployment View
 
-**Planned update**
+<!-- RO modification: Deployment View -->
+This Deployment View describes the allocation of application and technology components to physical infrastructure within the RO Wallet Ecosystem. It provides a high-level overview of the deployment architecture, identifying the actors responsible for operating the various systems and the environments in which these systems are deployed.
 
-This section will be completed and expanded in a future release.
+The view maps the logical architecture to concrete technology elements, including hardware resources, deployed software components, and the interfaces between the participating actors.
+
+Its purpose is to illustrate how the ecosystem is deployed by explicitly linking software components to specific infrastructure elements, rather than presenting a purely hardware-agnostic solution. This approach helps identify the required interfaces, clarify responsibilities across organizational boundaries, and establish appropriate security controls and trust boundaries.
+
+<!-- RO modification: Deployment View -- node "Orchestrator" replaced by "WRP Registrar (STS)", as the Registrar is operated by STS; connection ⑦ removed; entity names adapted to reflect the Romanian RO Wallet ecosystem. -->
+```plantuml
+@startuml
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+!define GREY #CCCCCC
+!define LIGHTGREY #EEEEEE
+skinparam rectangle {
+  BackgroundColor WHITE
+  BorderColor BLACK
+}
+skinparam boxPadding 10
+skinparam ArrowColor GREY
+skinparam ArrowFontSize 18
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+
+node "eID Provider (DGEP)" as eIDProvider {
+  artifact  "Romanian eID (CEI)" <<secure>> as eID LIGHTGREY
+  component "eID Server" as eIDServer LIGHTGREY
+}
+
+node "User's Device" as UsersDevice {
+  component "User's RO Wallet Instance" as Wallet GREY
+}
+
+node "Trust Components" as TrustCom {
+  component "EU List of Trusted Lists" as TrustedLists GREY
+  component "QTSP" as QTSP
+  component "Authentic Sources" as AuthSource
+  component "Access Certificate Issuer (STS)" as ACs GREY
+  component "Registration Certificate Issuer (STS)" as RCs GREY
+}
+
+node "Wallet Provider (DGCTI)" as WalletProvider {
+  component "Wallet Backend" as WalletBackend GREY
+}
+
+node "WRP Registrar (STS)" as RegistrarSTS {
+  component "WRP Registrar" as Registrar GREY
+}
+
+node "EAA Provider" as EAAProvider {
+  component "EAA Issuing Service" as EAAIssuingService GREY
+}
+
+node "PID Provider (DGEP)" as PIDProvider {
+  component "PID Provider\nBackend" as PIDBackend GREY
+}
+
+node "Relying Party" as RelyingParty {
+  component "Auth Component" as VerificationComponent GREY
+}
+
+WalletProvider -[hidden]right- TrustCom
+
+WalletProvider <--> UsersDevice : ①
+UsersDevice <-left-> eIDProvider : ②
+UsersDevice <--> PIDProvider : ③
+PIDProvider --> eIDProvider : ④
+UsersDevice <--> RelyingParty: ⑤
+UsersDevice <--> EAAProvider: ⑥
+
+PIDProvider -left-> RegistrarSTS : ⑦
+EAAProvider --> RegistrarSTS : ⑦
+RelyingParty --> RegistrarSTS : ⑦
+
+legend right
+  <#GhostWhite,#GhostWhite>|        |= __Legend__ |
+  || Ecosystem Components|
+  || Not part of the Ecosystem|
+endlegend
+@enduml
+```
+<!-- RO modification: Entity names updated and their definitions reformulated to reflect the specific roles and responsibilities within the Romanian RO Wallet ecosystem. -->
+### Nodes
+
+| Nodes                         | Description                          |
+| ----------------------------- | ------------------------------------ |
+| `EAA Provider`                | Electronic Attestation of Attributes (EAA) Provider is an entity responsible for issuing Electronic Attestations of Attributes at the user’s request. EAAs allow users to prove specific attributes in a secure, standardized, and legally recognized way. For the purpose of this ecosystem illustration, this must be understood as QEAA, Pub-EAA or simple EAA provider.  |
+| `eID Provider (DGEP)` | The General Directorate for Persons' Records (DGEP), within the Ministry of Internal Affairs (MAI), is responsible for issuing the Romanian eID card (CEI, Cartea Electronică de Identitate), which serves as a means of electronic identification for PID issuance within the RO Wallet Ecosystem. |
+| `WRP Registrar (STS)`             | The Wallet-Relying Party Registrar (WRP Registrar) registers and validates the wallet-relying parties established in Romania, including providers of person identification data (PID) and of electronic attestations of attributes. Each wallet-relying party declares the services it offers or the data it will request from users' wallets, and why it needs that data (its intended use).The register is public and electronically sealed, so anyone, user or wallet, can check who is asking for data and whether the request matches what was registered. This keeps participants transparent and accountable under the eIDAS Regulation and Implementing Regulation (EU) 2025/848. Parties registered in Romania can interact with EUDI wallets across the EU.The RO Wallet ecosystem provides for a single WRP Registrar. In Romania, this role is performed by the Special Telecommunications Service (STS). |
+| `PID Provider (DGEP)`                | A PID Provider is a trusted entity responsible for verifying the identity of the user in compliance with Level of Assurance (LoA) high requirements, issuing a Person Identification Data (PID) credential to the RO Wallet, and making available, in a privacy-preserving manner, information that allows Relying Parties to verify the validity of the PID.The PID Provider ensures that person identification data - such as name and date of birth - is securely generated, validated, and made available to the wallet. The PID Provider is part of the core infrastructure of the RO Wallet Ecosystem. The current ecosystem foresees a single PID Provider.In Romania, the PID Provider is the General Directorate for Persons' Record (DGEP), within the Ministry of Internal Affairs (MAI). |
+| `Relying Party`               | A Relying Party (RP) is an entity - public or private - that interacts with RO Wallet to verify identity data or attributes for authentication, authorization, or service access.Both public and private Relying Parties must register within the Wallet Relying Party Registrar, and declare their intended use of RO Wallet data to ensure compliance with eIDAS and ecosystem rules. The ecosystem envisions multiple public and private Relying Parties. |
+| `Trust Components`            | Components that establish, manage, and support trust relationships within the RO Wallet Ecosystem. |
+| `User's Device`               | A mobile device (smartphone) used by the end user to run the RO Wallet application. The application runs locally on the device, enabling user interaction and communication with relevant ecosystem services. |
+| `Wallet Provider (DGCTI)`             | An organization responsible for providing and operating the RO Wallet solution, ensuring its compliance with applicable security and technical requirements, and ensuring that it undergoes the required certification process in accordance with the eIDAS framework.In Romania, the Wallet Provider is the General Directorate for Communications and Information Technology (DGCTI), within the Ministry of Internal Affairs (MAI).  |
+
+<!-- RO modification: Entity names updated and their definitions reformulated to reflect the specific roles and responsibilities within the Romanian RO Wallet ecosystem. -->
+### Components
+
+| Components                                           | Description                          |
+| ---------------------------------------------------- | ------------------------------------ |
+| EAA Provider - `EAA Issuing Service`                 | An issuing service provided by multiple Electronic Attestation of Attributes (EAA) Providers. |
+| eID Provider (DGEP) - `Romanian eID (CEI)`                        | The Romanian eID card (CEI, Cartea Electronică de Identitate) serves as the means of electronic identification for PID issuance within the RO Wallet Ecosystem.The CEI is issued by the General Directorate for Persons' Record (DGEP), within the Ministry of Internal Affairs (MAI), and contains an electronic chip storing the holder's identity data and two digital certificates: one for electronic authentication and one for electronic signing.The authentication certificate is used during the remote onboarding process for PID issuance, in accordance with requirement RO_PID_31 of the Romanian PID Rulebook, to authenticate the holder and support identity verification.The CEI is not the authoritative source of PID attribute values. These attributes are retrieved from the National Register for Persons' Records (RNEP). |
+| eID Provider (DGEP) - `eID Server`                 | A backend system operated by the General Directorate for Persons' Records (DGEP) and accessed by the RO Wallet application through the eID SDK. It is responsible for verifying the user's identity using the Romanian electronic identity card (CEI) and retrieving the official identification attributes from the National Register for Persons' Records  (RNEP), which are then provided to the PID Provider Backend for PID issuance. |
+| WRP Registrar (STS) - `WRP Registrar`                    | The Wallet-Relying Party Registrar (WRP Registrar) registers and validates the wallet-relying parties established in Romania, including providers of person identification data (PID) and of electronic attestations of attributes. Each wallet-relying party declares the services it offers or the data it will request from users' wallets, and why it needs that data (its intended use).The register is public and electronically sealed, so anyone, user or wallet, can check who is asking for data and whether the request matches what was registered. This keeps participants transparent and accountable under the eIDAS Regulation and Implementing Regulation (EU) 2025/848. Parties registered in Romania can interact with EUDI wallets across the EU.The RO Wallet ecosystem provides for a single WRP Registrar. In Romania, this role is performed by the Special Telecommunications Service (STS). |
+| PID Provider (DGEP) - `PID Provider Backend`                | A backend component operated by the PID Provider (DGEP), responsible for issuing Person Identification Data (PID) credentials to the RO Wallet upon request. It receives the PID attributes from the eID Server, which retrieves them from the National Register for Persons' Records  (RNEP), and generates and delivers the corresponding PID credentials. The backend processes the PID attributes during issuance without persistently storing them in plaintext. |
+| Relying Party - `Auth Component`                     | The Authentication Component is a technical system provided and operated by the Relying Party to authenticate or identify users through the RO Wallet. It interacts with the PID Provider Backend as part of the authentication or identification process and consumes issued PID without storing or generating PID itself. |
+| Trust Components - `Access Certificate Issuer (STS)`       | Issues access certificates (WRPACs) to registered wallet-relying parties, which wallets use to identify who is requesting data. |
+| Trust Components -  `Authentic Sources`              | Authentic Sources are public or private systems or repositories, held under the responsibility of a public sector body, that contain and provide attributes about a natural or legal person or object and that is considered to be a primary source of that information or recognized as authentic in accordance with Union or national law, including administrative practice. Examples include civil registries, education databases, licensing authorities, or company registers.Authentic Sources provide the factual basis for attribute issuance but are outside the scope of the RO Wallet Ecosystem.|
+| Trust Components - `EU List of Trusted Lists`        | Trust Lists for PID Provider, (Q/Pub)EAA Provider, Wallet Provider, Registrar, Access Certrificates and Registration Certificates |
+| Trust Components - `Registration Certificate Issuer (STS)` | Issues registration certificates (WRPRCs) to registered wallet-relying parties, after their registration is published. Each certificate states the party's intended use and the data it may request, so wallets can tell users why data is requested and flag excessive requests. |
+| Trust Components - `QTSP`                            | A Qualified Trust Service Provider (QTSP) is a trust service provider that has received qualified status from a supervisory body in an EU Member State, allowing it to provide qualified trust services, including qualified electronic signatures (QES), which have legal effects equivalent to handwritten signatures across the EU.Besides the free-of-charge QES for non-professional purposes, there will also be the option to use QES services for any use case. The RO Wallet Ecosystem can interact with multiple QES Providers / QTSPs listed in the EU Member States' Trusted Lists.In Romania, the QTSP that will enable RO Wallet users to generate free QES is the Special Telecommunications Service (STS). |
+| User's Device - `User's RO Wallet Instance`        | A native mobile application distributed via the official app stores. The RO Wallet Instance is certified and installed on the user’s device. It requires an active network connection and is not capable of offline operation. The app provides the user interface and communicates with backend services. |
+| Wallet Provider (DGCTI) - `Wallet Backend`                   | Backend component provided by the Wallet Provider (DGCTI). It verifies that the Wallet User has installed an authentic wallet application on a trusted device, issues Wallet Instance Attestations (WIAs) for valid Wallet Instances, securely manages the associated cryptographic keys through the Remote Wallet Secure Cryptographic Application (RWSCA), and maintains the revocation status of these instances. |
+
+<!-- RO modification: Connection descriptions updated and reformulated to reflect the specific interactions, roles, and responsibilities of the components within the Romanian RO Wallet ecosystem, in alignment with the PID issuance and presentation flows. -->
+### Connections
+
+The connections described in the following table illustrate the high-level interactions between the nodes and components of the RO Wallet Ecosystem. They are intended to provide a conceptual understanding of how the ecosystem components interact and do not replace the Runtime View, which describes the detailed technical flows separately. These descriptions are non-normative and focus on the general interactions rather than specific protocols or implementation details.
+
+| Connection | Description                                                                                                                                                                      |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1          | In the RO Wallet Ecosystem, the user's device hosts the Wallet Instance, which enables users to securely manage and present credentials under their control. The Wallet Provider (DGCTI) supplies the RO Wallet mobile application and supporting backend services, including Wallet Instance Attestation, and is responsible for their lifecycle management and compliance with applicable requirements, but has no access to the user’s private keys or credential data. |
+| 2          | Within the ecosystem, the User's Device establishes a secure connection to the eID Provider (DGEP) – eID Server. The user reads the CEI chip over NFC with the RO Wallet, and the eID Server performs CEI verification as part of the initial PID issuance process. |
+| 3          | The User's Wallet Instance establishes a secure connection with the PID Provider (DGEP) to request and receive Person Identification Data (PID) credentials after successful identity verification. The credentials are cryptographically bound to keys managed by the Remote WSCA (RWSCA) and associated with the corresponding Wallet Unit.  |
+| 4          | The PID Provider (DGEP) communicates securely with the eID Provider (DGEP) – eID Server to obtain the CEI verification result and the required identification attributes. The PID attributes are retrieved from the National Register of Persons (RNEP) through the eID Server, while the CEI is used for identity verification and not as a source of PID attributes. |
+| 5          | The User's Wallet Instance establishes a secure connection with the Relying Party to present PID credentials or requested attributes. The Wallet Instance verifies the Relying Party's identity and registration information, obtains the user's consent, and supports selective disclosure. The Relying Party validates the presented credentials and their cryptographic proofs. |
+| 6          | The User's Wallet Instance establishes a connection with the EAA Provider to request and receive Electronic Attestations of Attributes (EAAs). The EAA Provider verifies the required information and issues the corresponding attestations to the Wallet Instance. |
+| 7          | Within the RO Wallet Ecosystem, the PID Provider (DGEP), EAA Providers, and Relying Parties interact with the WRP Registrar (STS) for registration and management of their information in the National Register of Wallet Relying Parties (RNBP). STS also issues Wallet Relying Party Registration Certificates (WRPRCs) and Wallet Relying Party Access Certificates (WRPACs) in accordance with the applicable requirements. |
 
 ---
 
@@ -897,11 +1027,276 @@ This section will be completed and expanded in a future release.
 <!-- RO modification: Overasking Protection -->
 # Overasking Protection
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Problem Statement
 
-**Planned update**
+A fundamental concern in digital identity ecosystems is **overasking** — when a
+Relying Party (RP) requests more personal data than necessary for its service.
+This creates several risks:
 
-This section will be completed and expanded in a future release.
+- **Privacy violation**: Users may unknowingly share more data than needed
+- **Data minimization breach**: GDPR requires collection of only necessary data
+- **Trust erosion**: Users lose confidence if they feel exploited
+- **Accidental disclosure**: Users may approve requests without fully
+  understanding what they're sharing
+
+Without technical safeguards, users must rely solely on their own judgment to
+assess whether a data request is proportionate — a burden that is unreasonable
+given the complexity of digital services.
+
+!!! example "Overasking Scenario"
+
+    A cinema ticket website requests not only proof of age (required for age-restricted films) but also the user's full name, address, and nationality. The user, eager to complete their purchase, approves the request without noticing the excessive data collection.
+
+---
+
+## Regulatory Foundation
+
+### eIDAS Requirements
+
+The eIDAS regulation explicitly addresses overasking through Article 5b,
+which requires:
+
+1. **Registration of intended use**: RPs must declare in advance which
+   attributes they intend to request and for what purpose
+2. **Purpose limitation**: Requests must be limited to data necessary for the
+   declared purpose
+3. **Transparency**: Users must be informed about who is requesting data and why
+
+### GDPR Alignment
+
+The overasking protection mechanism supports GDPR principles:
+
+| GDPR Principle         | How Overasking Protection Helps                          |
+| ---------------------- | -------------------------------------------------------- |
+| **Data minimization**  | Technical enforcement of "only necessary data"           |
+| **Purpose limitation** | Requests tied to declared, registered purposes           |
+| **Transparency**       | Users see exactly what is requested vs. what is declared |
+| **Accountability**     | Registered intended use creates auditable record         |
+
+---
+
+## How Overasking Protection Works
+
+### Step 1: RP Registers Intended Use
+
+Before an RP can request credentials from Wallets, it must register at a
+national Registrar. This registration includes:
+
+!!! example "Intended Use Declaration"
+
+    | Field           | Value                                    |
+    | --------------- | ---------------------------------------- |
+    | **Purpose (EN)**| Age verification for alcohol purchase    |
+    | **Purpose (RO)**| Verificarea vârstei pentru cumpărarea produselor alcoolice |
+    | **Credentials** | PID                                      |
+    | **Attributes**  | `age_over_18` (boolean)                  |
+
+    *Purpose can be provided in multiple languages for display to users.*
+
+#### What the Registrar Does and Does Not Validate
+
+The Registrar validates:
+
+- **RP identity** — The legal identity of the Relying Party including an optional intermediary
+- **Technical correctness** — The declaration is well-formed and complete
+
+The Registrar does **not** validate:
+
+- **Purpose legitimacy** — Whether the stated purpose is lawful under GDPR
+- **Proportionality** — Whether the requested attributes match the purpose
+- **Legal basis** — Whether the RP has a valid legal basis for data collection
+
+!!! info "Why the Registrar Does Not Validate Purpose Content"
+
+    **Avoiding liability and bottlenecks**
+
+    If the Registrar validated the GDPR compliance of each purpose declaration, it would:
+
+    1. **Assume liability** for the correctness of that assessment
+    2. **Need ongoing verification** — GDPR compliance depends on context that can change (e.g., business model changes, legal interpretations evolve)
+    3. **Create a bottleneck** — Every registration would require legal review, slowing onboarding and making it much more expensive
+    4. **Require revocation monitoring** — The Registrar would need to continuously verify that the legal basis remains valid and revoke certificates when it doesn't
+
+    Instead, the Registrar acts as a **transparent publisher**:
+
+    - Stores the declared purpose securely
+    - Makes it publicly accessible for scrutiny
+    - Enables third parties (regulators, consumer protection, users) to verify compliance
+    - Leaves GDPR responsibility where it belongs: with the Relying Party
+
+#### Why This Approach Works Best
+
+| Design Choice                         | Benefit                                       |
+| ------------------------------------- | --------------------------------------------- |
+| **RP self-declares purpose**          | RP remains fully accountable under GDPR       |
+| **Registrar publishes transparently** | Enables public audit and regulatory oversight |
+| **Machine-readable format**           | Wallet can automatically enforce boundaries   |
+| **User sees purpose at consent time** | Informed consent with context                 |
+| **No central validation bottleneck**  | Scalable onboarding for RPs                   |
+| **Immutable record**                  | Creates evidence trail for disputes           |
+
+This design follows the principle of **transparency over gatekeeping**: rather than creating a central authority that approves purposes (which would be slow, legally risky, and potentially a single point of failure), the system ensures that all declarations are visible and auditable.
+
+Importantly, the approach ensures that registration of a use case can happen in an **inexpensive, quick, and automated fashion.** This enables the use of fine-grained registrations for use-cases that provide transparency for end-users and identify the actual receiver of the data, instead of providing incentives for "catch-all" registrations, for relying on bypassing registration (see discussion below), and for centralized data requests and processing.
+
+### Step 2: RP Receives Registration Certificate
+
+Upon successful registration, the RP receives a **Registration Certificate**
+that cryptographically binds:
+
+- The RP's identity
+- The declared purpose (human-readable, multi-language)
+- The permitted credential types
+- The permitted attributes within each credential
+
+This certificate is machine-readable, enabling automated validation by Wallets.
+
+### Step 3: RP Makes a Request
+
+When the RP requests data from a Wallet, it includes:
+
+1. **Access Certificate** — proving who the RP is
+2. **Registration Certificate** — declaring what the RP may request
+3. **Actual request** — specifying what the RP wants now, which must be a equal or a subset of the attributes registered
+
+### Step 4: Wallet Validates the Request
+
+The Wallet automatically compares:
+
+| Registered (allowed)       | Requested (actual)         | Result     |
+| -------------------------- | -------------------------- | ---------- |
+| `age_over_18`              | `age_over_18`              | ✅ Valid   |
+| `age_over_18`              | `age_over_18`, `full_name` | ⚠️ Warning |
+| `age_over_18`, `full_name` | `age_over_18`              | ✅ Valid   |
+
+**Rule**: The actual request must be **equal to or a subset of** the registered
+intended use.
+
+### Step 5: User Is Informed
+
+Based on the validation result, the Wallet presents information to the user:
+
+#### Normal Request (within scope)
+
+!!! success "Consent Screen"
+
+    **🏪 Liquor Store Online**
+
+    **Purpose:** Age verification for alcohol purchase
+
+    **Requesting:**
+
+    - ☑ Proof that you are over 18
+
+    `[Approve]` `[Decline]`
+
+#### Overasking Detected
+
+!!! warning "Excessive Data Request"
+
+    **🏪 Liquor Store Online**
+
+    **Registered purpose:** Age verification for alcohol purchase
+
+    **Requesting MORE than registered:**
+
+    - ☑ Proof that you are over 18 *(registered)*
+    - ⚠️ Full name *(NOT registered)*
+    - ⚠️ Address *(NOT registered)*
+
+    This request exceeds what the service registered.
+    You may still proceed, but consider whether this data is truly necessary.
+
+    `[Proceed Anyway]` `[Decline]`
+
+---
+
+## Wallet Provider Policy
+
+The **default behavior when overasking is detected is determined by each Wallet Provider**. This allows for different approaches based on the provider's privacy stance and user base.
+
+### Recommended Approach: Privacy by Design
+
+A privacy-protective default would be:
+
+| Scenario              | Default Behavior      | User Override                                         |
+| --------------------- | --------------------- | ----------------------------------------------------- |
+| Request within scope  | Allow (with consent)  | —                                                     |
+| Request exceeds scope | **Reject by default** | User can enable "Allow extended requests" in settings |
+| RP not registered     | Reject                | No override possible                                  |
+
+This approach follows **privacy by design** principles:
+
+- **Protects non-technical users** — The majority of users who are not skilled in privacy topics are protected automatically
+- **Informed opt-in** — Advanced users who understand the implications can choose to allow overasking requests via settings
+- **No surprise data sharing** — Users cannot accidentally share more data than the RP officially registered for
+
+!!! tip "Settings Example"
+
+    **Privacy Settings**
+
+    - ☐ Allow requests that exceed registered intended use
+      *(When enabled, you will see a warning but can proceed with requests that ask for more data than the service registered for)*
+
+### Alternative Approaches
+
+Wallet Providers may choose different defaults based on their target audience:
+
+| Approach                    | Default            | Trade-off                                                     |
+| --------------------------- | ------------------ | ------------------------------------------------------------- |
+| **Strict (recommended)**    | Reject overasking  | Maximum privacy, may occasionally block legitimate edge cases |
+| **Warning only**            | Allow with warning | More flexible, but risk of accidental over-sharing            |
+| **User choice per request** | Ask each time      | Flexible but increases cognitive load                         |
+
+---
+
+## Benefits
+
+### For Users
+
+- **Automatic protection** — no need to manually assess every request
+- **Clear warnings** — immediately see when something is unusual
+- **Informed consent** — understand exactly what is being requested and why
+- **Reduced cognitive load** — trust the system to flag problems
+- **Privacy by default** — protected even without technical knowledge
+
+### For Relying Parties
+
+- **Clear guidelines** — know exactly what can be requested
+- **Legal compliance** — built-in GDPR data minimization support
+- **Trust building** — users trust RPs that request only what's needed
+
+### For the Ecosystem
+
+- **Accountability** — registered intended use creates audit trail
+- **Enforcement** — technical mechanism supports regulatory requirements
+- **Transparency** — public registration enables scrutiny
+
+---
+
+## Updating Intended Use
+
+RPs may need to update their intended use over time (e.g., adding new services).
+The process ensures continued protection:
+
+1. RP submits updated intended use declaration to Registrar
+2. Registrar validates the new scope
+3. New Registration Certificate is issued
+4. Old certificate may be revoked or allowed to expire
+5. Requests using the old certificate continue to be validated against the old scope
+
+---
+
+## Related Resources
+
+<!-- RO modification: Overasking Protection -- link to the archived OID4VC Protocol Integration flow replaced by links to live chapters; the archive is not published -->
+- [Wallet-Relying Party Authentication](./wallet-relying-party-authentication.md) —
+  RP registration and certificates
+- [Trust Validation Overview](./trust-validation.md) — Technical validation
+  architecture
+- [Trust in PID Issuance and Presentation](./trust_pid_issuance_presentation.md) and
+  [Trust in EAA Issuance and Presentation](./trust_eaa_issuance_presentation.md) —
+  How validation works during issuance and presentation
 
 ---
 
@@ -936,11 +1331,394 @@ This section will be completed and expanded in a future release.
 <!-- RO modification: Trust Validation Overview -->
 # Trust Validation Overview
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+This chapter defines how ecosystem participants establish and validate trust in the RO Wallet Ecosystem. It covers the validation of PIDs, Wallet Unit Attestations (WUA), and Wallet Relying Party certificates, using trust lists based on the [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) specification.
+
+!!! tip "Credential-type-specific trust anchors"
+    This chapter defines *who* is trusted (roles, trust lists, certificates). For credential-type-specific trust anchors—which issuers are authorized for which EAA types—see the [Catalogue of Attestations](../../features/EAA/catalog-of-attestations.md). The catalog's `trustedAuthorities` field references the trust lists defined in this chapter.
+
+## Actors & Roles
+
+The following table summarizes the roles and the dependencies for trust validation.
+
+A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Unit via digital interaction. This includes all attestation providers (PID, EAA, QEAA, PubEAA) and Relying Parties. All WRPs require Access Certificates (WRPAC) and Registration Certificates (WRPRC) to interact with the wallet.
+
+| Role                                            | WRP | Issues                                    | Credentials Needed     | Validates                    |
+| ----------------------------------------------- | --- | ----------------------------------------- | ---------------------- | ---------------------------- |
+| **PID PROVIDER**                                | ✓   | Person Identification Data (PID)          | WRPAC                  | WUA                          |
+| **EAA PROVIDER**                                | ✓   | Electronic Attestation of Attributes      | WRPAC, WRPRC           | WUA (optional)               |
+| **QEAA PROVIDER**                               | ✓   | Qualified Electronic Attestation of Attr. | WRPAC, WRPRC, TL entry | WUA (optional)               |
+| **PubEAA PROVIDER**                             | ✓   | Public Electronic Attestation of Attr.    | WRPAC, WRPRC, TL entry | WUA (optional)               |
+| **RELYING PARTY (RP)**                          | ✓   | —                                         | WRPAC, WRPRC           | PID, attestations            |
+| **WALLET PROVIDER**                             | —   | Wallet Unit Attestation (WUA)             | TL entry               | —                            |
+| **WALLET UNIT**                                 | —   | —                                         | WUA                    | PID, WRPAC, WRPRC            |
+| **REGISTRAR**                                   | —   | —                                         | TL entry               | WRP identity data            |
+| **PROVIDER OF ACCESS CERTIFICATES (ACA)**       | —   | Access Certificates (WRPAC)               | TL entry               | WRP identity (via Registrar) |
+| **PROVIDER OF REGISTRATION CERTIFICATES (PRC)** | —   | Registration Certificates (WRPRC)         | TL entry               | WRP identity (via Registrar) |
+
+!!! info "Column definitions"
+
+    - **WRP**: Indicates if the role is a Wallet Relying Party (interacts with wallet via digital interaction)
+    - **Issues**: The artefact(s) issued by that role
+    - **Credentials Needed**: What the role needs to operate (either certificates or a Trust List entry)
+    - **Validates**: What the role validates before issuing or accepting credentials
+
+> In the Implementing Acts, the Provider of Registration Certificates is called Registration Certificate Authority.
+
+!!! info "PID provider without WRPRC"
+
+    The PID Provider does not need a registration certificate since we will have only one entity in the RO Wallet Ecosystem issuing PIDs. Therefore, the PID Provider can be uniquely identified by its access certificate (WRPAC) alone.
+
+!!! note "Wallet Provider vs. Wallet Unit "
+
+    **Wallet Provider** and **Wallet Unit** are distinct roles with different responsibilities:
+
+    - **Wallet Provider**: The organization operating the backend infrastructure that issues Wallet Unit Attestations (WUA).
+    - **Wallet Unit**: The application instance running on the user's device that holds credentials and performs cryptographic operations.
+
+    The Wallet Provider issues the WUA to authenticate the Wallet Unit towards the PID Provider during issuance flows.
+
+---
+
+## Role-Specific Notes
+
+### PID Provider
+
+- **Keys/Certificates:** PID signing keys (for PIDs and for status lists) under a CA chaining to a TL-listed Trusted Entity Certificate; access cert (ACA) for service access as needed.
+- **Validation duties:** Validate WUA; validate payload from authentic source to issue PID.
+- **Revocation:** Revoke PID signing and access certs promptly; publish CRL.
+
+!!! important "PID Provider Notification Requirements"
+
+    Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:
+
+    1. **Notify** the European Commission of the PID Provider information with `serviceTypeIdentifier` values:
+        - `http://uri.etsi.org/19602/SvcType/PID/Issuance` for the issuance service
+        - `http://uri.etsi.org/19602/SvcType/PID/Revocation` for the revocation service
+    2. The Commission **establishes, maintains and publishes** the **EU PID Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList`) compiling information from all Member States.
+
+    <!-- RO modification: Trust Validation Overview -->
+    The EC-published list is the authoritative source for cross-border trust discovery.
+
+### EAA Provider
+
+- **Keys/Certificates:** Attestation signing keys; access cert (WRPAC) and registration cert (WRPRC) for wallet interaction.
+- **Validation duties:** Validate WUA (optional); verify user identity/entitlements from authentic sources.
+- **Revocation:** Revoke attestation signing certs and status credentials as needed.
+
+### QEAA Provider
+
+- **Keys/Certificates:** Qualified attestation signing keys under TL-listed Trusted Entity Certificate; access cert (WRPAC) and registration cert (WRPRC) for wallet interaction.
+- **Validation duties:** Validate WUA (optional); verify user identity/entitlements; meet QTSP requirements.
+- **Revocation:** Revoke attestation signing certs and status credentials; comply with QTSP revocation obligations.
+
+!!! important "QEAA Provider Publication Requirements"
+
+    QEAA Providers are **Qualified Trust Service Providers (QTSPs)** and are
+    published in the national **eIDAS Trusted List** ([ETSI TS 119
+    612](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)), not
+    in the [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) LoTE.
+
+    Per eIDAS requirements, Romania must:
+
+    1. **Publish** each QEAA Provider in the national eIDAS Trusted List with the appropriate QTSP service type.
+    2. The Commission aggregates national eIDAS Trusted Lists into the **EU List of Trusted Lists (LoTL)**.
+
+    Each entry must include:
+
+    - Appropriate status (granted/suspended/withdrawn)
+    - Certificate chains to a Trusted Entity Certificate (TEC) published in the same trust list
+    - Required service metadata and contact information
+
+### PubEAA Provider
+
+- **Keys/Certificates:** Public attestation signing keys under TL-listed Trusted Entity Certificate; access cert (WRPAC) and registration cert (WRPRC) for wallet interaction.
+- **Validation duties:** Validate WUA (optional); verify data from authentic source under public authority responsibility.
+- **Revocation:** Revoke attestation signing certs and status credentials as needed.
+
+!!! important "PubEAA Provider Notification Requirements"
+
+    Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:
+
+    1. **Notify** the European Commission of each PubEAA Provider with `serviceTypeIdentifier` values:
+        - `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance` for the issuance service
+        - `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation` for the revocation service
+    2. The Commission **establishes, maintains and publishes** the **EU PubEAA Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`) compiling information from all Member States.
+
+    Each notification must include:
+
+    - Appropriate status (granted/suspended/withdrawn)
+    - Certificate chains to a Trusted Entity Certificate (TEC)
+    - Required service metadata and contact information
+
+    There is no separate national list for PubEAA Providers; the EC-published list is the authoritative source for cross-border trust discovery.
+
+### Wallet Provider
+
+- **Keys/Certificates:** WUA signing keys under Trusted Entity Certificate.
+- **Validation duties:** Validate device attestation and Wallet Unit integrity before issuing WUA.
+- **Revocation:** Revoke WUA series if compromised/deregistered; publish status.
+
+!!! important "Wallet Provider Notification Requirements"
+
+    Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:
+
+    1. **Notify** the European Commission of each Wallet Provider with `serviceTypeIdentifier` values:
+        - `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance` for the issuance service
+        - `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` for the revocation service
+    2. The Commission **establishes, maintains and publishes** the **EU Wallet Providers List** (`http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList`) compiling information from all Member States.
+
+    The notification must include the Wallet Provider's Trusted Entity Certificate (TEC) and WUA signing keys. This is necessary so that:
+
+    - PID Providers can validate WUA authenticity
+    - Verifiers can check the authenticity of Wallet Unit Attestations
+    - Cross-border wallet interoperability is ensured through the EU-published list
+
+    <!-- RO modification: Trust Validation Overview -->
+    The EC-published list is the authoritative source for cross-border trust discovery.
+
+<!-- RO modification: Registrar, Access CA and PRC sections rewritten with the wording provided by STS -->
+### Registrar
+
+- **Duties:** Verify relying-party identity data, using authentic sources and official records where available. Publish the register online in both human-readable and machine-readable form. Inform the Access CA and the PRC when a registration is changed, suspended or cancelled, so they can revoke the affected certificates. Host and maintain the [Catalogue of Attestations](../../features/EAA/catalog-of-attestations.md).
+
+!!! important "Registrar Notification Requirements"
+
+    Under eIDAS Art. 5a(18)(a) and Art. 4 and Annex II §1 of Commission Implementing Regulation (EU) 2024/2980 (as amended by (EU) 2026/1731), Romania must:
+
+    1. **Notify** the European Commission, through its secure notification system (ARF TS2), of each register of wallet-relying parties and the registrar responsible for it. The notification covers the register's name and access URL, the registrar's identification and contact details, the URL of the registration policy, and the certificates used to verify the registrar's signature or seal on the register data.
+    2. Under Art. 5(1), the Commission combines these notifications from all Member States into a signed or sealed, machine-readable list. Its format follows [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards), Annex I: list type `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList`, and each register appears as a service of type `http://uri.etsi.org/19602/SvcType/Register`.
+
+    This list is the reference for finding any Member State's registers and for verifying their data. It doesn't establish trust in individual relying parties. That is done through the WRPAC and WRPRC provider lists below.
+
+    The EC compiled list of Registrars and Registers is available for consultation here: <https://eidas.ec.europa.eu/efda/wallet/lists-of-trusted-entities/registrars-registers>
+
+### Access CA (ACA)
+
+- **Duties:** Issue access certificates to relying parties after the Registrar has validated them.
+- **Revocation:** Revoke certificates when they no longer match the registration, for example after suspension or cancellation by the Registrar. Publish revocation information as CRLs and/or OCSP, per [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280) and [ETSI TS 119 411-8](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards).
+
+!!! important "Access CA Notification Requirements"
+
+    Under Art. 4 and Annex II §4 of Commission Implementing Regulation (EU) 2024/2980 (as amended), Romania must:
+
+    1. **Notify** the European Commission of each Access CA. The notification covers its identification and contact details, the policy URL, the trust anchors used to verify the access certificates it issues, and the trust anchors used to verify its revocation information.
+    2. Under Art. 5(2), the Commission publishes these in the **EU WRPAC Providers List**, per [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) Annex F:
+        - List type: `http://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList`
+        - Issuance service: `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`
+        - Revocation service: `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`
+
+    Wallet units accept access certificates only if they chain to a trust anchor in this list. Cross-border, this list is the trust anchor for authenticating relying parties.
+
+    The EC compiled list of WRPAC Providers is available for consultation here: <https://eidas.ec.europa.eu/efda/wallet/lists-of-trusted-entities/wrpac-providers>
+
+### Provider of Registration Certificates (PRC)
+
+- **Duties:** Issue registration certificates to relying parties after the Registrar has validated them. Issue one certificate per registered intended use and service.
+- **Revocation:** Revoke certificates when they no longer match the registration. Publish revocation information as a status list, per [ETSI TS 119 475](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards).
+
+!!! important "PRC Notification Requirements"
+
+    Where Romania issues registration certificates, Art. 4 and Annex II of Commission Implementing Regulation (EU) 2024/2980 (as amended by (EU) 2026/1731) require it to:
+
+    1. **Notify** the European Commission of each PRC. The notification covers its identification and contact details, the trust anchors used to verify the registration certificates it issues, and the trust anchors used to verify its status lists.
+    2. Under Art. 5(2), the Commission publishes these in the **EU WRPRC Providers List**, per [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) Annex G:
+        - List type: `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`
+        - Issuance service: `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`
+        - Revocation service: `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`
+
+    Wallet units check registration certificates against the trust anchors in this list, and only those.
+
+    The EC compiled list of WRPRC Providers is available for consultation here: <https://eidas.ec.europa.eu/efda/wallet/lists-of-trusted-entities/wrprc-providers>
+
+### Relying Party (RP)
+
+- **Holds:** Access + registration certificates.
+- **Duties:** Validate presented PID; monitor own certificate expiry/rotation.
+
+> **Revocation semantics (applies to all):** Treat `revoked` as deny. `unknown`/network errors are policy-defined; for PID/WUA issuer checks Romania adopts **fail-closed**.
+
+---
+
+## EU Trust Lists (Schema)
+
+Per Commission Implementing Regulation (EU) 2024/2980, Member States **notify** the European Commission of their trusted entities. The Commission then **establishes, maintains and publishes** the Lists of Trusted Entities following the [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) specification as signed JSON documents (JWS). Each role type has its own list structure as defined in the specification's Annexes D-I.
+
+<!-- RO modification: Trust Validation Overview -->
+The EC-published lists are the authoritative source, compiling notifications from all Member States into **separate EU-wide lists per role type**:
+
+```plantuml
+@startuml
+skinparam Padding 2
+skinparam NodePadding 4
+skinparam wrapWidth 200
+skinparam RectangleBorderThickness 2
+
+skinparam rectangle {
+  BackgroundColor<> #E3F2FD
+  BorderColor<> #1565C0
+  BackgroundColor<> #FFF3E0
+  BorderColor<> #EF6C00
+}
+
+' RO modification: Member State box and aliases DE -> RO
+rectangle "**EU Level (Commission publishes)**" <> {
+  rectangle "EU PID Providers List" as EU_PID <>
+  rectangle "EU Wallet Providers List" as EU_WP <>
+  rectangle "EU WRPAC Providers List" as EU_ACA <>
+  rectangle "EU WRPRC Providers List" as EU_PRC <>
+  rectangle "EU PubEAA Providers List" as EU_PUB <>
+  rectangle "EU Registrars List" as EU_REG <>
+}
+
+rectangle "**Member State (RO) notifies**" <> {
+  rectangle "RO PID Provider info" as RO_PID <>
+  rectangle "RO Wallet Provider info" as RO_WP <>
+  rectangle "RO WRPAC Provider info" as RO_ACA <>
+  rectangle "RO WRPRC Provider info" as RO_PRC <>
+  rectangle "RO PubEAA Provider info" as RO_PUB <>
+  rectangle "RO Registrar info" as RO_REG <>
+}
+
+rectangle "**Other MS notify**" <> {
+  rectangle "..." as OTHER <>
+}
+
+RO_PID -up-> EU_PID : notifies
+RO_WP -up-> EU_WP : notifies
+RO_ACA -up-> EU_ACA : notifies
+RO_PRC -up-> EU_PRC : notifies
+RO_PUB -up-> EU_PUB : notifies
+RO_REG -up-> EU_REG : notifies
+
+OTHER -up-> EU_PID
+OTHER -up-> EU_WP
+
+note right of EU_PID
+  EC compiles all MS
+  notifications into
+  each EU list
+end note
+
+@enduml
+```
+
+Each service entry in the trust list follows the TS 119 602 schema (see Annexes D-I for role-specific profiles), containing:
+
+- `entity` — the organization operating the service
+- `serviceTypeIdentifier` — canonical identifier for the service type (Issuance/Revocation)
+- `policySet` — applicable policies
+- `status` — current status (granted, suspended, withdrawn)
+- Certificates — trust anchors and signing certificates
+- Metadata — contact information and additional attributes
+
+!!! note "Separate Lists per Role Type"
+
+    TS 119 602 defines **separate profiles and list types** for each role (Annexes D-I). The Commission establishes, maintains and publishes separate EU-wide lists for each role type, compiling notifications from all Member States.
+
+<!-- RO addition: Trust Validation Overview -->
+### National Trust Lists
 
 **Planned update**
 
 This section will be completed and expanded in a future release.
+
+### Service Type Identifier Mapping
+
+The following table maps ecosystem roles to their canonical
+`serviceTypeIdentifier` values as defined in [ETSI TS 119
+602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)
+(Annexes D-I):
+
+| Role                             | serviceTypeIdentifier                                         |
+| -------------------------------- | ------------------------------------------------------------- |
+| **PID Provider (Issuance)**      | `http://uri.etsi.org/19602/SvcType/PID/Issuance`              |
+| **PID Provider (Revocation)**    | `http://uri.etsi.org/19602/SvcType/PID/Revocation`            |
+| **Wallet Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`   |
+| **Wallet Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` |
+| **WRPAC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`            |
+| **WRPAC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`          |
+| **WRPRC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`            |
+| **WRPRC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`          |
+| **PubEAA Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance`           |
+| **PubEAA Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation`         |
+| **Register**                     | `http://uri.etsi.org/19602/SvcType/Register`                  |
+
+### LoTE Type URIs
+
+TS 119 602 defines the following LoTE type URIs (see Annex C.2.1) for the aggregated EU lists:
+
+| LoTE Type                         | URI                                                               |
+| --------------------------------- | ----------------------------------------------------------------- |
+| **PID Providers List**            | `http://uri.etsi.org/19602/LoTEType/EUPIDProvidersList`           |
+| **Wallet Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList`        |
+| **WRPAC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList`         |
+| **WRPRC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`         |
+| **PubEAA Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`        |
+| **Registrars and Registers List** | `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList` |
+
+!!! note "Service Type Identifiers"
+
+    Service type identifiers distinguish between **Issuance** and **Revocation**
+    services. Implementers should refer to [ETSI TS 119
+    602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)
+    Annexes D-I for the complete profile specifications for each role.
+
+---
+
+## Sandbox vs. Production Environments
+
+Both environments are following the same architecture and validation rules, but are strictly separated:
+
+- Separate TL URLs/signing keys, PKIs, policy OIDs, DNS/SANs, CRL endpoints.
+- Clients for SANDBOX must *only* trust SANDBOX TL; ditto for PROD.
+- Prefer short-lived certs in TEST; re-issue under PROD PKI for go-live.
+
+The production trusted entities will be notified to the European Commission and included in the respective **EU Lists of Trusted Entities** (per role type) as per Commission Implementing Regulation (EU) 2024/2980.
+The sandbox trusted entities will not be notified to the EC, but the endpoints will be made available in the Sandbox environment for testing purposes.
+
+<!-- Removed in RO Wallet -- reference to the German developer guide for the detailed validation flow; an RO developer guide is planned and will be published at a later stage -->
+
+---
+
+## Wallet Attestation
+
+Within the eIDAS ecosystem, Wallets need to authenticate toward PID Providers and EAA providers to prove their authenticity and trustworthiness. Therefore, Wallet Providers issue assertions regarding particular Wallet Units. These assertions are referred to as **Wallet Attestation** and **Key Attestation**.
+
+### Attestation Flow
+
+1. Before issuing a Wallet Attestation, the Wallet Provider Backend checks various inputs, including information from the **Platform Provider** (e.g., mobile OS) about the integrity and version of the Wallet app on the user's device.
+2. Wallet Attestation and Key Attestations are signed by the Wallet Provider Backend.
+3. The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications).
+4. By presenting the Wallet Attestation during issuance, the PID Provider validates the authenticity of the Wallet Unit.
+
+There may be multiple Key Attestations from a Wallet Unit during one OpenID4VCI flow. The Wallet Provider may set up a pseudonymous user account for a particular user during the installation and activation of the Wallet Unit.
+
+### Technical Format
+
+For the [OpenID for Verifiable Credentials](https://openid.net/sg/openid4vc/) protocol family, the Wallet Attestations are JWTs conforming to the definition given in the [OpenID4VC High Assurance Interoperability Profile with SD-JWT VC](https://openid.github.io/OpenID4VC-HAIP/openid4vc-high-assurance-interoperability-profile-wg-draft.html).
+
+The Wallet Attestation mechanism ([OAuth 2.0 Attestation-Based Client Authentication](https://datatracker.ietf.org/doc/draft-ietf-oauth-attestation-based-client-auth/)) is yet to be finalized, so details are subject to change.
+
+<!-- RO modification: Trust Validation Overview -- link to the archived Wallet Attestation flow replaced by a link to the live EAA Issuance Flow; the archive is not published -->
+!!! info "Implementation Details"
+
+    The use of the Wallet Attestation during credential issuance is shown in the [EAA Issuance Flow](../../features/EAA/EAA-Issuance-OpenID4VC.md).
+
+---
+
+## Wallet Invocation
+
+For Relying Parties it would be helpful if all wallet implementations in Europe share the same invocation mechanism.
+<!-- Removed in RO Wallet -- sentence linking to the EUDI-link governance proposal; the archive is not published -->
+
+---
+
+## Transparency and Auditability
+
+Transparency features accompany the trust mechanisms:
+
+- **User transparency**: The Wallet Unit makes all transactions (PID/EAA issuance and presentations) transparent to the user, e.g., through a dashboard. This information is managed and stored by the Wallet Unit only.
+- **Public auditability**: Registration information of RPs, including history, is made public to ensure that public audit is possible.
 
 ---
 

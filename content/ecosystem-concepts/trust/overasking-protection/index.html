@@ -3,16 +3,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">overasking-protection | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="overasking-protection | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Planned update"><meta data-rh="true" property="og:description" content="Planned update"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ecosystem Concepts","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/"},{"@type":"ListItem","position":2,"name":"Trust","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/"},{"@type":"ListItem","position":3,"name":"Overasking Protection","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.84c1c51e.js" defer="defer"></script>
+<title data-rh="true">overasking-protection | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="overasking-protection | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Problem Statement"><meta data-rh="true" property="og:description" content="Problem Statement"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ecosystem Concepts","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/"},{"@type":"ListItem","position":2,"name":"Trust","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/"},{"@type":"ListItem","position":3,"name":"Overasking Protection","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
+<script src="/rowallet-blueprint/assets/js/runtime~main.ac73000a.js" defer="defer"></script>
 <script src="/rowallet-blueprint/assets/js/main.bfa691f5.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Collapse sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/"><span class="linkLabel_WmDU">Introduction and Goals</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/"><span class="linkLabel_WmDU">Constraints and Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/building-block-view/"><span class="linkLabel_WmDU">Building Block View</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/deployment-view/"><span class="linkLabel_WmDU">Deployment View</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/"><span class="categoryLinkLabel_W154">Crosscutting Concepts</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span class="categoryLinkLabel_W154">Trust</span></a><button aria-label="Collapse sidebar category &#x27;Trust&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/"><span class="linkLabel_WmDU">Decision Guide</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><span class="linkLabel_WmDU">Validation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_pid_issuance_presentation/"><span class="linkLabel_WmDU">PID</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><span class="linkLabel_WmDU">EAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><span class="linkLabel_WmDU">QEAA/PubEAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><span class="linkLabel_WmDU">Wallet Relying Party Authentication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><span class="linkLabel_WmDU">Overasking Protection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><span class="linkLabel_WmDU">Status Management</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/pki-and-trust-anchor/"><span class="linkLabel_WmDU">PKI and Trust Anchor</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/national-trust-list/"><span class="linkLabel_WmDU">National Trust List (Planned update)</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false"><span class="categoryLinkLabel_W154">Features</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/"><span>Ecosystem Concepts</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span>Trust</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Overasking Protection</span></li></ul></nav><div class="theme-doc-markdown markdown"><header><h1>Overasking Protection</h1></header>
-<p><strong>Planned update</strong></p>
-<p>This section will be completed and expanded in a future release.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Wallet Relying Party Authentication</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Status Management</div></a></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Collapse sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/"><span class="linkLabel_WmDU">Introduction and Goals</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/"><span class="linkLabel_WmDU">Constraints and Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/building-block-view/"><span class="linkLabel_WmDU">Building Block View</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/deployment-view/"><span class="linkLabel_WmDU">Deployment View</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/"><span class="categoryLinkLabel_W154">Crosscutting Concepts</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span class="categoryLinkLabel_W154">Trust</span></a><button aria-label="Collapse sidebar category &#x27;Trust&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/"><span class="linkLabel_WmDU">Decision Guide</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><span class="linkLabel_WmDU">Validation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_pid_issuance_presentation/"><span class="linkLabel_WmDU">PID</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><span class="linkLabel_WmDU">EAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><span class="linkLabel_WmDU">QEAA/PubEAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><span class="linkLabel_WmDU">Wallet Relying Party Authentication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><span class="linkLabel_WmDU">Overasking Protection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><span class="linkLabel_WmDU">Status Management</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/pki-and-trust-anchor/"><span class="linkLabel_WmDU">PKI and Trust Anchor</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/national-trust-list/"><span class="linkLabel_WmDU">National Trust List (Planned update)</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false"><span class="categoryLinkLabel_W154">Features</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/"><span>Ecosystem Concepts</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span>Trust</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Overasking Protection</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Overasking Protection</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="problem-statement">Problem Statement<a href="#problem-statement" class="hash-link" aria-label="Direct link to Problem Statement" title="Direct link to Problem Statement" translate="no">​</a></h2>
+<p>A fundamental concern in digital identity ecosystems is <strong>overasking</strong> — when a
+Relying Party (RP) requests more personal data than necessary for its service.
+This creates several risks:</p>
+<ul>
+<li class=""><strong>Privacy violation</strong>: Users may unknowingly share more data than needed</li>
+<li class=""><strong>Data minimization breach</strong>: GDPR requires collection of only necessary data</li>
+<li class=""><strong>Trust erosion</strong>: Users lose confidence if they feel exploited</li>
+<li class=""><strong>Accidental disclosure</strong>: Users may approve requests without fully
+understanding what they&#x27;re sharing</li>
+</ul>
+<p>Without technical safeguards, users must rely solely on their own judgment to
+assess whether a data request is proportionate — a burden that is unreasonable
+given the complexity of digital services.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Overasking Scenario</div><div class="admonitionContent_BuS1"><p>A cinema ticket website requests not only proof of age (required for age-restricted films) but also the user&#x27;s full name, address, and nationality. The user, eager to complete their purchase, approves the request without noticing the excessive data collection.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="regulatory-foundation">Regulatory Foundation<a href="#regulatory-foundation" class="hash-link" aria-label="Direct link to Regulatory Foundation" title="Direct link to Regulatory Foundation" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eidas-requirements">eIDAS Requirements<a href="#eidas-requirements" class="hash-link" aria-label="Direct link to eIDAS Requirements" title="Direct link to eIDAS Requirements" translate="no">​</a></h3>
+<p>The eIDAS regulation explicitly addresses overasking through Article 5b,
+which requires:</p>
+<ol>
+<li class=""><strong>Registration of intended use</strong>: RPs must declare in advance which
+attributes they intend to request and for what purpose</li>
+<li class=""><strong>Purpose limitation</strong>: Requests must be limited to data necessary for the
+declared purpose</li>
+<li class=""><strong>Transparency</strong>: Users must be informed about who is requesting data and why</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="gdpr-alignment">GDPR Alignment<a href="#gdpr-alignment" class="hash-link" aria-label="Direct link to GDPR Alignment" title="Direct link to GDPR Alignment" translate="no">​</a></h3>
+<p>The overasking protection mechanism supports GDPR principles:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>GDPR Principle</th><th>How Overasking Protection Helps</th></tr></thead><tbody><tr><td><strong>Data minimization</strong></td><td>Technical enforcement of &quot;only necessary data&quot;</td></tr><tr><td><strong>Purpose limitation</strong></td><td>Requests tied to declared, registered purposes</td></tr><tr><td><strong>Transparency</strong></td><td>Users see exactly what is requested vs. what is declared</td></tr><tr><td><strong>Accountability</strong></td><td>Registered intended use creates auditable record</td></tr></tbody></table>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="how-overasking-protection-works">How Overasking Protection Works<a href="#how-overasking-protection-works" class="hash-link" aria-label="Direct link to How Overasking Protection Works" title="Direct link to How Overasking Protection Works" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-1-rp-registers-intended-use">Step 1: RP Registers Intended Use<a href="#step-1-rp-registers-intended-use" class="hash-link" aria-label="Direct link to Step 1: RP Registers Intended Use" title="Direct link to Step 1: RP Registers Intended Use" translate="no">​</a></h3>
+<p>Before an RP can request credentials from Wallets, it must register at a
+national Registrar. This registration includes:</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Intended Use Declaration</div><div class="admonitionContent_BuS1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><strong>Purpose (EN)</strong></td><td>Age verification for alcohol purchase</td></tr><tr><td><strong>Purpose (RO)</strong></td><td>Verificarea vârstei pentru cumpărarea produselor alcoolice</td></tr><tr><td><strong>Credentials</strong></td><td>PID</td></tr><tr><td><strong>Attributes</strong></td><td><code>age_over_18</code> (boolean)</td></tr></tbody></table><p><em>Purpose can be provided in multiple languages for display to users.</em></p></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-the-registrar-does-and-does-not-validate">What the Registrar Does and Does Not Validate<a href="#what-the-registrar-does-and-does-not-validate" class="hash-link" aria-label="Direct link to What the Registrar Does and Does Not Validate" title="Direct link to What the Registrar Does and Does Not Validate" translate="no">​</a></h4>
+<p>The Registrar validates:</p>
+<ul>
+<li class=""><strong>RP identity</strong> — The legal identity of the Relying Party including an optional intermediary</li>
+<li class=""><strong>Technical correctness</strong> — The declaration is well-formed and complete</li>
+</ul>
+<p>The Registrar does <strong>not</strong> validate:</p>
+<ul>
+<li class=""><strong>Purpose legitimacy</strong> — Whether the stated purpose is lawful under GDPR</li>
+<li class=""><strong>Proportionality</strong> — Whether the requested attributes match the purpose</li>
+<li class=""><strong>Legal basis</strong> — Whether the RP has a valid legal basis for data collection</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Why the Registrar Does Not Validate Purpose Content</div><div class="admonitionContent_BuS1"><p><strong>Avoiding liability and bottlenecks</strong></p><p>If the Registrar validated the GDPR compliance of each purpose declaration, it would:</p><ol>
+<li class=""><strong>Assume liability</strong> for the correctness of that assessment</li>
+<li class=""><strong>Need ongoing verification</strong> — GDPR compliance depends on context that can change (e.g., business model changes, legal interpretations evolve)</li>
+<li class=""><strong>Create a bottleneck</strong> — Every registration would require legal review, slowing onboarding and making it much more expensive</li>
+<li class=""><strong>Require revocation monitoring</strong> — The Registrar would need to continuously verify that the legal basis remains valid and revoke certificates when it doesn&#x27;t</li>
+</ol><p>Instead, the Registrar acts as a <strong>transparent publisher</strong>:</p><ul>
+<li class="">Stores the declared purpose securely</li>
+<li class="">Makes it publicly accessible for scrutiny</li>
+<li class="">Enables third parties (regulators, consumer protection, users) to verify compliance</li>
+<li class="">Leaves GDPR responsibility where it belongs: with the Relying Party</li>
+</ul></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="why-this-approach-works-best">Why This Approach Works Best<a href="#why-this-approach-works-best" class="hash-link" aria-label="Direct link to Why This Approach Works Best" title="Direct link to Why This Approach Works Best" translate="no">​</a></h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Design Choice</th><th>Benefit</th></tr></thead><tbody><tr><td><strong>RP self-declares purpose</strong></td><td>RP remains fully accountable under GDPR</td></tr><tr><td><strong>Registrar publishes transparently</strong></td><td>Enables public audit and regulatory oversight</td></tr><tr><td><strong>Machine-readable format</strong></td><td>Wallet can automatically enforce boundaries</td></tr><tr><td><strong>User sees purpose at consent time</strong></td><td>Informed consent with context</td></tr><tr><td><strong>No central validation bottleneck</strong></td><td>Scalable onboarding for RPs</td></tr><tr><td><strong>Immutable record</strong></td><td>Creates evidence trail for disputes</td></tr></tbody></table>
+<p>This design follows the principle of <strong>transparency over gatekeeping</strong>: rather than creating a central authority that approves purposes (which would be slow, legally risky, and potentially a single point of failure), the system ensures that all declarations are visible and auditable.</p>
+<p>Importantly, the approach ensures that registration of a use case can happen in an <strong>inexpensive, quick, and automated fashion.</strong> This enables the use of fine-grained registrations for use-cases that provide transparency for end-users and identify the actual receiver of the data, instead of providing incentives for &quot;catch-all&quot; registrations, for relying on bypassing registration (see discussion below), and for centralized data requests and processing.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-2-rp-receives-registration-certificate">Step 2: RP Receives Registration Certificate<a href="#step-2-rp-receives-registration-certificate" class="hash-link" aria-label="Direct link to Step 2: RP Receives Registration Certificate" title="Direct link to Step 2: RP Receives Registration Certificate" translate="no">​</a></h3>
+<p>Upon successful registration, the RP receives a <strong>Registration Certificate</strong>
+that cryptographically binds:</p>
+<ul>
+<li class="">The RP&#x27;s identity</li>
+<li class="">The declared purpose (human-readable, multi-language)</li>
+<li class="">The permitted credential types</li>
+<li class="">The permitted attributes within each credential</li>
+</ul>
+<p>This certificate is machine-readable, enabling automated validation by Wallets.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-3-rp-makes-a-request">Step 3: RP Makes a Request<a href="#step-3-rp-makes-a-request" class="hash-link" aria-label="Direct link to Step 3: RP Makes a Request" title="Direct link to Step 3: RP Makes a Request" translate="no">​</a></h3>
+<p>When the RP requests data from a Wallet, it includes:</p>
+<ol>
+<li class=""><strong>Access Certificate</strong> — proving who the RP is</li>
+<li class=""><strong>Registration Certificate</strong> — declaring what the RP may request</li>
+<li class=""><strong>Actual request</strong> — specifying what the RP wants now, which must be a equal or a subset of the attributes registered</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-4-wallet-validates-the-request">Step 4: Wallet Validates the Request<a href="#step-4-wallet-validates-the-request" class="hash-link" aria-label="Direct link to Step 4: Wallet Validates the Request" title="Direct link to Step 4: Wallet Validates the Request" translate="no">​</a></h3>
+<p>The Wallet automatically compares:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Registered (allowed)</th><th>Requested (actual)</th><th>Result</th></tr></thead><tbody><tr><td><code>age_over_18</code></td><td><code>age_over_18</code></td><td>✅ Valid</td></tr><tr><td><code>age_over_18</code></td><td><code>age_over_18</code>, <code>full_name</code></td><td>⚠️ Warning</td></tr><tr><td><code>age_over_18</code>, <code>full_name</code></td><td><code>age_over_18</code></td><td>✅ Valid</td></tr></tbody></table>
+<p><strong>Rule</strong>: The actual request must be <strong>equal to or a subset of</strong> the registered
+intended use.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-5-user-is-informed">Step 5: User Is Informed<a href="#step-5-user-is-informed" class="hash-link" aria-label="Direct link to Step 5: User Is Informed" title="Direct link to Step 5: User Is Informed" translate="no">​</a></h3>
+<p>Based on the validation result, the Wallet presents information to the user:</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="normal-request-within-scope">Normal Request (within scope)<a href="#normal-request-within-scope" class="hash-link" aria-label="Direct link to Normal Request (within scope)" title="Direct link to Normal Request (within scope)" translate="no">​</a></h4>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Consent Screen</div><div class="admonitionContent_BuS1"><p><strong>🏪 Liquor Store Online</strong></p><p><strong>Purpose:</strong> Age verification for alcohol purchase</p><p><strong>Requesting:</strong></p><ul>
+<li class="">☑ Proof that you are over 18</li>
+</ul><p><code>[Approve]</code> <code>[Decline]</code></p></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="overasking-detected">Overasking Detected<a href="#overasking-detected" class="hash-link" aria-label="Direct link to Overasking Detected" title="Direct link to Overasking Detected" translate="no">​</a></h4>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Excessive Data Request</div><div class="admonitionContent_BuS1"><p><strong>🏪 Liquor Store Online</strong></p><p><strong>Registered purpose:</strong> Age verification for alcohol purchase</p><p><strong>Requesting MORE than registered:</strong></p><ul>
+<li class="">☑ Proof that you are over 18 <em>(registered)</em></li>
+<li class="">⚠️ Full name <em>(NOT registered)</em></li>
+<li class="">⚠️ Address <em>(NOT registered)</em></li>
+</ul><p>This request exceeds what the service registered.
+You may still proceed, but consider whether this data is truly necessary.</p><p><code>[Proceed Anyway]</code> <code>[Decline]</code></p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wallet-provider-policy">Wallet Provider Policy<a href="#wallet-provider-policy" class="hash-link" aria-label="Direct link to Wallet Provider Policy" title="Direct link to Wallet Provider Policy" translate="no">​</a></h2>
+<p>The <strong>default behavior when overasking is detected is determined by each Wallet Provider</strong>. This allows for different approaches based on the provider&#x27;s privacy stance and user base.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recommended-approach-privacy-by-design">Recommended Approach: Privacy by Design<a href="#recommended-approach-privacy-by-design" class="hash-link" aria-label="Direct link to Recommended Approach: Privacy by Design" title="Direct link to Recommended Approach: Privacy by Design" translate="no">​</a></h3>
+<p>A privacy-protective default would be:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Scenario</th><th>Default Behavior</th><th>User Override</th></tr></thead><tbody><tr><td>Request within scope</td><td>Allow (with consent)</td><td>—</td></tr><tr><td>Request exceeds scope</td><td><strong>Reject by default</strong></td><td>User can enable &quot;Allow extended requests&quot; in settings</td></tr><tr><td>RP not registered</td><td>Reject</td><td>No override possible</td></tr></tbody></table>
+<p>This approach follows <strong>privacy by design</strong> principles:</p>
+<ul>
+<li class=""><strong>Protects non-technical users</strong> — The majority of users who are not skilled in privacy topics are protected automatically</li>
+<li class=""><strong>Informed opt-in</strong> — Advanced users who understand the implications can choose to allow overasking requests via settings</li>
+<li class=""><strong>No surprise data sharing</strong> — Users cannot accidentally share more data than the RP officially registered for</li>
+</ul>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Settings Example</div><div class="admonitionContent_BuS1"><p><strong>Privacy Settings</strong></p><ul>
+<li class="">☐ Allow requests that exceed registered intended use
+<em>(When enabled, you will see a warning but can proceed with requests that ask for more data than the service registered for)</em></li>
+</ul></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="alternative-approaches">Alternative Approaches<a href="#alternative-approaches" class="hash-link" aria-label="Direct link to Alternative Approaches" title="Direct link to Alternative Approaches" translate="no">​</a></h3>
+<p>Wallet Providers may choose different defaults based on their target audience:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Default</th><th>Trade-off</th></tr></thead><tbody><tr><td><strong>Strict (recommended)</strong></td><td>Reject overasking</td><td>Maximum privacy, may occasionally block legitimate edge cases</td></tr><tr><td><strong>Warning only</strong></td><td>Allow with warning</td><td>More flexible, but risk of accidental over-sharing</td></tr><tr><td><strong>User choice per request</strong></td><td>Ask each time</td><td>Flexible but increases cognitive load</td></tr></tbody></table>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="benefits">Benefits<a href="#benefits" class="hash-link" aria-label="Direct link to Benefits" title="Direct link to Benefits" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-users">For Users<a href="#for-users" class="hash-link" aria-label="Direct link to For Users" title="Direct link to For Users" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Automatic protection</strong> — no need to manually assess every request</li>
+<li class=""><strong>Clear warnings</strong> — immediately see when something is unusual</li>
+<li class=""><strong>Informed consent</strong> — understand exactly what is being requested and why</li>
+<li class=""><strong>Reduced cognitive load</strong> — trust the system to flag problems</li>
+<li class=""><strong>Privacy by default</strong> — protected even without technical knowledge</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-relying-parties">For Relying Parties<a href="#for-relying-parties" class="hash-link" aria-label="Direct link to For Relying Parties" title="Direct link to For Relying Parties" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Clear guidelines</strong> — know exactly what can be requested</li>
+<li class=""><strong>Legal compliance</strong> — built-in GDPR data minimization support</li>
+<li class=""><strong>Trust building</strong> — users trust RPs that request only what&#x27;s needed</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-the-ecosystem">For the Ecosystem<a href="#for-the-ecosystem" class="hash-link" aria-label="Direct link to For the Ecosystem" title="Direct link to For the Ecosystem" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Accountability</strong> — registered intended use creates audit trail</li>
+<li class=""><strong>Enforcement</strong> — technical mechanism supports regulatory requirements</li>
+<li class=""><strong>Transparency</strong> — public registration enables scrutiny</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="updating-intended-use">Updating Intended Use<a href="#updating-intended-use" class="hash-link" aria-label="Direct link to Updating Intended Use" title="Direct link to Updating Intended Use" translate="no">​</a></h2>
+<p>RPs may need to update their intended use over time (e.g., adding new services).
+The process ensures continued protection:</p>
+<ol>
+<li class="">RP submits updated intended use declaration to Registrar</li>
+<li class="">Registrar validates the new scope</li>
+<li class="">New Registration Certificate is issued</li>
+<li class="">Old certificate may be revoked or allowed to expire</li>
+<li class="">Requests using the old certificate continue to be validated against the old scope</li>
+</ol>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-resources">Related Resources<a href="#related-resources" class="hash-link" aria-label="Direct link to Related Resources" title="Direct link to Related Resources" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/">Wallet-Relying Party Authentication</a> —
+RP registration and certificates</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/">Trust Validation Overview</a> — Technical validation
+architecture</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_pid_issuance_presentation/">Trust in PID Issuance and Presentation</a> and
+<a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/">Trust in EAA Issuance and Presentation</a> —
+How validation works during issuance and presentation</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Wallet Relying Party Authentication</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Status Management</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#problem-statement" class="table-of-contents__link toc-highlight">Problem Statement</a></li><li><a href="#regulatory-foundation" class="table-of-contents__link toc-highlight">Regulatory Foundation</a><ul><li><a href="#eidas-requirements" class="table-of-contents__link toc-highlight">eIDAS Requirements</a></li><li><a href="#gdpr-alignment" class="table-of-contents__link toc-highlight">GDPR Alignment</a></li></ul></li><li><a href="#how-overasking-protection-works" class="table-of-contents__link toc-highlight">How Overasking Protection Works</a><ul><li><a href="#step-1-rp-registers-intended-use" class="table-of-contents__link toc-highlight">Step 1: RP Registers Intended Use</a></li><li><a href="#step-2-rp-receives-registration-certificate" class="table-of-contents__link toc-highlight">Step 2: RP Receives Registration Certificate</a></li><li><a href="#step-3-rp-makes-a-request" class="table-of-contents__link toc-highlight">Step 3: RP Makes a Request</a></li><li><a href="#step-4-wallet-validates-the-request" class="table-of-contents__link toc-highlight">Step 4: Wallet Validates the Request</a></li><li><a href="#step-5-user-is-informed" class="table-of-contents__link toc-highlight">Step 5: User Is Informed</a></li></ul></li><li><a href="#wallet-provider-policy" class="table-of-contents__link toc-highlight">Wallet Provider Policy</a><ul><li><a href="#recommended-approach-privacy-by-design" class="table-of-contents__link toc-highlight">Recommended Approach: Privacy by Design</a></li><li><a href="#alternative-approaches" class="table-of-contents__link toc-highlight">Alternative Approaches</a></li></ul></li><li><a href="#benefits" class="table-of-contents__link toc-highlight">Benefits</a><ul><li><a href="#for-users" class="table-of-contents__link toc-highlight">For Users</a></li><li><a href="#for-relying-parties" class="table-of-contents__link toc-highlight">For Relying Parties</a></li><li><a href="#for-the-ecosystem" class="table-of-contents__link toc-highlight">For the Ecosystem</a></li></ul></li><li><a href="#updating-intended-use" class="table-of-contents__link toc-highlight">Updating Intended Use</a></li><li><a href="#related-resources" class="table-of-contents__link toc-highlight">Related Resources</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
 </body>
 </html>

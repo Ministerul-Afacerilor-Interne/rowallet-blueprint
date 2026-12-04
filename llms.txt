@@ -12,7 +12,7 @@ This file lists the main documentation pages for the RO Wallet Blueprint.
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/): <!-- RO modification: Constraints and Decisions -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/): <!-- RO modification: Privacy Requirements -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/security-requirements/): <!-- RO modification: Ecosystem Architecture -->
-- [RO Wallet Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/deployment-view/): <!-- RO modification: RO Wallet Ecosystem Architecture -->
+- [RO Wallet Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/deployment-view/): <!-- RO modification: Deployment View -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/): Ecosystem Architecture
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/): Ecosystem Architecture
 - [Trust in the RO Wallet Ecosystem](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/): <!-- RO modification: Trust in the RO Wallet Ecosystem -->
