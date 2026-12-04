@@ -3,16 +3,851 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">runtime-views | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="runtime-views | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Planned update"><meta data-rh="true" property="og:description" content="Planned update"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Runtime Views","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.ac43f01c.js" defer="defer"></script>
-<script src="/rowallet-blueprint/assets/js/main.3fbb3124.js" defer="defer"></script>
+<title data-rh="true">runtime-views | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="runtime-views | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Person Identification Data (PID)"><meta data-rh="true" property="og:description" content="Person Identification Data (PID)"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Runtime Views","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
+<script src="/rowallet-blueprint/assets/js/runtime~main.84c1c51e.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/main.bfa691f5.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/features/PID/runtime-views/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Expand sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true"><span class="categoryLinkLabel_W154">Features</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0"><span class="categoryLinkLabel_W154">PID</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="menu__link menuExternalLink_NmtK" tabindex="0"><span class="linkLabel_WmDU">Romanian PID Rulebook</span><svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/PID/design-decisions/"><span class="linkLabel_WmDU">Design Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/features/PID/runtime-views/"><span class="linkLabel_WmDU">Runtime Views</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/rowallet-blueprint/content/features/EAA/"><span class="categoryLinkLabel_W154">EAA</span></a><button aria-label="Expand sidebar category &#x27;EAA&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Features</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">PID</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Runtime Views</span></li></ul></nav><div class="theme-doc-markdown markdown"><header><h1>Ecosystem Architecture</h1></header>
-<p><strong>Planned update</strong></p>
-<p>This section will be completed and expanded in a future release.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/features/PID/design-decisions/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Design Decisions</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/features/EAA/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">index</div></a></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/features/PID/runtime-views/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Expand sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true"><span class="categoryLinkLabel_W154">Features</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0"><span class="categoryLinkLabel_W154">PID</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="menu__link menuExternalLink_NmtK" tabindex="0"><span class="linkLabel_WmDU">Romanian PID Rulebook</span><svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/PID/design-decisions/"><span class="linkLabel_WmDU">Design Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/features/PID/runtime-views/"><span class="linkLabel_WmDU">Runtime Views</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" tabindex="0" href="/rowallet-blueprint/content/features/EAA/"><span class="categoryLinkLabel_W154">EAA</span></a><button aria-label="Expand sidebar category &#x27;EAA&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Features</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">PID</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Runtime Views</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Ecosystem Architecture</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="person-identification-data-pid">Person Identification Data (PID)<a href="#person-identification-data-pid" class="hash-link" aria-label="Direct link to Person Identification Data (PID)" title="Direct link to Person Identification Data (PID)" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="runtime-views">Runtime Views<a href="#runtime-views" class="hash-link" aria-label="Direct link to Runtime Views" title="Direct link to Runtime Views" translate="no">​</a></h3>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="basic-idea">Basic Idea<a href="#basic-idea" class="hash-link" aria-label="Direct link to Basic Idea" title="Direct link to Basic Idea" translate="no">​</a></h4>
+<p>In this flow, digitally signed PID credentials in the ISO/IEC 18013-5 (mdoc)
+and SD-JWT VC formats are issued to the Wallet Instance utilizing the
+OpenID4VCI protocol. Every issuance delivers a batch in each of the two
+formats. During the first issuance, the user is authenticated using the
+Romanian electronic identity card (CEI), which is verified by the eID Server of
+the Ministry of Internal Affairs (MoIA). The PID attribute values are taken
+from the National Register of Persons (RNEP), not from the CEI. When the PID
+credentials are presented to the Relying Parties over the OpenID4VP protocol,
+there is no need for the user to use the physical CEI. This flow uses the
+Wallet Backend to manage keys on behalf of the Wallet Instance, under the
+assumption that keys managed on the mobile device cannot be secured in a way
+that is appropriate for Level of Assurance High.</p>
+<p>The <a class="" href="/rowallet-blueprint/content/ecosystem-concepts/building-block-view/">Wallet Backend</a> is the
+backend of the Wallet Provider. It comprises the Wallet Provider Backend (WPB),
+which issues the Wallet Instance Attestation (WIA), the Remote WSCA (RWSCA),
+which manages the keys in its HSM (the Remote WSCD), and the Mobile Device
+Vulnerability Management (MDVM). The flows below name the WPB and the Remote
+WSCA directly; the Wallet Instance obtains the MDVM token in the wallet
+activation, before the flows below start.</p>
+<p>The CEI is verified by the <strong>eID Client</strong>, a component of the Wallet Instance.
+The Wallet Instance hands it the authorization request, the CAN and the
+4-digit PIN associated with the authentication certificate stored on the CEI
+(CEI PIN), both entered by the user. The eID Client starts the authorization at
+the PID Provider, communicates with the eID Server and reads the CEI over NFC.
+It returns to the Wallet Instance only the outcome and the address at the PID
+Provider with which the issuance continues; the identity data reach the PID
+Provider directly from the eID Server. The eID Client signs its proofs of
+possession through the Wallet Instance, so the private key of the Wallet
+Instance never leaves the hardware-backed key store.</p>
+<p>The enrolment with the CEI creates a <em>logical PID</em> with an administrative
+validity period of four years. The Wallet holds it as batches of <em>technical
+PIDs</em>, each valid for at most two months and presented only once. To improve
+user experience and prevent the users from tapping the CEI every time a batch
+of Credentials needs to be refreshed, a <strong>concept of Seed Credential</strong> is
+introduced. A Seed Credential is used to acquire further batches of single-use
+Credentials from the Provider. The Wallet can then present these Batch
+Credentials to the Relying Parties. The user only needs to present the physical
+CEI once - to acquire the Seed Credential - instead of every presentation.</p>
+<p>Such Seed Credential is issued by a PID Provider to the Wallet as a <strong>signed
+DPoP-bound refresh token</strong> and can be stored until the end of the
+administrative validity period of the logical PID. It contains the PID
+attribute values of record in RNEP, encrypted with a key that only the PID
+Provider holds, so the PID Provider does not need to store them itself, and the
+values stay those established at the enrolment. The key that the refresh token
+is bound to is generated and used in the HSM of the Remote WSCA instead of the
+wallet device itself, and its key attestation is verified by the PID Provider.
+The same applies to the keys that the technical PIDs are bound to.</p>
+<p>The Remote WSCA only signs hashes: the Wallet Instance prepares the DPoP
+proofs and the key binding of a presentation itself and sends only the
+ready-to-be-signed hash, as the proofs contain session specific information
+(audience and nonces) that should be known only to the Wallet Instance from a
+privacy perspective. A signature is only created after a two-factor
+authentication of the Wallet Instance: a device key attested by the Mobile
+Device Vulnerability Management (MDVM) and the identity PIN. The Wallet Instance
+Attestation is bound to a key held in the hardware-backed key store of the
+device.</p>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="cryptographic-keys">Cryptographic Keys<a href="#cryptographic-keys" class="hash-link" aria-label="Direct link to Cryptographic Keys" title="Direct link to Cryptographic Keys" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="prefixes">Prefixes<a href="#prefixes" class="hash-link" aria-label="Direct link to Prefixes" title="Direct link to Prefixes" translate="no">​</a></h5>
+<div class="grid">
+  <div class="card">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Prefix</th><th>Meaning</th></tr></thead><tbody><tr><td><code>wb_</code></td><td>Wallet Backend (WPB or Remote WSCA)</td></tr><tr><td><code>pp_</code></td><td>PID Provider</td></tr></tbody></table>
+  </div>
+  <div class="card">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Prefix</th><th>Meaning</th></tr></thead><tbody><tr><td><code>rp_</code></td><td>Relying Party</td></tr><tr><td><code>device_</code></td><td>Wallet Instance</td></tr></tbody></table>
+  </div>
+</div>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="long-term-keys">Long-Term keys<a href="#long-term-keys" class="hash-link" aria-label="Direct link to Long-Term keys" title="Direct link to Long-Term keys" translate="no">​</a></h5>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">device\_pub, device\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Wallet Instance generates this key pair in the hardware-backed key store of the device; it is attested by the MDVM and authenticates the Wallet Instance (possession factor) towards the WPB and the Remote WSCA.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>w</mi><mi>i</mi><mi>a</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>w</mi><mi>i</mi><mi>a</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">device\_wia\_pub, device\_wia\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">ia</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">ia</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Wallet Instance generates this key pair in the hardware-backed key store of the device; the Wallet Instance Attestation is bound to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>w</mi><mi>i</mi><mi>a</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">device\_wia\_pub</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">ia</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span></span></span></span>, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>e</mi><mi>v</mi><mi>i</mi><mi>c</mi><mi>e</mi><mi mathvariant="normal">_</mi><mi>w</mi><mi>i</mi><mi>a</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">device\_wia\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ce</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">ia</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span> signs its proof of possession.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>i</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>s</mi><mi>a</mi><mi>l</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">pin\_salt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">in</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">s</span><span class="mord mathnormal">a</span><span class="mord mathnormal">lt</span></span></span></span></td><td>Wallet Instance generates this random salt, from which and the identity PIN the <code>pin_derived_eph_priv</code> used as proof of knowledge of the identity PIN is derived.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>t</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><msub><mi>b</mi><mrow><mi>w</mi><mi>a</mi></mrow></msub><mo separator="true">,</mo><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>t</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><msub><mi>v</mi><mrow><mi>w</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">wb\_attestation\_pub_{wa}, wb\_attestation\_priv_{wa}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">tt</span><span class="mord mathnormal">es</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em">w</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">tt</span><span class="mord mathnormal">es</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em">w</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em"><span></span></span></span></span></span></span></span></span></span><br><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>t</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><msub><mi>b</mi><mrow><mi>k</mi><mi>a</mi></mrow></msub><mo separator="true">,</mo><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>t</mi><mi>t</mi><mi>e</mi><mi>s</mi><mi>t</mi><mi>a</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><msub><mi>v</mi><mrow><mi>k</mi><mi>a</mi></mrow></msub></mrow><annotation encoding="application/x-tex">wb\_attestation\_pub_{ka}, wb\_attestation\_priv_{ka}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">tt</span><span class="mord mathnormal">es</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord"><span class="mord mathnormal">b</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ka</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">tt</span><span class="mord mathnormal">es</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">i</span><span class="mord mathnormal">o</span><span class="mord mathnormal">n</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em"><span class="pstrut" style="height:2.7em"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ka</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em"><span></span></span></span></span></span></span></span></span></span></td><td>HSM bound key pairs of the Wallet Backend, with postfixes which are each used:<br> - <code>_wa</code>: by the Wallet Provider Backend (WPB) to sign the Wallet Instance Attestations (WIA)<br> - <code>_ka</code>: by the Remote WSCA (RWSCA) to sign the key attestations for the keys that a refresh token or a PID is bound to.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>d</mi><mi>p</mi><mi>o</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>w</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>d</mi><mi>p</mi><mi>o</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">wb\_dpop\_pub, wb\_dpop\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">d</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.02691em">w</span><span class="mord mathnormal">b</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">d</span><span class="mord mathnormal">p</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Remote WSCA generates this HSM bound key pair, which is used to generate DPoP proofs (the key to which the refresh token used as a Seed Credential and the access tokens are bound).</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>p</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">pp\_pub, pp\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">pp</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">pp</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>PID Provider has the HSM bound long-term key pair to sign over the issued Credentials.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>p</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>a</mi><mi>c</mi><mi>c</mi><mi>e</mi><mi>s</mi><mi>s</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">pp\_access\_pub, pp\_access\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">pp</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">ccess</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">pp</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">a</span><span class="mord mathnormal">ccess</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>PID Provider has this key pair of its access certificate, which is used to sign its Credential Issuer metadata.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>d</mi><mi>a</mi><mi>t</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">pp\_data</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">pp</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">d</span><span class="mord mathnormal">a</span><span class="mord mathnormal">t</span><span class="mord mathnormal">a</span></span></span></span></td><td>PID Provider has this long-term key, which only it holds and which is used to encrypt the PID attribute values inside the Seed Credential.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>r</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">rp\_pub, rp\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Relying Party has this key pair of its access certificate, which is used to sign over the authorization request, authenticating its contents.</td></tr></tbody></table>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="short-term-keys">Short-Term keys<a href="#short-term-keys" class="hash-link" aria-label="Direct link to Short-Term keys" title="Direct link to Short-Term keys" translate="no">​</a></h5>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>i</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>d</mi><mi mathvariant="normal">_</mi><mi>e</mi><mi>p</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>p</mi><mi>i</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>d</mi><mi>e</mi><mi>r</mi><mi>i</mi><mi>v</mi><mi>e</mi><mi>d</mi><mi mathvariant="normal">_</mi><mi>e</mi><mi>p</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">pin\_derived\_eph\_pub, pin\_derived\_eph\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">in</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.02778em">er</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">e</span><span class="mord mathnormal">p</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">in</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.02778em">er</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span><span class="mord mathnormal">e</span><span class="mord mathnormal">d</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">e</span><span class="mord mathnormal">p</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Wallet Instance derives this key pair from the identity PIN and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>i</mi><mi>n</mi><mi mathvariant="normal">_</mi><mi>s</mi><mi>a</mi><mi>l</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">pin\_salt</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">p</span><span class="mord mathnormal">in</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">s</span><span class="mord mathnormal">a</span><span class="mord mathnormal">lt</span></span></span></span> each time the identity PIN is entered; it is never stored.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>k</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>X</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>k</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>X</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">batch\_kb\_X\_pub, batch\_kb\_X\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">ba</span><span class="mord mathnormal">t</span><span class="mord mathnormal">c</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">kb</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.07847em">X</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal">ba</span><span class="mord mathnormal">t</span><span class="mord mathnormal">c</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">kb</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.07847em">X</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Remote WSCA generates one HSM bound key pair for each technical PID of a batch; the technical PID is bound to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>a</mi><mi>t</mi><mi>c</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>k</mi><mi>b</mi><mi mathvariant="normal">_</mi><mi>X</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">batch\_kb\_X\_pub</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal">ba</span><span class="mord mathnormal">t</span><span class="mord mathnormal">c</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">kb</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal" style="margin-right:0.07847em">X</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span></span></span></span>.</td></tr><tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>e</mi><mi>p</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi><mo separator="true">,</mo><mi>r</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>e</mi><mi>p</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>r</mi><mi>i</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">rp\_eph\_pub, rp\_eph\_priv</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">e</span><span class="mord mathnormal">p</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em"></span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">e</span><span class="mord mathnormal">p</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.03588em">v</span></span></span></span></td><td>Relying Party generates this key pair for each request; the Wallet encrypts the Authorization Response to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>p</mi><mi mathvariant="normal">_</mi><mi>e</mi><mi>p</mi><mi>h</mi><mi mathvariant="normal">_</mi><mi>p</mi><mi>u</mi><mi>b</mi></mrow><annotation encoding="application/x-tex">rp\_eph\_pub</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0044em;vertical-align:-0.31em"></span><span class="mord mathnormal" style="margin-right:0.02778em">r</span><span class="mord mathnormal">p</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">e</span><span class="mord mathnormal">p</span><span class="mord mathnormal">h</span><span class="mord" style="margin-right:0.02778em">_</span><span class="mord mathnormal">p</span><span class="mord mathnormal">u</span><span class="mord mathnormal">b</span></span></span></span>.</td></tr></tbody></table>
+<p>The keys of the flows below correspond to the following keys in the RO Wallet architecture:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Flow key</th><th>RO Wallet architecture</th></tr></thead><tbody><tr><td><code>device_pub</code>, <code>device_priv</code></td><td><code>wi_mdvm_auth_pubk</code>, <code>wi_mdvm_auth_prvk</code>, attested by the MDVM token (<code>mdvm_token</code>)</td></tr><tr><td><code>device_wia_pub</code>, <code>device_wia_priv</code></td><td><code>wi_wia_pubk</code>, <code>wi_wia_prvk</code></td></tr><tr><td><code>pin_salt</code>, <code>pin_derived_eph_*</code></td><td><code>wi_rwsca_pin_salt</code>, <code>wi_rwsca_pin_pubk</code> / <code>wi_rwsca_pin_prvk</code></td></tr><tr><td><code>wb_attestation_*_wa</code></td><td><code>wpb_wia_auth_pubk</code> / <code>wpb_wia_auth_prvk</code> (WPB)</td></tr><tr><td><code>wb_attestation_*_ka</code></td><td><code>rwscd_wte_auth_pubk</code> / <code>rwscd_wte_auth_prvk</code> (Remote WSCA); the key attestation is the Wallet Trust Evidence <code>rwsca_wte</code></td></tr><tr><td><code>wb_dpop_pub</code>, <code>wb_dpop_priv</code></td><td><code>rwscd_rt_pubk</code>, <code>rwscd_rt_prvk</code></td></tr><tr><td><code>batch_kb_X_pub</code>, <code>batch_kb_X_priv</code></td><td><code>rwscd_pid_device_pubk</code>, <code>rwscd_pid_device_prvk</code></td></tr><tr><td><code>pp_pub</code>, <code>pp_priv</code></td><td><code>pp_pid_auth_pubk</code>, <code>pp_pid_auth_prvk</code></td></tr><tr><td><code>pp_access_pub</code>, <code>pp_access_priv</code></td><td><code>pp_access_cert_pubk</code>, <code>pp_access_cert_prvk</code></td></tr><tr><td><code>rp_pub</code>, <code>rp_priv</code></td><td><code>rp_access_cert_pubk</code>, <code>rp_access_cert_prvk</code></td></tr><tr><td><code>rp_eph_pub</code>, <code>rp_eph_priv</code></td><td><code>rp_response_enc_pubk</code>, <code>rp_response_enc_prvk</code></td></tr><tr><td>Seed Credential, refresh token</td><td><code>pp_seed_credential</code>, <code>pp_refresh_token</code></td></tr><tr><td>PIN session token, wrapped key</td><td><code>rwsca_pin_session_token</code>, <code>rwsca_bound_wrapped_key</code></td></tr></tbody></table>
+<p>The private keys generated by the Remote WSCA never leave its HSM in plain
+text. The Wallet Instance receives them only as wrapped keys, which are bound to
+its account at the Remote WSCA and which only the HSM can use.</p>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Note (not normative for Wallet implementations)</div><div class="admonitionContent_BuS1"><p>The following sequence diagrams include, among other things, user interactions with the Wallet. These interactions are not normative; only the depicted data flows are normative.</p></div></div>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="issuance-of-a-refresh-token-used-as-a-seed-credential">Issuance of a Refresh Token used as a Seed Credential<a href="#issuance-of-a-refresh-token-used-as-a-seed-credential" class="hash-link" aria-label="Direct link to Issuance of a Refresh Token used as a Seed Credential" title="Direct link to Issuance of a Refresh Token used as a Seed Credential" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="sequence-diagram">Sequence Diagram<a href="#sequence-diagram" class="hash-link" aria-label="Direct link to Sequence Diagram" title="Direct link to Sequence Diagram" translate="no">​</a></h5>
+<p><a href="/rowallet-blueprint/assets/files/PID-issuance-23edbf7edad310040fbe8c6ecd17b42f.png/" target="_blank" class="">-&gt; Visual Example of the User Journey: PID Issuance</a></p>
+<img decoding="async" loading="lazy" src="/rowallet-blueprint/generated/plantuml/6ff16af1c1084f69c3de45644da2650878acf02bb94bde588b21caafef64ac3b.svg" alt="PlantUML diagram" class="img_ev3q">
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-by-step-description">Step-by-Step Description<a href="#step-by-step-description" class="hash-link" aria-label="Direct link to Step-by-Step Description" title="Direct link to Step-by-Step Description" translate="no">​</a></h5>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>No</th><th>Description</th></tr></thead><tbody><tr><td>001</td><td>The user opens and unlocks the Wallet.</td></tr><tr><td>002</td><td>The user chooses to add the PID on the Home screen of the Wallet. A Wallet that already holds a Romanian PID does not offer this; the user first deletes the PID it holds (RO_PID_01).</td></tr><tr><td>003</td><td>The Wallet requests the signed Credential Issuer metadata from the PID Provider.</td></tr><tr><td>004</td><td>The PID Provider returns the metadata, signed with the key of its access certificate <em>pp_access_priv</em>, with the access certificate in the <code>x5c</code> header.</td></tr><tr><td>005</td><td>The Wallet verifies the signature with <em>pp_access_pub</em>, and the access certificate against the Access Certificate Authority List of Trusted Entities. It continues only if this confirms that the PID Provider is DGEP (RO_PID_34). From the metadata, the Wallet takes the display information and the batch size of the PID Provider.</td></tr><tr><td>006</td><td>The Wallet requests a fresh Wallet Instance Attestation from the Wallet Provider Backend (WPB) for <em>device_wia_pub</em>. The request carries the MDVM token and is signed with <em>device_priv</em> and <em>device_wia_priv</em>. A dedicated Wallet Instance Attestation is requested for each issuance.</td></tr><tr><td>007</td><td>The WPB verifies the MDVM token and the signatures, and checks the status of the Wallet Instance. It refuses the request if the device is known to be insecure or the Wallet Instance is revoked.</td></tr><tr><td>008</td><td>The WPB issues a short-lived Wallet Instance Attestation bound to <em>device_wia_pub</em>, signed with <em>wb_attestation_priv_wa</em>.</td></tr><tr><td>009</td><td>The WPB returns the Wallet Instance Attestation to the Wallet.</td></tr><tr><td>010</td><td>The Wallet requests a challenge for the proof of possession of the Wallet Instance Attestation from the PID Provider.</td></tr><tr><td>011</td><td>The PID Provider returns a fresh <code>attestation_challenge</code>.</td></tr><tr><td>012</td><td>The Wallet generates the Wallet Attestation PoP containing the audience and the <code>attestation_challenge</code>, signed with <em>device_wia_priv</em>.</td></tr><tr><td>013</td><td>The Wallet sends the Pushed Authorization Request to the PID Provider, containing the Wallet Provider&#x27;s client_id, a PKCE code_challenge (method <code>S256</code>) and the Wallet Instance Attestation and its proof of possession (<code>attest_jwt_client_auth</code>).</td></tr><tr><td>014</td><td>The PID Provider verifies the Wallet Instance Attestation and its proof of possession against the trust anchor that it has configured for the Wallet Solution, and refuses the request if no trust anchor is configured or the verification fails (RO_PID_31, RO_PID_33).</td></tr><tr><td>015</td><td>The PID Provider returns a <code>request_uri</code> that is bound to the Pushed Authorization Request.</td></tr><tr><td>016</td><td>The Wallet informs the user about the CEI verification; the user enters the CAN printed on the CEI and the 4-digit PIN associated with the authentication certificate stored on the CEI (CEI PIN). The Wallet hands the PAR <code>request_uri</code>, the CAN and the CEI PIN to its eID Client.</td></tr><tr><td>017</td><td>The eID Client sends the Authorization Request, containing the PAR <code>request_uri</code>.</td></tr><tr><td>018</td><td>The PID Provider creates an eID transaction that is bound to <em>device_wia_pub</em> and signs a transaction token for it.</td></tr><tr><td>019</td><td>The PID Provider responds with a redirect carrying the transaction token, which names the eID Server, the transaction and the <code>finish_uri</code> of the PID Provider. The eID Client does not follow the redirect.</td></tr><tr><td>020</td><td>The eID Client opens the transaction at the eID Server of the MoIA with the transaction token, the Wallet Instance Attestation and a proof of possession of <em>device_wia_priv</em>.</td></tr><tr><td>021</td><td>The eID Server verifies the transaction token, the Wallet Instance Attestation and the proof of possession, and checks the status of the Wallet Instance Attestation with the status list of the WPB.</td></tr><tr><td>022</td><td>The eID Server returns a card challenge, which is bound to the transaction.</td></tr><tr><td>023</td><td>The user holds the CEI against the device. The eID Client reads the CEI over NFC: it establishes a PACE channel with the CAN, reads the chip data, verifies the CEI PIN and lets the CEI sign the card challenge with its authentication key.</td></tr><tr><td>024</td><td>The eID Client sends the CEI certificate, the CEI signature and the chip data, encrypted to the eID Server, together with the Wallet Instance Attestation and a new proof of possession.</td></tr><tr><td>025</td><td>The eID Server validates the CEI certificate, including its revocation status, verifies the CEI signature over the card challenge and the chip data, and looks the person up in RNEP. It compares the chip data with RNEP and refuses a CEI that is lost, stolen, cancelled, expired or superseded.</td></tr><tr><td>026</td><td>The eID Server sends the result to the PID Provider over a mutually authenticated TLS channel. The result carries the person data of record in RNEP; it is signed by the eID Server and encrypted to the PID Provider.</td></tr><tr><td>027</td><td>The PID Provider verifies the result and that it belongs to the transaction and to <em>device_wia_pub</em>. It creates the Seed Credential from the PID attribute values of record in RNEP (RO_PID_04, RO_PID_43), signed by the PID Provider and encrypted with <em>pp_data</em>.</td></tr><tr><td>028</td><td>The PID Provider confirms the receipt of the result to the eID Server.</td></tr><tr><td>029</td><td>The eID Server informs the eID Client that the CEI verification is finished, and the eID Client returns the outcome and the <code>finish_uri</code> to the Wallet. The result reaches the PID Provider only from the eID Server; the Wallet does not carry it.</td></tr><tr><td>030</td><td>The Wallet calls the <code>finish_uri</code> taken from the transaction token.</td></tr><tr><td>031</td><td>Only if the CEI verification of this authorization session succeeded, the PID Provider generates the authorization code and a <code>dpop_nonce</code> (RO_PID_31).</td></tr><tr><td>032</td><td>The PID Provider responds to the Wallet with an Authorization Response containing the authorization code, and with the <code>dpop_nonce</code> in the DPoP-Nonce header. If the verification failed, the response carries an error instead of the authorization code.</td></tr><tr><td>033</td><td>The user gives consent to the issuance and enters the identity PIN. In the first issuance, the user sets the identity PIN at this point.</td></tr><tr><td>034</td><td>The Wallet proves possession of the identity PIN and of <em>device_priv</em> towards the Remote WSCA (RWSCA). See &quot;Wallet proving possession of the PIN&quot; module for a detailed description of the steps.</td></tr><tr><td>035</td><td>Part of the above-mentioned module.</td></tr><tr><td>036</td><td>Part of the above-mentioned module. The Remote WSCA returns a short-lived PIN session token.</td></tr><tr><td>037</td><td>The Wallet requests the Remote WSCA to create the key for the refresh token, providing the <code>dpop_nonce</code>. The request is signed with <em>device_priv</em>.</td></tr><tr><td>038</td><td>The Remote WSCA generates (<em>wb_dpop_pub</em>, <em>wb_dpop_priv</em>) in its HSM and creates a key attestation for exactly this key, containing the <code>dpop_nonce</code> and signed with <em>wb_attestation_priv_ka</em>.</td></tr><tr><td>039</td><td>The Remote WSCA returns <em>wb_dpop_pub</em>, the wrapped key of <em>wb_dpop_priv</em> and the key attestation to the Wallet.</td></tr><tr><td>040</td><td>The Wallet prepares the DPoP-proof JWT for <em>wb_dpop_pub</em>, including the <code>dpop_nonce</code>, <code>iat</code> and the key attestation in the <code>key_attestation</code> claim.</td></tr><tr><td>041</td><td>The Wallet hashes the DPoP proof.</td></tr><tr><td>042</td><td>The Wallet sends a Sign Data request to the Remote WSCA containing the hash, the wrapped key and the PIN session token.</td></tr><tr><td>043</td><td>The Remote WSCA checks the PIN session token and that the wrapped key belongs to the account of the Wallet Instance, and signs the hash with <em>wb_dpop_priv</em> in the HSM.</td></tr><tr><td>044</td><td>The Remote WSCA returns the signature to the Wallet.</td></tr><tr><td>045</td><td>The Wallet assembles the DPoP-proof JWT using the signature received in the previous step.</td></tr><tr><td>046</td><td>The Wallet sends a Token Request to the PID Provider containing a DPoP Header with the DPoP-proof JWT incl. <em>wb_dpop_pub</em> and its key attestation, the authorization code from the Authorization Response and the PKCE code_verifier matching the code_challenge from the Pushed Authorization Request.</td></tr><tr><td>047</td><td>The PID Provider matches the code, verifies the PKCE <code>code_verifier</code> to the previously received <code>code_challenge</code> and verifies the DPoP proof. It verifies the key attestation: it must attest exactly one key, the key of the DPoP proof, with key storage and user authentication resistant to attackers with high attack potential (<code>iso_18045_high</code>), and validate against the trust anchor configured for the Wallet Solution (RO_PID_33).</td></tr><tr><td>048</td><td>The PID Provider generates a refresh token bound to <em>wb_dpop_pub</em>, signed by the PID Provider and containing the encrypted Seed Credential. The refresh token represents the logical PID; its expiry is the end of the administrative validity period of the logical PID (RO_PID_13).</td></tr><tr><td>049</td><td>The PID Provider generates and stores a fresh <code>dpop_nonce</code>.</td></tr><tr><td>050</td><td>The PID Provider sends the Token Response to the Wallet, containing the DPoP-bound access token and refresh token (both bound to <em>wb_dpop_pub</em>), the lifetime of the refresh token in <code>authorization_expires_in</code> and the fresh <code>dpop_nonce</code> in the DPoP-Nonce header.</td></tr><tr><td>051</td><td>The Wallet stores the refresh token, the wrapped key of <em>wb_dpop_priv</em> and the <code>dpop_nonce</code>.</td></tr><tr><td>052</td><td>The Wallet continues directly with the Issuance of a Batch of PIDs, using the access token. The user does not authenticate again, whatever the size of the batch (RO_PID_39).</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="issuance-of-a-batch-of-pids">Issuance of a Batch of PIDs<a href="#issuance-of-a-batch-of-pids" class="hash-link" aria-label="Direct link to Issuance of a Batch of PIDs" title="Direct link to Issuance of a Batch of PIDs" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="sequence-diagram-1">Sequence Diagram<a href="#sequence-diagram-1" class="hash-link" aria-label="Direct link to Sequence Diagram" title="Direct link to Sequence Diagram" translate="no">​</a></h5>
+<img decoding="async" loading="lazy" src="/rowallet-blueprint/generated/plantuml/569dc850da8e0b0ee0fe1d6ac61bcf30fe68cfce2dbb25fbf4e25a2969cfac4e.svg" alt="PlantUML diagram" class="img_ev3q">
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-by-step-description-1">Step-by-Step Description<a href="#step-by-step-description-1" class="hash-link" aria-label="Direct link to Step-by-Step Description" title="Direct link to Step-by-Step Description" translate="no">​</a></h5>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>No</th><th>Description</th></tr></thead><tbody><tr><td>001</td><td><strong>(First batch)</strong> The Wallet continues with the access token, the <code>dpop_nonce</code> and the PIN session token of the Issuance of a Refresh Token used as a Seed Credential. Steps 002 - 015 do not occur.</td></tr><tr><td>002</td><td><strong>(Replenishment)</strong> The Wallet requests a new batch with the refresh token when the technical PIDs it holds are used up, expire soon or were revoked while the logical PID remains valid. Replenishment requires no action by the user (RO_PID_42); the Wallet performs it in the course of a PID presentation and reuses the PIN session token of that presentation.</td></tr><tr><td>003</td><td><strong>(Replenishment)</strong> The Wallet obtains a fresh Wallet Instance Attestation from the Wallet Provider Backend (WPB), as in steps 006 - 009 of the Issuance of a Refresh Token.</td></tr><tr><td>004</td><td><strong>(Replenishment)</strong> The Wallet prepares the Wallet Attestation PoP, signed with <em>device_wia_priv</em>, and a DPoP-proof JWT for <em>wb_dpop_pub</em> without a nonce.</td></tr><tr><td>005</td><td><strong>(Replenishment)</strong> The Remote WSCA (RWSCA) signs the hash of the DPoP-proof JWT with <em>wb_dpop_priv</em> (Sign Data with the wrapped key and the PIN session token, see steps 041 - 045 of the Issuance of a Refresh Token).</td></tr><tr><td>006</td><td><strong>(Replenishment)</strong> The Wallet sends a Token Request with the grant_type <code>refresh_token</code>, the DPoP-bound refresh token, the DPoP-proof JWT, and the Wallet Instance Attestation and its PoP.</td></tr><tr><td>007</td><td><strong>(Replenishment)</strong> As the DPoP proof contains no nonce yet, the PID Provider responds with the error <code>use_dpop_nonce</code>, a fresh <code>dpop_nonce</code> in the DPoP-Nonce header and a fresh <code>attestation_challenge</code> in the OAuth-Client-Attestation-Challenge header.</td></tr><tr><td>008</td><td><strong>(Replenishment)</strong> The Wallet prepares a new Wallet Attestation PoP with the <code>attestation_challenge</code> and a new DPoP-proof JWT with the <code>dpop_nonce</code>.</td></tr><tr><td>009</td><td><strong>(Replenishment)</strong> The Remote WSCA signs the hash of the DPoP-proof JWT with <em>wb_dpop_priv</em>.</td></tr><tr><td>010</td><td><strong>(Replenishment)</strong> The Wallet sends the Token Request again.</td></tr><tr><td>011</td><td><strong>(Replenishment)</strong> The PID Provider verifies the Wallet Instance Attestation and its proof of possession against the trust anchor configured for the Wallet Solution, as in every Token Request that uses a refresh token (RO_PID_33).</td></tr><tr><td>012</td><td><strong>(Replenishment)</strong> The PID Provider verifies the signature and the expiry of the refresh token and that the DPoP proof is signed with <em>wb_dpop_priv</em>, the key the refresh token is bound to. This ensures that the batch is issued to the same Wallet Unit as the logical PID (RO_PID_45). The PID Provider also verifies that the logical PID has not been revoked. After the end of the administrative validity period, the refresh token has expired and the user has to enrol again with the CEI.</td></tr><tr><td>013</td><td><strong>(Replenishment)</strong> The PID Provider decrypts the Seed Credential with <em>pp_data</em> and stores the PID attribute values in the session. The values are those established at the enrolment; a later change in RNEP does not alter them (RO_PID_43).</td></tr><tr><td>014</td><td><strong>(Replenishment)</strong> The PID Provider generates and stores a fresh <code>dpop_nonce</code>.</td></tr><tr><td>015</td><td><strong>(Replenishment)</strong> The PID Provider returns a Token Response containing the DPoP-bound access token, and the <code>dpop_nonce</code> in the DPoP-Nonce header. The refresh token is not rotated.</td></tr><tr><td>016</td><td><strong>Steps 016 - 030 are performed once for each format</strong>, first ISO/IEC 18013-5 (mdoc) and then SD-JWT VC, so that the Wallet receives a batch in each format under the same authorization (RO_PID_03). The Wallet sends a Nonce Request to the Nonce Endpoint of the PID Provider.</td></tr><tr><td>017</td><td>The PID Provider returns a fresh <code>c_nonce</code>.</td></tr><tr><td>018</td><td>The Wallet requests the Remote WSCA to create one key for each technical PID of the batch, and no more than the batch size that the PID Provider publishes in its metadata (RO_PID_39, RO_PID_44), providing the <code>c_nonce</code>. The request is signed with <em>device_priv</em>.</td></tr><tr><td>019</td><td>The Remote WSCA generates the key pairs (<em>batch_kb_X_pub</em>, <em>batch_kb_X_priv</em>) in its HSM and wraps the private keys, so that they never leave the HSM in plain text (RO_PID_36).</td></tr><tr><td>020</td><td>The Remote WSCA creates a key attestation over the X public keys and the <code>c_nonce</code>, signed with <em>wb_attestation_priv_ka</em>.</td></tr><tr><td>021</td><td>The Remote WSCA returns the X public keys, the X wrapped keys and the key attestation to the Wallet.</td></tr><tr><td>022</td><td>The Wallet prepares the DPoP-proof JWT for <em>wb_dpop_pub</em> including the <code>dpop_nonce</code>, <code>iat</code> and the hash of the access token.</td></tr><tr><td>023</td><td>The Remote WSCA signs the hash of the DPoP-proof JWT with <em>wb_dpop_priv</em>.</td></tr><tr><td>024</td><td>The Wallet sends a Credential Request to the PID Provider containing the DPoP proof JWT, the DPoP-bound access token, the identifier of the credential configuration (mdoc or SD-JWT VC) and the key attestation as proof of type <code>attestation</code>.</td></tr><tr><td>025</td><td>The PID Provider validates the DPoP-bound access token and the DPoP proof. It verifies the key attestation against the trust anchor configured for the Wallet Solution, checks that it contains the <code>c_nonce</code> and that it attests key storage and user authentication resistant to attackers with high attack potential (<code>iso_18045_high</code>) (RO_PID_33, RO_PID_36).</td></tr><tr><td>026</td><td><strong>(mdoc)</strong> The PID Provider creates one mdoc for each attested key, containing the issuerAuth with the <em>batch_kb_X_pub</em> as deviceKey and hashes of the PID attribute values, the PID attribute values as IssuerSignedItems and the status management information, signed with <em>pp_priv</em>.</td></tr><tr><td>027</td><td><strong>(SD-JWT VC)</strong> The PID Provider creates one SD-JWT VC for each attested key, containing the SD-JWT with the <em>batch_kb_X_pub</em> as confirmation claim and hashes of the PID attribute values, the PID attribute values as Disclosures and the status management information, signed with <em>pp_priv</em>. All technical PIDs of a batch carry the same attribute values and the same technical validity period of at most two months (RO_PID_38, RO_PID_39); salts and keys are unique for each technical PID (RO_PID_41).</td></tr><tr><td>028</td><td>The PID Provider sends the Credential Response containing the batch of technical PIDs, and a fresh <code>dpop_nonce</code> in the DPoP-Nonce header.</td></tr><tr><td>029</td><td>The Wallet verifies that the technical PIDs of the batch carry equal attribute values and the same technical validity period.</td></tr><tr><td>030</td><td>The Wallet stores each technical PID with the wrapped key of its <em>batch_kb_X_priv</em> as tuple in a BatchCredentialStore.</td></tr><tr><td>031</td><td>The Wallet deletes the remaining technical PIDs of the previous batch and their wrapped keys, so that all technical PIDs it holds carry the same data and expiry. If a replenishment fails, the Wallet keeps the PID it holds and retries later (RO_PID_45).</td></tr><tr><td>032</td><td>The Wallet stores the <code>dpop_nonce</code>.</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="credential-presentation">Credential Presentation<a href="#credential-presentation" class="hash-link" aria-label="Direct link to Credential Presentation" title="Direct link to Credential Presentation" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="sequence-diagram-2">Sequence Diagram<a href="#sequence-diagram-2" class="hash-link" aria-label="Direct link to Sequence Diagram" title="Direct link to Sequence Diagram" translate="no">​</a></h5>
+<p><a href="/rowallet-blueprint/assets/files/PID-presentation-495443e2c4a7555a6c62a476c0017b97.png/" target="_blank" class="">-&gt; Visual Example of the User Journey: PID Presentation</a></p>
+<img decoding="async" loading="lazy" src="/rowallet-blueprint/generated/plantuml/45a58b6faa5284e34eb2fddecf6223ef307a42a5ef22db353b7971f4231fd5b8.svg" alt="PlantUML diagram" class="img_ev3q">
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="step-by-step-description-2">Step-by-Step Description<a href="#step-by-step-description-2" class="hash-link" aria-label="Direct link to Step-by-Step Description" title="Direct link to Step-by-Step Description" translate="no">​</a></h5>
+<p>Note: While certain assumptions about session management of the Relaying Party
+are made here, the concrete implementation is considered out of scope for this
+document. The usual security considerations for web session management apply.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>No</th><th>Description</th></tr></thead><tbody><tr><td>001</td><td>The user browses to Relying Party (RP) website.</td></tr><tr><td>002</td><td>Browser app on the user&#x27;s device opens the RP website.</td></tr><tr><td>003</td><td>RP generates an ephemeral key pair (<code>rp_eph_pub</code>, <code>rp_eph_priv</code>) for the encryption of the Authorization Response.</td></tr><tr><td>004</td><td>RP generates an OpenID4VP Authorization Request according to OpenID4VP 1.0 as profiled by HAIP (RO_PID_48) and stores it under a <code>request_uri</code> (e.g., <code>https://rp.example.com/oidc/request/1234</code>). The request is signed with the key of the RP&#x27;s access certificate, which is included in the request together with its registration certificate. It contains the <code>dcql_query</code> naming the requested attributes, the RP&#x27;s nonce and state, the ephemeral key for response encryption and the RP&#x27;s response_uri endpoint for sending the Authorization Response over POST (response mode <code>direct_post.jwt</code>).</td></tr><tr><td>005</td><td>RP generates a new browser session and binds the generated Authorization Request to it.</td></tr><tr><td>006</td><td>RP returns a HTML page to the browser containing a link to the Wallet (e.g., <code>openid4vp://authorize?client_id=..&amp;request_uri=https://rp.example.com/oidc/request/1234</code>) and a cookie with the browser sessionId is set.</td></tr><tr><td>007</td><td>The user clicks on the link.</td></tr><tr><td>008</td><td>The RP website navigates to the custom scheme link to launch the Wallet.</td></tr><tr><td>009</td><td>The user unlocks the Wallet.</td></tr><tr><td>010</td><td>The Wallet sends a GET request to the RP&#x27;s Authorization Request endpoint (e.g., <code>https://rp.example.com/oidc/request/1234</code>).</td></tr><tr><td>011</td><td>The Wallet retrieves the Authorization Request from the RP website.</td></tr><tr><td>012</td><td>The Wallet validates the Authorization Request using the public key of the RP&#x27;s access certificate, and validates the access certificate and the registration certificate. It rejects a request that asks for attributes beyond those registered for the RP. <strong>Security:</strong> This ensures that the Authorization Request was not tampered with; it does not ensure that the party that sent the Authorization Request is the RP.</td></tr><tr><td>013</td><td>The Wallet matches the <code>dcql_query</code> against the stored Credentials and checks whether the batch of technical PIDs is used up or expired. If it holds no unused technical PID and cannot obtain a new batch, it refuses the request (RO_PID_40).</td></tr><tr><td>014</td><td>The Wallet displays information about the identity of the Relying Party, the purpose and the requested attributes, and the user gives consent to present the PID. The user may deselect any requested attribute (RO_PID_47). If the <code>portrait</code> is requested, the Wallet warns the user that biometric data is requested and asks for explicit consent.</td></tr><tr><td>015</td><td>The user enters the identity PIN.</td></tr><tr><td>016</td><td>The Wallet proves possession of the identity PIN and of <em>device_priv</em> towards the Remote WSCA (RWSCA). See &quot;Wallet proving possession of the PIN&quot; module for a detailed description of the steps. No attribute is presented before the user has been authenticated (RO_PID_47).</td></tr><tr><td>017</td><td>Part of the above-mentioned module.</td></tr><tr><td>018</td><td>Part of the above-mentioned module. The Remote WSCA returns a short-lived PIN session token.</td></tr><tr><td>019</td><td>Optional: If the batch is used up or expired, the Wallet first obtains a new batch (see Issuance of a Batch of PIDs), reusing the PIN session token.</td></tr><tr><td>020</td><td>The Wallet picks an unused batch credential tuple (Credential incl. possible disclosures, wrapped key) in the requested format from the batch credential store. It never picks a technical PID it has already presented (RO_PID_39).</td></tr><tr><td>021</td><td><strong>(mdoc)</strong> The Wallet prepares an mdoc presentation according to the <code>dcql_query</code> by removing the IssuerSignedItems of not disclosed attributes.</td></tr><tr><td>022</td><td><strong>(mdoc)</strong> The Wallet calculates the SessionTranscript according to OpenID4VP from client_id, nonce, the JWK thumbprint of <em>rp_eph_pub</em> and response_uri, generates the DeviceAuthentication structure from SessionTranscript and the disclosed items for signing, and hashes it.</td></tr><tr><td>023</td><td><strong>(SD-JWT VC)</strong> The Wallet generates an SD-JWT VC presentation according to the <code>dcql_query</code> by removing Disclosures of not disclosed attributes.</td></tr><tr><td>024</td><td><strong>(SD-JWT VC)</strong> The Wallet creates the header and payload for the KB-JWT from audience, nonce, <code>iat</code> and the hash of issuer-signed JWT and Disclosures for signing, and hashes the payload.</td></tr><tr><td>025</td><td>The Wallet sends a Sign Data request to the Remote WSCA containing the hash of KB-JWT/deviceAuth, the wrapped key of the respective <em>batch_kb_X_priv</em> and the PIN session token, signed with <em>device_priv</em>.</td></tr><tr><td>026</td><td>The Remote WSCA checks the PIN session token and that the wrapped key belongs to the account of the Wallet Instance.</td></tr><tr><td>027</td><td>The Remote WSCA signs the hash of KB-JWT/deviceAuth with the respective <em>batch_kb_X_priv</em> in its HSM.</td></tr><tr><td>028</td><td>The Remote WSCA returns the signature to the Wallet.</td></tr><tr><td>029</td><td><strong>(mdoc)</strong> The Wallet assembles the deviceAuth from header, payload and signature and builds the presentation from deviceAuth and issuerSigned.</td></tr><tr><td>030</td><td><strong>(SD-JWT VC)</strong> The Wallet assembles the KB-JWT from header, payload and signature and builds the SD-JWT VC presentation from issuer-signed JWT, Disclosures and KB-JWT.</td></tr><tr><td>031</td><td>The Wallet creates a VP token containing the presentation under the identifier of the credential query.</td></tr><tr><td>032</td><td>Optional: The Wallet can add further presentations.</td></tr><tr><td>033</td><td>The Wallet encrypts the Authorization Response to the RP&#x27;s public key <em>rp_eph_pub</em>.</td></tr><tr><td>034</td><td>The Wallet deletes the used batch credential tuple (credential, wrapped key). Each technical PID is presented only once (RO_PID_39).</td></tr><tr><td>035</td><td>The Wallet sends the encrypted VP token and the state to the RP.</td></tr><tr><td>036</td><td>The RP finds a session with the state and generates a response_code for this session.</td></tr><tr><td>037</td><td>The RP returns the redirect_uri with the response_code to the Wallet.</td></tr><tr><td>038</td><td>The Wallet launches the browser with the redirect_uri and response_code.</td></tr><tr><td>039</td><td>The browser sends the redirect_uri and response code to the RP, attaching the browser sessionId as a cookie.</td></tr><tr><td>040</td><td>The RP looks up whether there exists a session with the sessionId from the cookie and a matching response_code.</td></tr><tr><td>041</td><td>The RP decrypts the Authorization Response with <em>rp_eph_priv</em>.</td></tr><tr><td>042</td><td><strong>(mdoc)</strong> The RP verifies the PID in the VP token with <em>pp_pub</em>, verifies the deviceAuth with the <em>batch_kb_X_pub</em> in the issuerAuth, and verifies the SessionTranscript calculated from client_id, nonce, the JWK thumbprint of <em>rp_eph_pub</em> and response_uri.</td></tr><tr><td>043</td><td><strong>(SD-JWT VC)</strong> The RP verifies the SD-JWT PID in the VP token with <em>pp_pub</em>, verifies the KB-JWT using the <em>batch_kb_X_pub</em> in the SD-JWT, and verifies the nonce and audience in the KB-JWT. The RP takes <em>pp_pub</em> from the trust anchors of DGEP in the List of Trusted Entities of PID Providers (RO_PID_53).</td></tr><tr><td>044</td><td>The RP checks the status of the PID with the status list referenced in it.</td></tr><tr><td>045</td><td>The RP considers the user to be identified in the session context and continues the UX flow.</td></tr><tr><td>046</td><td>Optional: If the remaining batch is low or close to its expiry, the Wallet obtains a new batch (see Issuance of a Batch of PIDs), reusing the PIN session token, so that the user is not asked for the identity PIN again.</td></tr></tbody></table>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="wallet-proving-possession-of-the-pin">Wallet proving possession of the PIN<a href="#wallet-proving-possession-of-the-pin" class="hash-link" aria-label="Direct link to Wallet proving possession of the PIN" title="Direct link to Wallet proving possession of the PIN" translate="no">​</a></h4>
+<h5 class="anchor anchorTargetStickyNavbar_Vzrq" id="generation-of-a-proof-of-knowledge-of-the-identity-pin">Generation of a Proof of Knowledge of the Identity PIN<a href="#generation-of-a-proof-of-knowledge-of-the-identity-pin" class="hash-link" aria-label="Direct link to Generation of a Proof of Knowledge of the Identity PIN" title="Direct link to Generation of a Proof of Knowledge of the Identity PIN" translate="no">​</a></h5>
+<p>The identity PIN is a 6-digit PIN that the user sets in the first PID issuance.
+It is neither stored on the device nor sent to the Remote WSCA. Each time
+the user enters it, the Wallet Instance derives the key pair
+(<code>pin_derived_eph_pub</code>, <code>pin_derived_eph_priv</code>) from the identity PIN and
+<code>pin_salt</code> with PBKDF2 (HMAC-SHA256), and deletes the identity PIN from memory.</p>
+<p>To prove possession of the identity PIN, the Wallet Instance requests a one-time
+challenge from the Remote WSCA and signs a request containing its account
+identifier, the challenge and its MDVM token twice: with <code>device_priv</code>
+(possession factor) and with <code>pin_derived_eph_priv</code> (knowledge factor). As the
+identity PIN has only 10⁶ possible values, the signature of <code>pin_derived_eph_priv</code>
+(and, when the identity PIN is set, <code>pin_derived_eph_pub</code>) is encrypted to the
+Remote WSCA as a JWE, so that it cannot be used for an offline brute-force
+attack. The Wallet Instance deletes <code>pin_derived_eph_priv</code> as soon as the
+request is signed.</p>
+<p>The Remote WSCA verifies the MDVM token and the signature of <code>device_priv</code>
+first, then the signature of <code>pin_derived_eph_priv</code>, against the
+<code>pin_derived_eph_pub</code> it keeps encrypted in its HSM for the account. It manages
+the retry counter of the identity PIN and blocks the PIN after too many failed
+attempts. If the proof succeeds, it returns a PIN session token: a short-lived
+assertion, bound to the account of the Wallet Instance, that the identity PIN was
+proved. The Remote WSCA only signs with a key of the account if the request
+carries a valid PIN session token. The Wallet Instance deletes the PIN session
+token when the transaction is completed.</p>
+<p>Below is a non-normative example of the protected header of the JWE that
+carries the signature of the PIN derived ephemeral key:</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token punctuation" style="color:rgb(199, 146, 234)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;typ&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;rwsca-pin-signature+jwe&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;alg&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;ECDH-ES&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;enc&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;A256GCM&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;kid&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;rwsca-pin-enc-1&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;epk&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token punctuation" style="color:rgb(199, 146, 234)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    </span><span class="token property">&quot;kty&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;EC&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    </span><span class="token property">&quot;crv&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;P-256&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    </span><span class="token property">&quot;x&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;bPP7f...gW_ao&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">    </span><span class="token property">&quot;y&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;38_Lg...VUCfW&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token punctuation" style="color:rgb(199, 146, 234)">}</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain"></span><span class="token punctuation" style="color:rgb(199, 146, 234)">}</span><br></div></code></pre></div></div>
+<p>Below is a non-normative example of the payload of a PIN session token:</p>
+<div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#bfc7d5;--prism-background-color:#292d3e"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#bfc7d5;background-color:#292d3e"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#bfc7d5"><span class="token punctuation" style="color:rgb(199, 146, 234)">{</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;iss&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;ro-wallet:rwsca:prod&quot;</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;iat&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token number" style="color:rgb(247, 140, 108)">1791021600</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;exp&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token number" style="color:rgb(247, 140, 108)">1791021900</span><span class="token punctuation" style="color:rgb(199, 146, 234)">,</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain">  </span><span class="token property">&quot;rwsca_account_id&quot;</span><span class="token operator" style="color:rgb(137, 221, 255)">:</span><span class="token plain"> </span><span class="token string" style="color:rgb(195, 232, 141)">&quot;d25d00ab-552b-46fc-ae19-98f440f25064&quot;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#bfc7d5"><span class="token plain"></span><span class="token punctuation" style="color:rgb(199, 146, 234)">}</span><br></div></code></pre></div></div></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/features/PID/design-decisions/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Design Decisions</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/features/EAA/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">index</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#person-identification-data-pid" class="table-of-contents__link toc-highlight">Person Identification Data (PID)</a><ul><li><a href="#runtime-views" class="table-of-contents__link toc-highlight">Runtime Views</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
 </body>
 </html>
