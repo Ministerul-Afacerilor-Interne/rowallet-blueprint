@@ -32,11 +32,11 @@ This file lists the main documentation pages for the RO Wallet Blueprint.
 - [Ecosystem Vision & Fundamentals](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/): <!-- RO modification: Ecosystem Overview -->
 - [Ecosystem Vision & Fundamentals](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-wallet/): Ecosystem Vision & Fundamentals
 - [Catalogue of Attestations](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/catalog-of-attestations/): <!-- RO modification: Catalogue of Attestations -->
-- [Anatomy of a Credential](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/credential-anatomy/): <!-- RO modification: Anatomy of a Credential -->
+- [Anatomy of a Credential](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/credential-anatomy/): <!-- RO modification: Credential Anatomy -->
 - [Designing Well-Made EAAs](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/): <!-- RO modification: Designing Well-Made EAAs -->
 - [EAA Issuance with OpenID4VCI](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/EAA-Issuance-OpenID4VC/): <!-- RO modification: EAA Issuance with OpenID4VCI -->
 - [EAA Presentation with OpenID4VP](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/EAA-Presentation-OpenID4VC/): <!-- RO modification: EAA Presentation with OpenID4VP -->
-- [Electronic Attestations of Attributes (EAA)](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/): <!-- RO modification: Electronic Attestations of Attributes (EAA) -->
+- [Electronic Attestations of Attributes (EAA)](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/): <!-- RO modification: EAA Overview -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/design-decisions/): <!-- RO modification: Design Decisions -->
 - [Ecosystem Architecture](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/PID/runtime-views/): <!-- RO modification: Runtime Views -->
 - [Glossary](https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/glossary/): <!-- RO modification: Glossary -->

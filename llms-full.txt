@@ -1384,7 +1384,8 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
 ### PID Provider
 
 - **Keys/Certificates:** PID signing keys (for PIDs and for status lists) under a CA chaining to a TL-listed Trusted Entity Certificate; access cert (ACA) for service access as needed.
-- **Validation duties:** Validate WUA; validate payload from authentic source to issue PID.
+<!-- RO modification: Trust Validation Overview -- PID Provider validation duties aligned with RO_PID_04, RO_PID_31 and RO_PID_33: attestations validated against trust anchors configured per Wallet Solution; PID populated from RNEP -->
+- **Validation duties:** Validate the Wallet Instance Attestation and the Key Attestation against the trust anchors configured for the Wallet Solution (RO_PID_31, RO_PID_33); populate the PID from RNEP, the authoritative source (RO_PID_04).
 - **Revocation:** Revoke PID signing and access certs promptly; publish CRL.
 
 !!! important "PID Provider Notification Requirements"
@@ -1687,9 +1688,10 @@ Within the eIDAS ecosystem, Wallets need to authenticate toward PID Providers an
 ### Attestation Flow
 
 1. Before issuing a Wallet Attestation, the Wallet Provider Backend checks various inputs, including information from the **Platform Provider** (e.g., mobile OS) about the integrity and version of the Wallet app on the user's device.
-2. Wallet Attestation and Key Attestations are signed by the Wallet Provider Backend.
-3. The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications).
-4. By presenting the Wallet Attestation during issuance, the PID Provider validates the authenticity of the Wallet Unit.
+<!-- RO modification: Trust Validation Overview -- steps 2 to 4 aligned with the RO Wallet architecture and RO_PID_31, RO_PID_33: the Remote WSCA signs the Key Attestation; the PID Provider validates against the trust anchors configured per Wallet Solution -->
+2. The Wallet Instance Attestation (Wallet Attestation) is signed by the Wallet Provider Backend (WPB), and the Key Attestations by the Remote WSCA.
+3. The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications). The PID Provider does not use this list; it configures trust anchors per Wallet Solution (RO_PID_31).
+4. By presenting the Wallet Instance Attestation and the Key Attestation during issuance, the Wallet Unit proves its authenticity to the PID Provider. The PID Provider validates them against the trust anchors it has configured for the Wallet Solution.
 
 There may be multiple Key Attestations from a Wallet Unit during one OpenID4VCI flow. The Wallet Provider may set up a pseudonymous user account for a particular user during the installation and activation of the Wallet Unit.
 
@@ -1740,11 +1742,289 @@ This section will be completed and expanded in a future release.
 <!-- RO modification: Trust in PID Issuance and Presentation -->
 # Trust in PID Issuance and Presentation
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+<!-- RO modification: Trust in PID Issuance and Presentation -- structure of the German chapter kept; trust statements aligned with the RO PID Rulebook v0.5 (RO_PID_31, RO_PID_33, RO_PID_34, RO_PID_36, RO_PID_47, RO_PID_48, RO_PID_53, RO_PID_54, RO_PID_56 to RO_PID_60) and with the RO Wallet ecosystem (single PID Provider DGEP, WRP Registrar operated by STS, no Orchestrator, national trust lists not yet decided) -->
 
-**Planned update**
+## Overview
 
-This section will be completed and expanded in a future release.
+Personal Identification Data (PID) represents core identity data of a person and
+forms the foundational identity layer within the RO Wallet Ecosystem. PID is
+distinct from other attestation types (EAA, QEAA, PubEAA) in that it focuses on
+core identity establishment.
+
+!!! info "Note"
+
+    The RO Wallet Ecosystem has a single PID Provider: the General Directorate
+    for Persons' Records (DGEP). DGEP issues the PID in line with the
+    [RO PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid).
+    References in the form RO_PID_nn on this page are provisions of that
+    Rulebook.
+
+For guidance on the differences between PID and other attestation types, see the
+[Trust Overview and Decision Guide](./decision-guide.md).
+
+---
+
+## Trust Model for PID
+
+Trust in PID is anchored in:
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- "National certification" row removed (no certification of the PID Provider); notification, registration and access certificate rows added from RO_PID_31, RO_PID_34 and RO_PID_53 -->
+| Trust Element                   | Description                                                                                                                                                                        |
+|---------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Member State responsibility** | PID is issued by DGEP under the responsibility of Romania                                                                                                                          |
+| **Level of Assurance High**     | Identity proofing and verification at assurance level high (CIR 2015/1502), by remote enrolment with the Romanian eID (CEI) (RO_PID_31)                                            |
+| **Notification**                | Romania notifies DGEP as PID Provider to the Commission. The Commission publishes the trust anchors of DGEP in the List of Trusted Entities of PID Providers (RO_PID_53)            |
+| **Registration**                | DGEP is registered in the National Register of Wallet Relying Parties (RNBP), operated by the Special Telecommunications Service (STS), with the entitlement `PID_Provider` (RO_PID_53) |
+| **Access certificate**          | DGEP identifies itself to Wallet Units with its access certificate (WRPAC), which signs its Credential Issuer Metadata (RO_PID_34). Registration may lead to a registration certificate being issued to DGEP, but the Rulebook does not use it in PID issuance (RO_PID_34, RO_PID_53) |
+
+### Liability under PID
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- responsibilities assigned to Romania and DGEP; "national trust infrastructure" replaced by notification and registration, as national trust lists are not yet decided -->
+Romania is responsible for the proper functioning of the PID system. DGEP
+operates the PID Provider. This includes:
+
+- Ensuring the integrity of the identity proofing process (RO_PID_31)
+- Operating the PID Provider and the hardware security modules that hold its
+  PID signing keys (RO_PID_54)
+- Notifying DGEP to the Commission and keeping its registration in the RNBP
+  up to date (RO_PID_53)
+- Publishing the list of Wallet Solutions from which DGEP accepts a request for
+  a PID (RO_PID_31)
+
+---
+
+## Trust Architecture
+
+The technical trust architecture for the PID-related use cases is shown in the
+following figure:
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- German figure trust-pid.png replaced by a PlantUML diagram of the RO Wallet Ecosystem: WRP Registrar operated by STS without orchestration role or Ecosystem Management Portal, Lists of Trusted Entities published by the Commission, Wallet Backend of the Wallet Provider (DGCTI) with WPB, RWSCA and MDVM, eID Server of the eID Provider (DGEP), Wallet Solution trust anchors configured by the PID Provider; entity names as in the Deployment View -->
+```plantuml
+@startuml
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+skinparam defaultFontSize 14
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.5
+skinparam nodesep 90
+skinparam ranksep 80
+skinparam rectangle {
+  BackgroundColor #DDEEFF
+  BorderColor BLACK
+}
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+!define WALLET #2E8B57
+!define PIDP #D98E04
+!define RP #C0392B
+!define LOOKUP #555555
+
+actor "User" as User
+rectangle "**Wallet Unit**" as WU
+rectangle "**Wallet Backend**\n(Wallet Provider, DGCTI)\n\nWallet Provider Backend (WPB)\nRemote WSCA (RWSCA)\nMDVM" as WB
+rectangle "**eID Server**\n(eID Provider, DGEP)" as EIDS
+rectangle "**PID Provider** (DGEP)\n\nPID Provider Backend\nPID status list" as PP
+rectangle "**Relying Party Instance**" as RPI
+rectangle "**Lists of Trusted Entities**\n(published by the Commission)\n\nPID Providers\nWallet Providers\nWRPAC Providers\nWRPRC Providers\nRegistrars and Registers" as LOTE #FFFFFF
+rectangle "**STS**\n\nWRP Registrar (RNBP)\nAccess Certificate Issuer\nRegistration Certificate Issuer" as STS
+
+User .down.> WU
+
+' Wallet trust management
+WB -left[WALLET]-> WU : WIA (WPB)\nKey Attestation\n(RWSCA)
+WU -down[WALLET]-> PP : WIA,\nKey Attestation
+WB .down[WALLET].> LOTE : notified\n(Wallet Providers)
+
+' PID Provider trust management
+PP -up[PIDP]-> WU : signed metadata\n(access certificate),\nPIDs
+WU -left[PIDP]-> EIDS : CEI\nverification
+EIDS -down[PIDP]-> PP : verification result,\nPID attributes\n(from RNEP)
+PP .right[PIDP].> LOTE : notified\n(PID Providers)
+RPI .left[PIDP].> LOTE : look up\nPID Providers
+RPI .down[PIDP].> PP : check PID status\n(PID status list)
+STS -up[PIDP]-> PP : access certificate
+PP .down[PIDP].> STS : registered\n(PID_Provider)
+
+' Relying Party trust management
+RPI -up[RP]-> WU : presentation request\n(access + registration\ncertificate)
+WU -down[RP]-> RPI : PID\npresentation
+STS -up[RP]-> RPI : access +\nregistration certificates
+RPI .down[RP].> STS : registered\n(intended use)
+STS .up[RP].> LOTE : listed\n(WRP Registrar, issuers)
+
+' look-ups by the Wallet Unit
+WU .down[LOOKUP].> LOTE : look up WRPAC\nand WRPRC Providers
+
+note left of PP
+  Wallet Instance Attestation and
+  Key Attestation are verified against
+  trust anchors configured per
+  Wallet Solution (RO_PID_33)
+end note
+
+legend right
+  |= Colour |= Trust management |
+  |<color:WALLET>━━━</color>| Wallet |
+  |<color:PIDP>━━━</color>| PID Provider |
+  |<color:RP>━━━</color>| Relying Party |
+  |  ┄┄┄ | notification, registration, look-up |
+endlegend
+@enduml
+```
+
+Figure: Technical trust architecture for PID issuance and presentation
+
+In the RO Wallet Ecosystem, the WRP Registrar is operated by STS, which also keeps
+the RNBP and issues the access and registration certificates (see the
+[Deployment View](../deployment-view.md)). The trust lists are the Lists of
+Trusted Entities published by the Commission; national trust lists are a
+[planned update](./national-trust-list.md). The Wallet Backend comprises the
+Wallet Provider Backend (WPB), which signs the Wallet Instance Attestation, the
+Remote WSCA (RWSCA), which signs the Key Attestation, and the Mobile Device
+Vulnerability Management (MDVM).
+
+This trust architecture is used by several trust-related processes during the
+lifecycle of a PID. For a description of general trust management between the
+participants of the ecosystem see [Trust Validation
+Overview](./trust-validation.md). The PID flows step by step are described in
+the [PID Runtime Views](../../features/PID/runtime-views.md).
+
+---
+
+## During PID Issuance
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- aligned with RO_PID_31, RO_PID_33, RO_PID_34 and RO_PID_36: Wallet Solution trust anchors configured by DGEP instead of a look-up in the Wallet Providers list; no revocation check of the attestations required; PID status lists and revocation per Rulebook Chapter 7 (RO_PID_56, RO_PID_58, RO_PID_60) -->
+- Before requesting a PID, the Wallet Unit requests the signed Credential
+  Issuer Metadata of the PID Provider. The metadata are signed with the key of
+  the PID Provider's access certificate, and the access certificate is included
+  in the `x5c` header (RO_PID_34)
+- The Wallet Unit validates the access certificate: it must be authentic, valid
+  at the time of validation, and issued by an Access Certificate Authority
+  included in an Access Certificate Authority List of Trusted Entities. If this
+  does not confirm that the PID Provider is DGEP, the Wallet Unit does not
+  request a PID. This applies whether issuance starts from a Credential Offer
+  or from the Wallet Unit; a Credential Offer confers no trust (RO_PID_34)
+- The Wallet Unit authenticates to the PID Provider with its Wallet Instance
+  Attestation (`attest_jwt_client_auth`) in the Pushed Authorization Request
+  and in every token request that uses a refresh token. It presents a Key
+  Attestation in the DPoP proof of the token request that exchanges the
+  authorization code, and in every Credential Request that uses the
+  `attestation` proof type (RO_PID_33)
+- During enrolment, the eID Server verifies the user's CEI. The PID Provider
+  completes the authorization only if this verification succeeds, and the
+  verification is bound to the Wallet Unit that receives the PID (RO_PID_31)
+- The PID Provider verifies the signature of each attestation with the
+  certificate in its `x5c` header, and validates that certificate against the
+  trust anchors it has configured for the Wallet Solution. It refuses the
+  request if it has no trust anchor for that Wallet Solution or if the
+  verification fails. A Key Attestation must attest key storage and user
+  authentication resistant to attackers with high attack potential
+  (`iso_18045_high`) (RO_PID_31, RO_PID_33, RO_PID_36)
+- The Rulebook does not require the PID Provider to check the revocation status
+  of the Wallet Instance Attestation or the Key Attestation at issuance
+  (RO_PID_31, RO_PID_33)
+- Each PID is bound to a key pair whose private key is generated in, and never
+  leaves, the Wallet Secure Cryptographic Device of the Wallet Unit (RO_PID_36)
+- The PID Provider signs the PIDs with keys held in a hardware security module
+  (RO_PID_54). Each PID carries the signing certificate (`x5chain` in the
+  ISO/IEC 18013-5 (mdoc) encoding, `x5c` in the SD-JWT VC encoding), together
+  with the `x5u` and `x5t` (mdoc) or `x5t#S256` (SD-JWT VC) header parameters
+  (Rulebook Sections 3.1.6 and 4.1.4, RO_PID_53)
+- Each PID carries a reference to its own entry in a PID status list: the URL
+  of the list, assigned at issuance under the domain `rowallet.gov.ro`, and a
+  randomly assigned index (RO_PID_56, RO_PID_57)
+- The PID Provider publishes each PID status list as a signed Status List Token
+  in both JWT and CWT form (RO_PID_56)
+- Only the PID Provider revokes a PID. Revoking a logical PID revokes every
+  technical PID derived from it and ends its replenishment, and a revocation
+  is never reversed (RO_PID_58). The PID Provider revokes the logical PID when
+  the Wallet Instance Attestation of the Wallet Unit holding it is revoked
+  (RO_PID_60)
+
+---
+
+## During PID Presentation and Validation
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- aligned with RO_PID_47, RO_PID_48, RO_PID_53, RO_PID_56 and RO_PID_59; the Relying Party's look-up of the Wallet Providers list removed (the Relying Party does not receive a Wallet Instance Attestation in a presentation) -->
+- A PID is presented remotely with OpenID4VP as profiled by HAIP. The Rulebook
+  provides for no proximity presentation, no presentation through the W3C
+  Digital Credentials API and no server retrieval (RO_PID_48)
+- The Relying Party Instance signs the presentation request with the key of its
+  access certificate and includes its access certificate and registration
+  certificate
+- The Wallet Unit verifies the access and registration certificates of the
+  Relying Party via the access certificate and registration certificate
+  provider Lists of Trusted Entities and the corresponding revocation / status
+  lists, and compares the requested attributes with those registered for the
+  Relying Party
+- The Wallet Unit authenticates the user before it presents any attribute, and
+  presents only the attributes that the user has approved. A request for the
+  portrait needs the user's explicit approval (RO_PID_47)
+- The Relying Party authenticates and validates every PID it requests. It
+  verifies the PID signature certificate against the trust anchors of DGEP in
+  the List of Trusted Entities of PID Providers (RO_PID_53)
+- During PID presentation, an RP does not directly verify the validity of the
+  Wallet Unit but can do so implicitly by verifying the presented PID and its
+  device binding
+- The Relying Party checks the status of the PID with the status list at the
+  URL carried in the PID (RO_PID_56). The status lists are publicly accessible
+  without authentication (RO_PID_57). The Relying Party does not rely on a
+  Status List Token after its `exp`; if no valid status information is
+  available, it decides on the basis of a risk analysis. It refuses a technical
+  PID whose technical validity period has ended (RO_PID_59)
+
+---
+
+## PID PKI
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- limited to the requirements of the RO PID Rulebook (RO_PID_53, RO_PID_54); the separation of the signing keys and certificates for PIDs and status lists, their issuance by different CAs, the PKI options and the figures pid_pki_model_1.png and pid_pki_model_2.png removed until the PID PKI architecture is decided -->
+The issuing and revocation services of Romanian PID Provider use digital certificates
+to sign issued PID credentials and corresponding PID status lists. These
+certificates are provided by a DGEP PID PKI:
+
+- the private keys that sign PIDs are generated and held in a hardware security
+  module certified to at least FIPS 140-3 Level 3 or Common Criteria EAL4+, are
+  not exportable in plaintext, and follow a documented lifecycle covering
+  generation, activation, rotation, revocation and destruction. DGEP operates
+  this infrastructure (RO_PID_54)
+- rotating a signing key does not invalidate technical PIDs already issued
+  under the superseded key. DGEP keeps the corresponding trust anchor available
+  for the remainder of their technical validity period (RO_PID_54)
+- cryptography is compliant to mandatory algorithms in eIDAS Implementing Acts,
+  see Cryptographic Algorithms in [Security Requirements](../crosscutting-concepts/security-requirements.md).
+  The Rulebook does not fix the algorithms for the PID
+- Relying Parties retrieve the trust anchors of DGEP from the List of Trusted
+  Entities of PID Providers published by the Commission (RO_PID_53; see
+  [Trust Validation Overview](./trust-validation.md#pid-provider))
+
+The structure of the PID PKI is currently under development. It is a
+[planned update](./pki-and-trust-anchor.md).
+
+<!-- Removed in RO Wallet -- Option 1 (PID Root CA with Sub-CAs, figure pid_pki_model_1.png) and Option 2 (self-signed issuing PID CAs, figure pid_pki_model_2.png); the structure of the PID PKI is not yet decided -->
+
+To verify a PID, a Relying Party follows the certificate chain of its signing
+certificate to a trust anchor of DGEP in the List of Trusted Entities of PID
+Providers.
+
+---
+
+## Related Resources
+
+<!-- RO modification: Trust in PID Issuance and Presentation -- duplicate Decision Guide entry merged; RO PID Rulebook and PID chapters added -->
+- [RO PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid) —
+  Normative requirements for the PID and the PID Provider
+- [Trust Overview and Decision Guide](./decision-guide.md) — For understanding
+  trust models, credential definitions and comparison
+- [Trust Validation Overview](./trust-validation.md) — For technical validation
+  details
+- [Wallet-Relying Party Authentication](./wallet-relying-party-authentication.md) —
+  For RP registration and certificates
+- [PID Runtime Views](../../features/PID/runtime-views.md) — For the PID
+  issuance and presentation flows
 
 ---
 
@@ -2578,6 +2858,7 @@ The following standards and technical specifications are referenced in this blue
 | __[OAuth 2.0 Attestation-Based Client Authentication](https://www.ietf.org/archive/id/draft-ietf-oauth-attestation-based-client-auth-12.html)__ | draft 12 | This specification defines an extension to the OAuth 2 protocol as defined in [RFC6749] which enables a Client Instance to include a key-bound attestation in interactions with an Authorization Server or a Resource Server. This new method enables Client Instances involved in a client deployment that is traditionally viewed as a public client, to be able to utilize this key-bound attestation to authenticate. |
 | __[Selective Disclosure for JWTs (SD-JWT)](https://www.rfc-editor.org/rfc/rfc9901.html)__ | RFC 9901 | This specification defines a mechanism for the selective disclosure of individual elements of a JSON data structure used as the payload of a JSON Web Signature (JWS). The primary use case is the selective disclosure of JSON Web Token (JWT) claims. |
 | __[SD-JWT-based Verifiable Credentials (SD-JWT VC)](https://www.ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-23.html)__ | draft 23 | This specification describes data formats as well as validation and processing rules to express Verifiable Credentials with JSON payloads with and without selective disclosure based on the SD-JWT [I-D.ietf-oauth-selective-disclosure-jwt] format. |
+| __[Token Status List (TSL)](https://www.ietf.org/archive/id/draft-ietf-oauth-status-list-21.html)__ | draft 21 | This specification defines a status mechanism for tokens secured with JOSE or COSE, such as SD-JWT VCs and mdocs. The issuer publishes a signed list in which each token has a position, and the value at that position gives the token's status, for example valid or revoked. |
 | __[Designated Verifier Signatures for JOSE](https://www.ietf.org/archive/id/draft-bastian-jose-dvs-02.html)__ | draft 02 | This specification defines designated verifier signatures for JOSE and defines algorithms that use a combination of key agreement and MACs. |
 
 ---
@@ -2907,14 +3188,280 @@ This section will be completed and expanded in a future release.
 
 ## Anatomy of a Credential
 
-<!-- RO modification: Anatomy of a Credential -->
+<!-- RO modification: Credential Anatomy -->
 # Anatomy of a Credential
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Overview
 
-**Planned update**
+<!-- RO modification: Credential Anatomy -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
+All credentials in the RO Wallet Ecosystem—regardless of their legal classification
+(PID, non-qualified EAA, QEAA, PubEAA)—share common technical mechanisms. Understanding these
+mechanisms is essential for designing interoperable and secure credentials.
 
-This section will be completed and expanded in a future release.
+This page describes the building blocks that every well-designed credential
+should incorporate.
+
+---
+
+## Credential Structure
+
+A credential consists of several layers:
+
+```plantuml
+@startuml
+skinparam rectangle {
+    BackgroundColor White
+    BorderColor Black
+    RoundCorner 5
+}
+skinparam defaultTextAlignment left
+
+rectangle "**Credential**" as cred {
+    rectangle "**Metadata**\n  • Credential type identifier\n  • Issuer identifier\n  • Issuance date\n  • Validity period\n  • Revocation/status information" as meta
+    rectangle "**Claims (Attributes)**\n  • Mandatory attributes\n  • Optional attributes\n  • Selective disclosure markers" as claims
+    rectangle "**Holder Binding**\n  • Key reference / biometric / claim-based" as binding
+    rectangle "**Issuer Signature**\n  • Cryptographic proof of authenticity" as sig
+}
+
+meta -[hidden]down- claims
+claims -[hidden]down- binding
+binding -[hidden]down- sig
+
+@enduml
+```
+
+### Metadata
+
+Metadata provides context about the credential itself:
+
+| Field                 | Purpose                                                                     |
+| --------------------- | --------------------------------------------------------------------------- |
+| **Credential type**   | Identifies what kind of credential this is (e.g., diploma, membership card) |
+| **Issuer identifier** | Uniquely identifies the issuing organization                                |
+| **Issuance date**     | When the credential was created                                             |
+| **Validity period**   | How long the credential remains valid                                       |
+| **Schema reference**  | Points to the attribute schema definition                                   |
+| **Rulebook URI**      | References the governing rulebook (for EAAs)                                |
+
+### Claims (Attributes)
+
+Claims are the actual data the credential attests to. They should be:
+
+- **Precisely typed:** Use appropriate data types (string, number, date, image)
+- **Standards-aligned:** Follow existing standards where available
+- **Regulation-aligned:** Use terminology from applicable regulations
+- **Minimized:** Include only necessary data (data minimization principle)
+- **Harmonized:** Use consistent structure across issuers of the same credential
+  type
+
+---
+
+## Signature Mechanisms
+
+Every credential must be cryptographically signed by its issuer. The signature
+provides:
+
+- **Authenticity:** Proof that the credential was issued by the claimed issuer
+- **Integrity:** Assurance that the credential has not been tampered with
+
+### Signature Formats by Credential Type
+
+| Credential Format | Recommended Signature Format                |
+| ----------------- | ------------------------------------------- |
+| SD-JWT VC         | JAdES (JSON Advanced Electronic Signature)  |
+| ISO/IEC 18013-5 (mdoc) | CBAdES (CBOR Advanced Electronic Signature) |
+
+### Signature Requirements
+
+For all EAAs:
+
+- Use certificates linked to the referenced trust anchor
+- Follow ENISA cryptographic recommendations
+- Consider post-quantum algorithm readiness
+
+For high-trust EAAs (where document-equivalent evidentiary value is desired):
+
+- Use Qualified Electronic Signatures (QES) or Qualified Electronic Seals
+  (QSeal)
+- Ensure long-term validation capability if long-term storage is required
+
+!!! warning "Certificate vs. Credential Revocation"
+    Never revoke signing certificates to invalidate individual credentials—this
+    is too coarse-grained and affects all credentials signed with that
+    certificate. Use credential-level revocation mechanisms instead.
+
+---
+
+## Holder Binding
+
+Holder binding ensures that a credential can only be used by its legitimate
+holder. Three binding mechanisms exist:
+
+### Wallet Binding (Recommended for RO Wallet Ecosystem)
+
+The credential is cryptographically bound to a key held in the user's wallet.
+
+- **Mechanism:** Credential contains a reference to a public key; the wallet
+  proves possession of the corresponding private key during presentation
+- **Verification:** Relying party verifies the key proof
+- **Advantages:** Strong binding, privacy-preserving, works across all
+  verification contexts
+- **Best for:** Native RO Wallet Ecosystem usage
+
+<!-- RO addition: Credential Anatomy -- applies only to attestations that require cryptographic holder binding -->
+!!! info "Key binding in the RO Wallet"
+
+    For attestations other than the PID (non-qualified EAA, QEAA or PubEAA)
+    that require cryptographic holder binding, the RO Wallet Instance
+    generates the holder-binding keys in the hardware-backed key store of the
+    device (on Android StrongBox, preferred over the Trusted
+    Execution Environment; on iOS the Secure Enclave). Their use requires
+    authentication of the user by the platform authenticator of the device
+    (biometrics or device PIN or passcode). These keys are not held in the
+    Remote WSCA, and the identity PIN is not used for them. This differs from
+    the PID, whose keys are held in the Remote WSCA and used after entry of
+    the identity PIN (see the [PID Runtime Views](../PID/runtime-views.md)).
+
+### Claim Binding
+
+The credential contains identifying claims (e.g., name, date of birth) that the
+relying party matches against another identity source.
+
+- **Mechanism:** Verifier identifies the user separately (e.g., via PID
+  presentation) and matches claims
+- **Verification:** Relying party compares credential claims with verified
+  identity
+- **Advantages:** Works across different media/systems, useful for migration
+  scenarios
+- **Best for:** Cross-media usage, interoperability with non-wallet systems
+
+### Biometric Binding
+
+The credential contains biometric data (face image, fingerprint template) that
+the verifier matches against the presenting person.
+
+- **Mechanism:** Credential includes biometric template; verifier captures live
+  biometric and compares
+- **Verification:** On-site biometric matching
+- **Advantages:** Strong physical binding, does not require device interaction
+- **Best for:** High-security on-site verification, border control scenarios
+
+---
+
+## Revocation Mechanisms
+
+Revocation allows an issuer to invalidate a credential before its natural
+expiry. This is necessary when:
+
+- Underlying attributes have changed
+- The credential was issued in error
+- Misuse has been detected or is suspected
+- The holder requests invalidation
+
+### When Revocation Is Required
+
+| Scenario                                          | Revocation Needed?   |
+| ------------------------------------------------- | -------------------- |
+| Very short-lived credentials (hours/days)         | Usually not          |
+| Attributes that may change during validity period | Yes                  |
+| Credentials where misuse poses significant risk   | Yes                  |
+| High-trust credentials (QEAA, PubEAA)             | Yes, within 24 hours |
+
+### Revocation Mechanisms
+
+<!-- RO modification: Credential Anatomy -- status lists described as Token Status Lists (status per index), not as lists of revoked identifiers -->
+The preferred approach for the RO Wallet Ecosystem is **status lists**, following
+the IETF Token Status List:
+
+- Each credential is allocated an index in a status list during issuance
+- Issuer publishes the status list, a cryptographically signed bit array that
+  holds the status of every credential at its index
+- Relying party fetches the status list referenced in the credential, caches
+  it according to its validity, and checks the index locally
+- No per-verification call to the issuer (privacy-preserving)
+
+See [Status Management](../../ecosystem-concepts/trust/status-management.md)
+for the mechanisms.
+
+!!! danger "Anti-pattern: OCSP-style lookups"
+    Do not use Online Certificate Status Protocol (OCSP) style mechanisms where
+    the relying party queries the issuer for each verification. This allows the
+    issuer to track where and when credentials are used.
+
+### Status List Updates
+
+- Status lists should be updated at regular intervals
+- For high-trust credentials: at least every 24 hours
+- Lists should be cached by relying parties to ensure availability
+
+---
+
+## Anti-Tracking Measures
+
+To prevent correlation of credential usage across different verifiers, implement
+these measures:
+
+### Validity Period Variation
+
+Issue credentials with slightly varied validity periods rather than uniform
+timestamps:
+
+- Round timestamps to hours or days rather than exact seconds
+- Add small random offsets to expiry dates
+- This prevents using the exact validity period as a tracking identifier
+
+### Batch Issuance
+
+Issue multiple interchangeable credentials to the same holder:
+
+- Each credential has a different identifier but contains the same attributes
+- Wallet can rotate which credential is presented
+- Prevents correlation via credential identifier
+
+### Selective Disclosure
+
+Reveal only the minimum necessary attributes for each presentation:
+
+- Both SD-JWT VC and mdoc support selective disclosure natively
+- Configure credentials to allow fine-grained disclosure
+- Relying parties should request only what they need
+
+For more details on privacy requirements, see
+[Privacy Requirements](../../ecosystem-concepts/crosscutting-concepts/privacy-requirements.md).
+
+---
+
+## Supported Credential Formats
+
+EAAs in the RO Wallet Ecosystem may be issued in two formats:
+
+### SD-JWT VC (Selective Disclosure JWT Verifiable Credential)
+
+- **Based on:** IETF SD-JWT VC specification
+- **Encoding:** JSON
+- **Optimized for:** Online/remote presentation
+- **Selective disclosure:** Native support via salted hash claims
+- **Developer experience:** Familiar JSON/JWT tooling
+
+<!-- RO modification: Credential Anatomy -->
+### ISO/IEC 18013-5 (mdoc)
+
+- **Based on:** ISO/IEC 18013-5 (mobile driving license standard)
+- **Encoding:** CBOR
+- **Optimized for:** Proximity presentation (NFC, BLE)
+- **Selective disclosure:** Built-in via namespace structure
+- **Ecosystem alignment:** The RO PID is issued in this format and in SD-JWT VC
+
+### Choosing a Format
+
+<!-- RO modification: Credential Anatomy -- cross-border interoperability: SD-JWT VC and/or mdoc according to the applicable rulebook (the RO PID Rulebook requires both formats, the Romanian Certificate of Domicile Rulebook SD-JWT VC only) -->
+| Use Case                                     | Recommended Format                                          |
+| -------------------------------------------- | ----------------------------------------------------------- |
+| Primarily online/remote verification         | SD-JWT VC                                                   |
+| Primarily in-person/proximity verification   | mdoc                                                        |
+| Cross-border interoperability required       | SD-JWT VC and/or mdoc, according to the applicable rulebook |
+| Integration with existing web infrastructure | SD-JWT VC                                                   |
+| Both online and proximity use cases          | Consider issuing in both formats                            |
 
 ---
 
@@ -2923,11 +3470,298 @@ This section will be completed and expanded in a future release.
 <!-- RO modification: Designing Well-Made EAAs -->
 # Designing Well-Made EAAs
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Overview
 
-**Planned update**
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+While signature and revocation mechanisms are not legally mandated for EAAs, a
+well-designed EAA should incorporate them. This page provides recommendations
+for creating EAAs that are secure, interoperable, and trustworthy.
 
-This section will be completed and expanded in a future release.
+!!! tip "Design principle"
+    A well-designed EAA should look like a QEAA in its technical implementation,
+    even if it does not carry the legal weight of one. In the RO Wallet every
+    EAA carries an issuer signature, because the supported formats (SD-JWT VC,
+    mdoc) require one, and it should be revocable unless it is short-lived.
+
+---
+
+## The Rulebook Concept
+
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+Every EAA type must be defined by a **rulebook** (also called an attestation
+scheme) that specifies how the credential works. A provider either issues under
+an existing rulebook or defines a new one together with the scheme owner. The
+rulebook serves as:
+
+- A **technical specification** for the credential's design
+- A **trust framework** for relying parties to evaluate the credential
+- A **governance document** defining issuer responsibilities
+
+<!-- RO addition: Designing Well-Made EAAs -->
+!!! info "Rulebooks in the RO Wallet Ecosystem"
+
+    The [RO PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid)
+    shows the expected structure of a national rulebook. The
+    [Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)
+    is an example of a PubEAA rulebook: it covers the certificate of
+    domicile, a PubEAA issued by DGEP.
+
+<!-- RO modification: Designing Well-Made EAAs -- the elements below are the fields of the machine-readable catalogue entry (SchemaMeta, ARF TS 11), not of the rulebook document -->
+### Mandatory Catalogue Entry
+
+The rulebook is registered in the
+[Catalogue of Attestations](./catalog-of-attestations.md) with a
+machine-readable entry (`SchemaMeta`, ARF TS 11) containing:
+
+| Element              | Description |
+| -------------------- | ----------- |
+| `id`                 | Unique identifier (UUID) assigned by the catalogue |
+| `version`            | Schema version, following SemVer |
+| `rulebookURI`        | URI of the human-readable rulebook (an optional `#integrity` suffix may be added) |
+| `supportedFormats`   | Which credential formats are supported (e.g. `dc+sd-jwt`, `mso_mdoc`) |
+| `schemaURIs`         | Persistent, format-specific schema URIs |
+| `trustedAuthorities` | Trust anchors for issuer verification: `frameworkType` `aki`, `etsi_tl` or `openid_federation` (see [Trust Anchor Definition](#trust-anchor-definition)) |
+| `attestationLoS`     | Level of security at which the attestation is issued (`iso_18045_basic`, `iso_18045_enhanced-basic`, `iso_18045_moderate`, `iso_18045_high`); not the eIDAS level of assurance |
+| `bindingType`        | Cryptographic binding required at issuance: `key`, `claim`, `biometric` or `none` |
+
+### Further Rulebook Contents
+
+- Applicable regulations and legal basis
+- Issuer requirements and qualifications
+- Verification procedures for relying parties
+- Revocation policies and update frequencies
+- Contact information and support channels
+
+---
+
+## Validity Period Design
+
+The validity period balances security against usability:
+
+| Longer Validity                   | Shorter Validity                  |
+| --------------------------------- | --------------------------------- |
+| ✅ Better user experience         | ✅ Lower risk of stale data       |
+| ✅ Fewer reissuance interactions  | ✅ Faster response to changes     |
+| ❌ Higher risk of outdated data   | ❌ More frequent user interaction |
+| ❌ Longer exposure if compromised | ❌ Higher operational load        |
+
+### Recommendations
+
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+- **Maximum validity:** set per attestation type in the rulebook, according to
+  how often the attributes change; as a guideline, no more than 36 months, and
+  never beyond the validity of the issuer's signing certificate
+- **Match underlying evidence:** If the source document has a validity period,
+  align with it
+- **Enable updates:** re-query the authentic source at refresh; where underlying
+  data must be retained, document in the rulebook what is kept, on what legal
+  basis and for how long.
+- **Automate where possible:** Implement automated update processes to reduce
+  user burden
+
+!!! info "Mental model"
+
+    Treat EAAs as **credible digital copies** rather than permanent originals,
+    unless you specifically implement long-term storage and validation
+    capabilities.
+
+---
+
+## User Identification Requirements
+
+How strongly must the issuer identify the user before issuance? This depends on
+the credential's purpose and risk profile.
+
+### Identification Levels
+
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+| Level              | Description | Use Cases |
+| ------------------ | ----------- | --------- |
+| **None**           | No identity verification required | Low-value credentials, loyalty cards |
+| **Account-based**  | User has an existing account with 2FA; assurance is limited to the identity proofing done when the account was opened | Membership cards, subscriptions |
+| **High-assurance** | PID presentation from an EUDI Wallet (LoA high) or eIDAS Art. 24 methods | Official documents, professional credentials |
+
+### Documentation Requirements
+
+The rulebook must specify:
+
+- Which identification method is required
+- The eIDAS level of assurance (low, substantial, high) achieved by that method
+- Whether prior identification may be reused (and under what conditions)
+- How identification evidence is stored (if at all), and for how long
+
+---
+
+## Attribute Verification
+
+How does the issuer know the attributes are correct?
+
+### Verification Approaches
+
+| Approach             | Description                                       | Trust Level |
+| -------------------- | ------------------------------------------------- | ----------- |
+| **Self-attested**    | User provides information without verification    | Low         |
+| **Document-based**   | User presents documents, issuer verifies          | Medium      |
+| **Authentic source** | Issuer retrieves data from authoritative registry | High        |
+| **Issuer is source** | Issuer generated the data themselves              | High        |
+
+### Recommendations for High-Trust EAAs
+
+- Use **authentic source verification** aligned with eIDAS-secure procedures
+- Document the verification method in the rulebook
+- Record the date of verification if reusing prior verification
+- Specify the trust level achieved
+
+---
+
+## Issuer Requirements
+
+Who may issue this EAA? The rulebook must define issuer qualifications.
+
+### Possible Issuer Qualifications
+
+- Public authority status
+- Professional chamber membership
+- Industry license or certification
+- Contractual relationship with scheme operator
+- Technical certification (e.g., security audit)
+
+### Trust Anchor Definition
+
+The rulebook must specify how relying parties verify the issuer:
+
+**Option A: Trust List**
+
+- Scheme operator maintains a list of authorized issuers
+- Relying parties check the list during verification
+- Dynamic: issuers can be added/removed
+
+**Option B: Root Certificate**
+
+- Scheme defines a root certificate
+- Issuer certificates chain to this root
+- Relying parties verify the certificate chain
+- More static, requires certificate lifecycle management
+
+<!-- RO addition: Designing Well-Made EAAs -->
+!!! info "Issuer identity in the RO Wallet Ecosystem"
+
+    Whichever option a scheme uses, an EAA provider that issues to the RO
+    Wallet registers with the WRP Registrar (STS) in the National Register of
+    Wallet Relying Parties (RNBP) and holds an access certificate (WRPAC) and a
+    registration certificate (WRPRC). The WRPAC authenticates the provider
+    towards the Wallet Unit and the WRPRC conveys its registered entitlements;
+    neither replaces the scheme's trust anchor for relying parties. See the
+    [Trust Validation Overview](../../ecosystem-concepts/trust/trust-validation.md).
+
+---
+
+## Applicable Regulations
+
+The rulebook should reference specific regulations that influence the
+credential—but only where they add value.
+
+### Include
+
+- Industry-specific regulations affecting issuance or use
+- Sector regulations defining required trust levels
+- Legal requirements for specific attribute types
+
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+Do not restate generic obligations (GDPR, NIS2, eIDAS baseline), but always
+state the legal basis for processing (GDPR Art. 6, and Art. 9 where special
+categories are involved) and the issuer's legal mandate.
+
+These provide no additional guidance for the specific credential design.
+
+---
+
+## Signature Recommendations
+
+<!-- RO modification: Designing Well-Made EAAs -- reviewed wording (Dec 2026) -->
+### For Standard EAAs
+
+- Use certificates linked to the trust anchor defined in the rulebook
+- Use algorithms and key lengths per ETSI TS 119 312 and the ECCG Agreed
+  Cryptographic Mechanisms, plus any applicable national guidance (e.g. DNSC)
+- Use JAdES (ETSI TS 119 182-1) for SD-JWT VC credentials
+- Use CB-AdES (ETSI TS 119 152-1) for mdoc credentials
+
+### For High-Trust EAAs
+
+- Use Qualified Electronic Signatures (QES) or Qualified Electronic Seals
+- This gives assurance of origin and integrity comparable to a QEAA signature;
+  it does not give the legal effect of a QEAA (eIDAS Art. 45b) or the QEAA
+  attribute-verification guarantees
+- Relying parties can validate the seal certificate through the EU trusted
+  lists, even though the EAA issuer itself is not listed as a QTSP
+
+### Post-Quantum Considerations
+
+- Follow the EU Coordinated Implementation Roadmap for the Transition to
+  Post-Quantum Cryptography (NIS Cooperation Group, June 2025) and the NIST
+  standards FIPS 203, 204 and 205
+- Plan migration paths for long-lived credentials
+- Consider hybrid approaches during transition period
+
+---
+
+## Revocation Recommendations
+
+### When to Implement Revocation
+
+| Credential Characteristic           | Revocation Needed? |
+| ----------------------------------- | ------------------ |
+| Validity < 7 days                   | Usually not        |
+| Attributes may change               | Yes                |
+| Misuse risk is significant          | Yes                |
+| Credential represents access rights | Yes                |
+
+### Implementation Guidelines
+
+<!-- RO modification: Designing Well-Made EAAs -->
+- Use **status lists** following the
+  [IETF Token Status List](../../ecosystem-vision-and-fundamentals/standards.md#ietf-standards)
+  (not OCSP) to prevent usage tracking
+- Publish an updated status list promptly after each revocation, so that the
+  revoked status is visible to relying parties within 24 hours; set the list's
+  time-to-live accordingly
+- Provide clear revocation policies in the rulebook
+- Implement revocation within 24 hours for high-trust credentials
+- Define in the rulebook what happens to issued EAAs when the Wallet Unit, or
+  the key attestation it was bound to, is revoked
+
+!!! danger "Do not use signing-certificate revocation to revoke attestations"
+    Revoking a signing certificate invalidates every attestation signed with
+    it. Revoke individual attestations through the status list, and reserve
+    signing-certificate revocation for key compromise or the end of the
+    provider's authorization, with a reissuance plan ready.
+
+---
+
+## Checklist: Well-Made EAA
+
+Use this checklist to evaluate your EAA design:
+
+<!-- RO modification: Designing Well-Made EAAs -->
+- [ ] Rulebook published, with a catalogue entry containing all mandatory fields
+- [ ] Issuer registered with the WRP Registrar (STS) in the RNBP, with WRPAC and
+  WRPRC
+- [ ] Credential format chosen based on use case (SD-JWT VC / mdoc)
+- [ ] Validity period appropriate for attribute volatility
+- [ ] User identification level matches credential risk
+- [ ] Attribute verification method documented
+- [ ] Holder binding defined (`bindingType`) and Wallet Unit / key attestation
+  verified at issuance
+- [ ] Legal basis for processing and data retention documented in the rulebook
+- [ ] Issuer requirements clearly defined
+- [ ] Trust anchor specified (trust list or root certificate), consistent with
+  `trustedAuthorities` in the catalogue entry
+- [ ] Signature uses ETSI TS 119 312 / ECCG algorithms (qualified seal for
+  high-trust EAAs)
+- [ ] Revocation mechanism implemented (required if validity exceeds 24 hours)
+- [ ] Anti-tracking measures considered (batch issuance, validity variation)
+- [ ] Selective disclosure enabled
 
 ---
 
@@ -2959,14 +3793,156 @@ This section will be completed and expanded in a future release.
 
 ## Electronic Attestations of Attributes (EAA)
 
-<!-- RO modification: Electronic Attestations of Attributes (EAA) -->
+<!-- RO modification: EAA Overview -->
 # Electronic Attestations of Attributes (EAA)
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Overview
 
-**Planned update**
+<!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
+Electronic Attestations of Attributes (EAA) are verifiable digital credentials
+that attest to attributes of a person or entity. Unlike the Personal
+Identification Data (PID), which is tightly regulated and issued only by
+designated government authorities, **non-qualified EAAs can be issued by anyone**—public
+bodies, private companies, associations, or any organization with relevant data.
 
-This section will be completed and expanded in a future release.
+This openness is by design: the RO Wallet Ecosystem aims to enable a broad
+range of use cases, from government-issued qualifications to loyalty cards,
+membership credentials, and professional certifications.
+
+<!-- RO addition: EAA Overview -- registration in the Member State of establishment -->
+To interact with the RO Wallet, however, every attestation provider is a
+wallet-relying party: it registers with the registrar of the Member State where
+it is established (in Romania, the WRP Registrar (STS), in the National
+Register of Wallet Relying Parties (RNBP)), declaring the services it offers
+and the attestation types it intends to issue, and holds an access certificate
+(WRPAC) and a registration certificate (WRPRC). See the
+[Trust Validation Overview](../../ecosystem-concepts/trust/trust-validation.md).
+
+<!-- RO addition: EAA Overview -- phases referenced, not restated -->
+!!! info "EAA in the RO Wallet"
+    The RO Wallet is introduced in phases; which attestations each phase covers
+    is set out in the
+    [scope of the RO Wallet Architecture Documentation](https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/architecture-concept/01-scope/01-scope.html).
+
+    The certificate of domicile, which DGEP issues from RNEP, is a PubEAA
+    ([Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)).
+
+<!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
+!!! warning "Issuance vs. acceptance"
+    While anyone can technically issue a non-qualified EAA, **relying parties decide which
+    issuers they trust**. This decision is based on trust lists that authorize
+    specific issuers for specific credential types. An EAA from an unauthorized
+    issuer will be rejected during verification.
+
+    <!-- RO modification: EAA Overview -->
+    For qualified EAAs (QEAAs), issuers must be listed as qualified trust
+    service providers in a national eIDAS Trusted List, which the Commission
+    references in the EU List of Trusted Lists (EU LoTL). PubEAA providers are
+    listed in the EU PubEAA Providers List. For non-qualified EAAs, scheme-specific trust
+    lists define authorized issuers.
+    See [Catalogue of Attestations](./catalog-of-attestations.md) for how credential
+    types reference their trust anchors.
+
+<!-- RO modification: EAA Overview -- less absolute: categories of EAAs may also differ in their technical and security requirements -->
+!!! info "Key principle"
+    Different categories of EAAs may share the same technical formats and
+    fundamental structure, while differing in their **legal standing**,
+    applicable regulatory requirements and trust frameworks.
+
+---
+
+## Examples of EAAs
+
+EAAs can represent virtually any verifiable attribute. Common categories include:
+
+| Category                 | Examples                                                        |
+| ------------------------ | --------------------------------------------------------------- |
+| **Professional**         | Medical license, bar admission, pilot certificate, teacher ID   |
+| **Educational**          | University diploma, professional certification, training badge  |
+| **Membership**           | Club membership, association card, library card                 |
+| **Employment**           | Employee badge, contractor credential, corporate access card    |
+| **Health**               | Vaccination record, organ donor status, disability attestation  |
+| **Financial**            | Bank account ownership, credit status, insurance coverage       |
+| **Access & Entitlement** | Public transit pass, event ticket, building access credential   |
+| **Commercial**           | Loyalty card, subscription status, age verification for retail  |
+
+---
+
+## Credentials Are Technically Uniform
+
+<!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
+All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or PubEAA—share
+the same fundamental structure:
+
+| Component       | Description                                                   |
+| --------------- | ------------------------------------------------------------- |
+| **Claims**      | The actual attribute data (name, status, qualification, etc.) |
+| **Metadata**    | Credential type, issuer identifier, validity period           |
+| **Signature**   | Cryptographic proof of issuer authenticity and data integrity |
+| **Key binding** | Mechanism linking the credential to the holder                |
+
+The differences between credential types lie in:
+
+<!-- RO modification: EAA Overview -- national eIDAS Trusted List instead of "EU Trusted List" -->
+- **Who may issue** (anyone vs. qualified trust service providers vs. public
+  authorities)
+- **Legal effect** (contractual vs. document-equivalent evidentiary value)
+- **Liability regime** (scheme-based vs. statutory)
+- **Trust anchor** (scheme governance vs. national eIDAS Trusted List or EU
+  PubEAA Providers List)
+
+For guidance on choosing the appropriate credential type, see the
+[Trust Decision Guide](../../ecosystem-concepts/trust/decision-guide.md).
+
+---
+
+## eIDAS Is One Framework Among Others
+
+The eIDAS regulation provides a comprehensive legal framework for digital
+credentials in Europe. However, it is not the only framework:
+
+<!-- RO modification: EAA Overview -- VICAL expanded as in ISO/IEC 18013-5 Annex C (Verified Issuer Certificate Authority List), and named as one possible trust mechanism -->
+- **ISO/IEC 18013-5** defines the mobile driving licence (mDL) independently of
+  eIDAS, with a decentralized PKI trust model that can use VICAL (Verified
+  Issuer Certificate Authority List)
+- **W3C Verifiable Credentials** provide a format specification without
+  prescribing a specific legal framework
+- **Domain-specific schemes** (banking, healthcare, education) may define their
+  own trust rules
+
+The RO Wallet Ecosystem acknowledges this reality:
+
+<!-- RO modification: EAA Overview -- legal recognition of the mDL depends on the applicable legislation, not on compliance with ISO/IEC 18013-5 -->
+- Credentials can be technically valid without being eIDAS-regulated
+- The mDL is a prime example: it operates under an ISO-based technical
+  framework rather than eIDAS qualified status, while its legal recognition for
+  driving purposes depends on the applicable legislation
+- Relying parties may accept credentials based on scheme trust rather than
+  eIDAS trust lists
+
+!!! tip "Practical implication"
+    When designing an EAA, first determine whether eIDAS qualification is
+    actually required for your use case. For many scenarios, a well-designed EAA provides sufficient trust at lower cost and complexity.
+
+---
+
+## Section Overview
+
+This section provides comprehensive guidance for designing and implementing EAAs:
+
+<!-- RO modification: EAA Overview -- issuance and presentation flows added to the table -->
+| Document                                                 | Purpose                                                |
+|----------------------------------------------------------| ------------------------------------------------------ |
+| [Credential Anatomy](./credential-anatomy.md)            | Common mechanisms: signatures, revocation, key binding |
+| [Design Recommendations](./design-recommendations.md)    | Best practices for well-made EAAs                      |
+| [Attribute Catalogues](./catalog-of-attestations.md)     | Registry and discovery of credential types             |
+| [EAA Issuance Flow](./EAA-Issuance-OpenID4VC.md)         | Example issuance flows with OpenID4VCI                 |
+| [EAA Presentation Flow](./EAA-Presentation-OpenID4VC.md) | Example presentation flows with OpenID4VP              |
+
+For trust-related aspects (who to trust, which attestation type to use), see the
+[Trust section](../../ecosystem-concepts/trust/index.md).
+
+<!-- Removed in RO Wallet -- links to the EAA issuance and presentation flows, now in the Section Overview table -->
 
 ---
 

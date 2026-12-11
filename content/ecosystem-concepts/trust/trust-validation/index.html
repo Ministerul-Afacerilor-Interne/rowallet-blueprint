@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">trust-validation | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="trust-validation | RO Wallet Blueprint"><meta data-rh="true" name="description" content="This chapter defines how ecosystem participants establish and validate trust in the RO Wallet Ecosystem. It covers the validation of PIDs, Wallet Unit Attestations (WUA), and Wallet Relying Party certificates, using trust lists based on the ETSI TS 119 602 specification."><meta data-rh="true" property="og:description" content="This chapter defines how ecosystem participants establish and validate trust in the RO Wallet Ecosystem. It covers the validation of PIDs, Wallet Unit Attestations (WUA), and Wallet Relying Party certificates, using trust lists based on the ETSI TS 119 602 specification."><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ecosystem Concepts","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/"},{"@type":"ListItem","position":2,"name":"Trust","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/"},{"@type":"ListItem","position":3,"name":"Validation","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.ac73000a.js" defer="defer"></script>
-<script src="/rowallet-blueprint/assets/js/main.bfa691f5.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/runtime~main.0e9215de.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/main.851c58e1.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -119,7 +119,9 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pid-provider">PID Provider<a href="#pid-provider" class="hash-link" aria-label="Direct link to PID Provider" title="Direct link to PID Provider" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Keys/Certificates:</strong> PID signing keys (for PIDs and for status lists) under a CA chaining to a TL-listed Trusted Entity Certificate; access cert (ACA) for service access as needed.</li>
-<li class=""><strong>Validation duties:</strong> Validate WUA; validate payload from authentic source to issue PID.</li>
+</ul>
+<ul>
+<li class=""><strong>Validation duties:</strong> Validate the Wallet Instance Attestation and the Key Attestation against the trust anchors configured for the Wallet Solution (RO_PID_31, RO_PID_33); populate the PID from RNEP, the authoritative source (RO_PID_04).</li>
 <li class=""><strong>Revocation:</strong> Revoke PID signing and access certs promptly; publish CRL.</li>
 </ul>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>PID Provider Notification Requirements</div><div class="admonitionContent_BuS1"><p>Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:</p><ol>
@@ -371,9 +373,11 @@ The sandbox trusted entities will not be notified to the EC, but the endpoints w
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="attestation-flow">Attestation Flow<a href="#attestation-flow" class="hash-link" aria-label="Direct link to Attestation Flow" title="Direct link to Attestation Flow" translate="no">​</a></h3>
 <ol>
 <li class="">Before issuing a Wallet Attestation, the Wallet Provider Backend checks various inputs, including information from the <strong>Platform Provider</strong> (e.g., mobile OS) about the integrity and version of the Wallet app on the user&#x27;s device.</li>
-<li class="">Wallet Attestation and Key Attestations are signed by the Wallet Provider Backend.</li>
-<li class="">The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications).</li>
-<li class="">By presenting the Wallet Attestation during issuance, the PID Provider validates the authenticity of the Wallet Unit.</li>
+</ol>
+<ol start="2">
+<li class="">The Wallet Instance Attestation (Wallet Attestation) is signed by the Wallet Provider Backend (WPB), and the Key Attestations by the Remote WSCA.</li>
+<li class="">The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications). The PID Provider does not use this list; it configures trust anchors per Wallet Solution (RO_PID_31).</li>
+<li class="">By presenting the Wallet Instance Attestation and the Key Attestation during issuance, the Wallet Unit proves its authenticity to the PID Provider. The PID Provider validates them against the trust anchors it has configured for the Wallet Solution.</li>
 </ol>
 <p>There may be multiple Key Attestations from a Wallet Unit during one OpenID4VCI flow. The Wallet Provider may set up a pseudonymous user account for a particular user during the installation and activation of the Wallet Unit.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="technical-format">Technical Format<a href="#technical-format" class="hash-link" aria-label="Direct link to Technical Format" title="Direct link to Technical Format" translate="no">​</a></h3>

@@ -3,16 +3,361 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">design-recommendations | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="design-recommendations | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Planned update"><meta data-rh="true" property="og:description" content="Planned update"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EAA","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/"},{"@type":"ListItem","position":2,"name":"Design Recommendations","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.ac73000a.js" defer="defer"></script>
-<script src="/rowallet-blueprint/assets/js/main.bfa691f5.js" defer="defer"></script>
+<title data-rh="true">design-recommendations | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="design-recommendations | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EAA","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/"},{"@type":"ListItem","position":2,"name":"Design Recommendations","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/design-recommendations"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
+<script src="/rowallet-blueprint/assets/js/runtime~main.0e9215de.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/main.851c58e1.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/features/EAA/design-recommendations/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Expand sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true"><span class="categoryLinkLabel_W154">Features</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0"><span class="categoryLinkLabel_W154">PID</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/features/EAA/"><span class="categoryLinkLabel_W154">EAA</span></a><button aria-label="Collapse sidebar category &#x27;EAA&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/credential-anatomy/"><span class="linkLabel_WmDU">Credential Anatomy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/features/EAA/design-recommendations/"><span class="linkLabel_WmDU">Design Recommendations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/"><span class="linkLabel_WmDU">Catalogue of Attestations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/EAA-Issuance-OpenID4VC/"><span class="linkLabel_WmDU">EAA Issuance Flow</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/EAA-Presentation-OpenID4VC/"><span class="linkLabel_WmDU">EAA Presentation Flow</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Features</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/features/EAA/"><span>EAA</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Design Recommendations</span></li></ul></nav><div class="theme-doc-markdown markdown"><header><h1>Designing Well-Made EAAs</h1></header>
-<p><strong>Planned update</strong></p>
-<p>This section will be completed and expanded in a future release.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/features/EAA/credential-anatomy/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Credential Anatomy</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Catalogue of Attestations</div></a></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/features/EAA/design-recommendations/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Expand sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true"><span class="categoryLinkLabel_W154">Features</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0"><span class="categoryLinkLabel_W154">PID</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/features/EAA/"><span class="categoryLinkLabel_W154">EAA</span></a><button aria-label="Collapse sidebar category &#x27;EAA&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/credential-anatomy/"><span class="linkLabel_WmDU">Credential Anatomy</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/features/EAA/design-recommendations/"><span class="linkLabel_WmDU">Design Recommendations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/"><span class="linkLabel_WmDU">Catalogue of Attestations</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/EAA-Issuance-OpenID4VC/"><span class="linkLabel_WmDU">EAA Issuance Flow</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/features/EAA/EAA-Presentation-OpenID4VC/"><span class="linkLabel_WmDU">EAA Presentation Flow</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Features</span></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/features/EAA/"><span>EAA</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Design Recommendations</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Designing Well-Made EAAs</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview">Overview<a href="#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
+<p>While signature and revocation mechanisms are not legally mandated for EAAs, a
+well-designed EAA should incorporate them. This page provides recommendations
+for creating EAAs that are secure, interoperable, and trustworthy.</p>
+<div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>Design principle</div><div class="admonitionContent_BuS1"><p>A well-designed EAA should look like a QEAA in its technical implementation,
+even if it does not carry the legal weight of one. In the RO Wallet every
+EAA carries an issuer signature, because the supported formats (SD-JWT VC,
+mdoc) require one, and it should be revocable unless it is short-lived.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-rulebook-concept">The Rulebook Concept<a href="#the-rulebook-concept" class="hash-link" aria-label="Direct link to The Rulebook Concept" title="Direct link to The Rulebook Concept" translate="no">​</a></h2>
+<p>Every EAA type must be defined by a <strong>rulebook</strong> (also called an attestation
+scheme) that specifies how the credential works. A provider either issues under
+an existing rulebook or defines a new one together with the scheme owner. The
+rulebook serves as:</p>
+<ul>
+<li class="">A <strong>technical specification</strong> for the credential&#x27;s design</li>
+<li class="">A <strong>trust framework</strong> for relying parties to evaluate the credential</li>
+<li class="">A <strong>governance document</strong> defining issuer responsibilities</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Rulebooks in the RO Wallet Ecosystem</div><div class="admonitionContent_BuS1"><p>The <a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="">RO PID Rulebook</a>
+shows the expected structure of a national rulebook. The
+<a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb" target="_blank" rel="noopener noreferrer" class="">Romanian Certificate of Domicile Rulebook</a>
+is an example of a PubEAA rulebook: it covers the certificate of
+domicile, a PubEAA issued by DGEP.</p></div></div>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="mandatory-catalogue-entry">Mandatory Catalogue Entry<a href="#mandatory-catalogue-entry" class="hash-link" aria-label="Direct link to Mandatory Catalogue Entry" title="Direct link to Mandatory Catalogue Entry" translate="no">​</a></h3>
+<p>The rulebook is registered in the
+<a class="" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/">Catalogue of Attestations</a> with a
+machine-readable entry (<code>SchemaMeta</code>, ARF TS 11) containing:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Element</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td>Unique identifier (UUID) assigned by the catalogue</td></tr><tr><td><code>version</code></td><td>Schema version, following SemVer</td></tr><tr><td><code>rulebookURI</code></td><td>URI of the human-readable rulebook (an optional <code>#integrity</code> suffix may be added)</td></tr><tr><td><code>supportedFormats</code></td><td>Which credential formats are supported (e.g. <code>dc+sd-jwt</code>, <code>mso_mdoc</code>)</td></tr><tr><td><code>schemaURIs</code></td><td>Persistent, format-specific schema URIs</td></tr><tr><td><code>trustedAuthorities</code></td><td>Trust anchors for issuer verification: <code>frameworkType</code> <code>aki</code>, <code>etsi_tl</code> or <code>openid_federation</code> (see <a href="#trust-anchor-definition" class="">Trust Anchor Definition</a>)</td></tr><tr><td><code>attestationLoS</code></td><td>Level of security at which the attestation is issued (<code>iso_18045_basic</code>, <code>iso_18045_enhanced-basic</code>, <code>iso_18045_moderate</code>, <code>iso_18045_high</code>); not the eIDAS level of assurance</td></tr><tr><td><code>bindingType</code></td><td>Cryptographic binding required at issuance: <code>key</code>, <code>claim</code>, <code>biometric</code> or <code>none</code></td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="further-rulebook-contents">Further Rulebook Contents<a href="#further-rulebook-contents" class="hash-link" aria-label="Direct link to Further Rulebook Contents" title="Direct link to Further Rulebook Contents" translate="no">​</a></h3>
+<ul>
+<li class="">Applicable regulations and legal basis</li>
+<li class="">Issuer requirements and qualifications</li>
+<li class="">Verification procedures for relying parties</li>
+<li class="">Revocation policies and update frequencies</li>
+<li class="">Contact information and support channels</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="validity-period-design">Validity Period Design<a href="#validity-period-design" class="hash-link" aria-label="Direct link to Validity Period Design" title="Direct link to Validity Period Design" translate="no">​</a></h2>
+<p>The validity period balances security against usability:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Longer Validity</th><th>Shorter Validity</th></tr></thead><tbody><tr><td>✅ Better user experience</td><td>✅ Lower risk of stale data</td></tr><tr><td>✅ Fewer reissuance interactions</td><td>✅ Faster response to changes</td></tr><tr><td>❌ Higher risk of outdated data</td><td>❌ More frequent user interaction</td></tr><tr><td>❌ Longer exposure if compromised</td><td>❌ Higher operational load</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recommendations">Recommendations<a href="#recommendations" class="hash-link" aria-label="Direct link to Recommendations" title="Direct link to Recommendations" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Maximum validity:</strong> set per attestation type in the rulebook, according to
+how often the attributes change; as a guideline, no more than 36 months, and
+never beyond the validity of the issuer&#x27;s signing certificate</li>
+<li class=""><strong>Match underlying evidence:</strong> If the source document has a validity period,
+align with it</li>
+<li class=""><strong>Enable updates:</strong> re-query the authentic source at refresh; where underlying
+data must be retained, document in the rulebook what is kept, on what legal
+basis and for how long.</li>
+<li class=""><strong>Automate where possible:</strong> Implement automated update processes to reduce
+user burden</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Mental model</div><div class="admonitionContent_BuS1"><p>Treat EAAs as <strong>credible digital copies</strong> rather than permanent originals,
+unless you specifically implement long-term storage and validation
+capabilities.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="user-identification-requirements">User Identification Requirements<a href="#user-identification-requirements" class="hash-link" aria-label="Direct link to User Identification Requirements" title="Direct link to User Identification Requirements" translate="no">​</a></h2>
+<p>How strongly must the issuer identify the user before issuance? This depends on
+the credential&#x27;s purpose and risk profile.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="identification-levels">Identification Levels<a href="#identification-levels" class="hash-link" aria-label="Direct link to Identification Levels" title="Direct link to Identification Levels" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Level</th><th>Description</th><th>Use Cases</th></tr></thead><tbody><tr><td><strong>None</strong></td><td>No identity verification required</td><td>Low-value credentials, loyalty cards</td></tr><tr><td><strong>Account-based</strong></td><td>User has an existing account with 2FA; assurance is limited to the identity proofing done when the account was opened</td><td>Membership cards, subscriptions</td></tr><tr><td><strong>High-assurance</strong></td><td>PID presentation from an EUDI Wallet (LoA high) or eIDAS Art. 24 methods</td><td>Official documents, professional credentials</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="documentation-requirements">Documentation Requirements<a href="#documentation-requirements" class="hash-link" aria-label="Direct link to Documentation Requirements" title="Direct link to Documentation Requirements" translate="no">​</a></h3>
+<p>The rulebook must specify:</p>
+<ul>
+<li class="">Which identification method is required</li>
+<li class="">The eIDAS level of assurance (low, substantial, high) achieved by that method</li>
+<li class="">Whether prior identification may be reused (and under what conditions)</li>
+<li class="">How identification evidence is stored (if at all), and for how long</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="attribute-verification">Attribute Verification<a href="#attribute-verification" class="hash-link" aria-label="Direct link to Attribute Verification" title="Direct link to Attribute Verification" translate="no">​</a></h2>
+<p>How does the issuer know the attributes are correct?</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="verification-approaches">Verification Approaches<a href="#verification-approaches" class="hash-link" aria-label="Direct link to Verification Approaches" title="Direct link to Verification Approaches" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Description</th><th>Trust Level</th></tr></thead><tbody><tr><td><strong>Self-attested</strong></td><td>User provides information without verification</td><td>Low</td></tr><tr><td><strong>Document-based</strong></td><td>User presents documents, issuer verifies</td><td>Medium</td></tr><tr><td><strong>Authentic source</strong></td><td>Issuer retrieves data from authoritative registry</td><td>High</td></tr><tr><td><strong>Issuer is source</strong></td><td>Issuer generated the data themselves</td><td>High</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="recommendations-for-high-trust-eaas">Recommendations for High-Trust EAAs<a href="#recommendations-for-high-trust-eaas" class="hash-link" aria-label="Direct link to Recommendations for High-Trust EAAs" title="Direct link to Recommendations for High-Trust EAAs" translate="no">​</a></h3>
+<ul>
+<li class="">Use <strong>authentic source verification</strong> aligned with eIDAS-secure procedures</li>
+<li class="">Document the verification method in the rulebook</li>
+<li class="">Record the date of verification if reusing prior verification</li>
+<li class="">Specify the trust level achieved</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="issuer-requirements">Issuer Requirements<a href="#issuer-requirements" class="hash-link" aria-label="Direct link to Issuer Requirements" title="Direct link to Issuer Requirements" translate="no">​</a></h2>
+<p>Who may issue this EAA? The rulebook must define issuer qualifications.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="possible-issuer-qualifications">Possible Issuer Qualifications<a href="#possible-issuer-qualifications" class="hash-link" aria-label="Direct link to Possible Issuer Qualifications" title="Direct link to Possible Issuer Qualifications" translate="no">​</a></h3>
+<ul>
+<li class="">Public authority status</li>
+<li class="">Professional chamber membership</li>
+<li class="">Industry license or certification</li>
+<li class="">Contractual relationship with scheme operator</li>
+<li class="">Technical certification (e.g., security audit)</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-anchor-definition">Trust Anchor Definition<a href="#trust-anchor-definition" class="hash-link" aria-label="Direct link to Trust Anchor Definition" title="Direct link to Trust Anchor Definition" translate="no">​</a></h3>
+<p>The rulebook must specify how relying parties verify the issuer:</p>
+<p><strong>Option A: Trust List</strong></p>
+<ul>
+<li class="">Scheme operator maintains a list of authorized issuers</li>
+<li class="">Relying parties check the list during verification</li>
+<li class="">Dynamic: issuers can be added/removed</li>
+</ul>
+<p><strong>Option B: Root Certificate</strong></p>
+<ul>
+<li class="">Scheme defines a root certificate</li>
+<li class="">Issuer certificates chain to this root</li>
+<li class="">Relying parties verify the certificate chain</li>
+<li class="">More static, requires certificate lifecycle management</li>
+</ul>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Issuer identity in the RO Wallet Ecosystem</div><div class="admonitionContent_BuS1"><p>Whichever option a scheme uses, an EAA provider that issues to the RO
+Wallet registers with the WRP Registrar (STS) in the National Register of
+Wallet Relying Parties (RNBP) and holds an access certificate (WRPAC) and a
+registration certificate (WRPRC). The WRPAC authenticates the provider
+towards the Wallet Unit and the WRPRC conveys its registered entitlements;
+neither replaces the scheme&#x27;s trust anchor for relying parties. See the
+<a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/">Trust Validation Overview</a>.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="applicable-regulations">Applicable Regulations<a href="#applicable-regulations" class="hash-link" aria-label="Direct link to Applicable Regulations" title="Direct link to Applicable Regulations" translate="no">​</a></h2>
+<p>The rulebook should reference specific regulations that influence the
+credential—but only where they add value.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="include">Include<a href="#include" class="hash-link" aria-label="Direct link to Include" title="Direct link to Include" translate="no">​</a></h3>
+<ul>
+<li class="">Industry-specific regulations affecting issuance or use</li>
+<li class="">Sector regulations defining required trust levels</li>
+<li class="">Legal requirements for specific attribute types</li>
+</ul>
+<p>Do not restate generic obligations (GDPR, NIS2, eIDAS baseline), but always
+state the legal basis for processing (GDPR Art. 6, and Art. 9 where special
+categories are involved) and the issuer&#x27;s legal mandate.</p>
+<p>These provide no additional guidance for the specific credential design.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="signature-recommendations">Signature Recommendations<a href="#signature-recommendations" class="hash-link" aria-label="Direct link to Signature Recommendations" title="Direct link to Signature Recommendations" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-standard-eaas">For Standard EAAs<a href="#for-standard-eaas" class="hash-link" aria-label="Direct link to For Standard EAAs" title="Direct link to For Standard EAAs" translate="no">​</a></h3>
+<ul>
+<li class="">Use certificates linked to the trust anchor defined in the rulebook</li>
+<li class="">Use algorithms and key lengths per ETSI TS 119 312 and the ECCG Agreed
+Cryptographic Mechanisms, plus any applicable national guidance (e.g. DNSC)</li>
+<li class="">Use JAdES (ETSI TS 119 182-1) for SD-JWT VC credentials</li>
+<li class="">Use CB-AdES (ETSI TS 119 152-1) for mdoc credentials</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-high-trust-eaas">For High-Trust EAAs<a href="#for-high-trust-eaas" class="hash-link" aria-label="Direct link to For High-Trust EAAs" title="Direct link to For High-Trust EAAs" translate="no">​</a></h3>
+<ul>
+<li class="">Use Qualified Electronic Signatures (QES) or Qualified Electronic Seals</li>
+<li class="">This gives assurance of origin and integrity comparable to a QEAA signature;
+it does not give the legal effect of a QEAA (eIDAS Art. 45b) or the QEAA
+attribute-verification guarantees</li>
+<li class="">Relying parties can validate the seal certificate through the EU trusted
+lists, even though the EAA issuer itself is not listed as a QTSP</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="post-quantum-considerations">Post-Quantum Considerations<a href="#post-quantum-considerations" class="hash-link" aria-label="Direct link to Post-Quantum Considerations" title="Direct link to Post-Quantum Considerations" translate="no">​</a></h3>
+<ul>
+<li class="">Follow the EU Coordinated Implementation Roadmap for the Transition to
+Post-Quantum Cryptography (NIS Cooperation Group, June 2025) and the NIST
+standards FIPS 203, 204 and 205</li>
+<li class="">Plan migration paths for long-lived credentials</li>
+<li class="">Consider hybrid approaches during transition period</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="revocation-recommendations">Revocation Recommendations<a href="#revocation-recommendations" class="hash-link" aria-label="Direct link to Revocation Recommendations" title="Direct link to Revocation Recommendations" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="when-to-implement-revocation">When to Implement Revocation<a href="#when-to-implement-revocation" class="hash-link" aria-label="Direct link to When to Implement Revocation" title="Direct link to When to Implement Revocation" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Credential Characteristic</th><th>Revocation Needed?</th></tr></thead><tbody><tr><td>Validity &lt; 7 days</td><td>Usually not</td></tr><tr><td>Attributes may change</td><td>Yes</td></tr><tr><td>Misuse risk is significant</td><td>Yes</td></tr><tr><td>Credential represents access rights</td><td>Yes</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="implementation-guidelines">Implementation Guidelines<a href="#implementation-guidelines" class="hash-link" aria-label="Direct link to Implementation Guidelines" title="Direct link to Implementation Guidelines" translate="no">​</a></h3>
+<ul>
+<li class="">Use <strong>status lists</strong> following the
+<a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#ietf-standards">IETF Token Status List</a>
+(not OCSP) to prevent usage tracking</li>
+<li class="">Publish an updated status list promptly after each revocation, so that the
+revoked status is visible to relying parties within 24 hours; set the list&#x27;s
+time-to-live accordingly</li>
+<li class="">Provide clear revocation policies in the rulebook</li>
+<li class="">Implement revocation within 24 hours for high-trust credentials</li>
+<li class="">Define in the rulebook what happens to issued EAAs when the Wallet Unit, or
+the key attestation it was bound to, is revoked</li>
+</ul>
+<div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"></path></svg></span>Do not use signing-certificate revocation to revoke attestations</div><div class="admonitionContent_BuS1"><p>Revoking a signing certificate invalidates every attestation signed with
+it. Revoke individual attestations through the status list, and reserve
+signing-certificate revocation for key compromise or the end of the
+provider&#x27;s authorization, with a reissuance plan ready.</p></div></div>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="checklist-well-made-eaa">Checklist: Well-Made EAA<a href="#checklist-well-made-eaa" class="hash-link" aria-label="Direct link to Checklist: Well-Made EAA" title="Direct link to Checklist: Well-Made EAA" translate="no">​</a></h2>
+<p>Use this checklist to evaluate your EAA design:</p>
+<ul class="contains-task-list containsTaskList_mC6p">
+<li class="task-list-item"><input type="checkbox" disabled=""> Rulebook published, with a catalogue entry containing all mandatory fields</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Issuer registered with the WRP Registrar (STS) in the RNBP, with WRPAC and
+WRPRC</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Credential format chosen based on use case (SD-JWT VC / mdoc)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Validity period appropriate for attribute volatility</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> User identification level matches credential risk</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Attribute verification method documented</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Holder binding defined (<code>bindingType</code>) and Wallet Unit / key attestation
+verified at issuance</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Legal basis for processing and data retention documented in the rulebook</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Issuer requirements clearly defined</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Trust anchor specified (trust list or root certificate), consistent with
+<code>trustedAuthorities</code> in the catalogue entry</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Signature uses ETSI TS 119 312 / ECCG algorithms (qualified seal for
+high-trust EAAs)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Revocation mechanism implemented (required if validity exceeds 24 hours)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Anti-tracking measures considered (batch issuance, validity variation)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""> Selective disclosure enabled</li>
+</ul></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/features/EAA/credential-anatomy/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">Credential Anatomy</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Catalogue of Attestations</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview" class="table-of-contents__link toc-highlight">Overview</a></li><li><a href="#the-rulebook-concept" class="table-of-contents__link toc-highlight">The Rulebook Concept</a><ul><li><a href="#mandatory-catalogue-entry" class="table-of-contents__link toc-highlight">Mandatory Catalogue Entry</a></li><li><a href="#further-rulebook-contents" class="table-of-contents__link toc-highlight">Further Rulebook Contents</a></li></ul></li><li><a href="#validity-period-design" class="table-of-contents__link toc-highlight">Validity Period Design</a><ul><li><a href="#recommendations" class="table-of-contents__link toc-highlight">Recommendations</a></li></ul></li><li><a href="#user-identification-requirements" class="table-of-contents__link toc-highlight">User Identification Requirements</a><ul><li><a href="#identification-levels" class="table-of-contents__link toc-highlight">Identification Levels</a></li><li><a href="#documentation-requirements" class="table-of-contents__link toc-highlight">Documentation Requirements</a></li></ul></li><li><a href="#attribute-verification" class="table-of-contents__link toc-highlight">Attribute Verification</a><ul><li><a href="#verification-approaches" class="table-of-contents__link toc-highlight">Verification Approaches</a></li><li><a href="#recommendations-for-high-trust-eaas" class="table-of-contents__link toc-highlight">Recommendations for High-Trust EAAs</a></li></ul></li><li><a href="#issuer-requirements" class="table-of-contents__link toc-highlight">Issuer Requirements</a><ul><li><a href="#possible-issuer-qualifications" class="table-of-contents__link toc-highlight">Possible Issuer Qualifications</a></li><li><a href="#trust-anchor-definition" class="table-of-contents__link toc-highlight">Trust Anchor Definition</a></li></ul></li><li><a href="#applicable-regulations" class="table-of-contents__link toc-highlight">Applicable Regulations</a><ul><li><a href="#include" class="table-of-contents__link toc-highlight">Include</a></li></ul></li><li><a href="#signature-recommendations" class="table-of-contents__link toc-highlight">Signature Recommendations</a><ul><li><a href="#for-standard-eaas" class="table-of-contents__link toc-highlight">For Standard EAAs</a></li><li><a href="#for-high-trust-eaas" class="table-of-contents__link toc-highlight">For High-Trust EAAs</a></li><li><a href="#post-quantum-considerations" class="table-of-contents__link toc-highlight">Post-Quantum Considerations</a></li></ul></li><li><a href="#revocation-recommendations" class="table-of-contents__link toc-highlight">Revocation Recommendations</a><ul><li><a href="#when-to-implement-revocation" class="table-of-contents__link toc-highlight">When to Implement Revocation</a></li><li><a href="#implementation-guidelines" class="table-of-contents__link toc-highlight">Implementation Guidelines</a></li></ul></li><li><a href="#checklist-well-made-eaa" class="table-of-contents__link toc-highlight">Checklist: Well-Made EAA</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
 </body>
 </html>
