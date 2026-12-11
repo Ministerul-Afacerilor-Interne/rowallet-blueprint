@@ -3,6 +3,13 @@
 
 Changes of the RO Wallet Blueprint.
 
+## 1.4.0
+
+### Added
+
+- Trust in PID Issuance and Presentation published, aligned with the Romanian PID Rulebook and the RO Wallet ecosystem.
+- EAA chapters published: the EAA overview, Anatomy of a Credential and Designing Well-Made EAAs, adapted to the RO Wallet ecosystem.
+
 ## 1.3.0
 
 ### Added

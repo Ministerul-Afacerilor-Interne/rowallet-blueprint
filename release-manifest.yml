@@ -28,7 +28,7 @@ content/ecosystem-concepts/crosscutting-concepts/security-requirements.md: false
 content/ecosystem-concepts/trust/index.md: true
 content/ecosystem-concepts/trust/decision-guide.md: true
 content/ecosystem-concepts/trust/trust-validation.md: true
-content/ecosystem-concepts/trust/trust_pid_issuance_presentation.md: false
+content/ecosystem-concepts/trust/trust_pid_issuance_presentation.md: true
 content/ecosystem-concepts/trust/trust_eaa_issuance_presentation.md: false
 content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation.md: false
 content/ecosystem-concepts/trust/wallet-relying-party-authentication.md: false
@@ -40,9 +40,9 @@ content/ecosystem-concepts/trust/national-trust-list.md: false
 # Features
 content/features/PID/design-decisions.md: true
 content/features/PID/runtime-views.md: true
-content/features/EAA/index.md: false
-content/features/EAA/credential-anatomy.md: false
-content/features/EAA/design-recommendations.md: false
+content/features/EAA/index.md: true
+content/features/EAA/credential-anatomy.md: true
+content/features/EAA/design-recommendations.md: true
 content/features/EAA/catalog-of-attestations.md: false
 content/features/EAA/EAA-Issuance-OpenID4VC.md: false
 content/features/EAA/EAA-Presentation-OpenID4VC.md: false

@@ -57,7 +57,8 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
 ### PID Provider
 
 - **Keys/Certificates:** PID signing keys (for PIDs and for status lists) under a CA chaining to a TL-listed Trusted Entity Certificate; access cert (ACA) for service access as needed.
-- **Validation duties:** Validate WUA; validate payload from authentic source to issue PID.
+<!-- RO modification: Trust Validation Overview -- PID Provider validation duties aligned with RO_PID_04, RO_PID_31 and RO_PID_33: attestations validated against trust anchors configured per Wallet Solution; PID populated from RNEP -->
+- **Validation duties:** Validate the Wallet Instance Attestation and the Key Attestation against the trust anchors configured for the Wallet Solution (RO_PID_31, RO_PID_33); populate the PID from RNEP, the authoritative source (RO_PID_04).
 - **Revocation:** Revoke PID signing and access certs promptly; publish CRL.
 
 !!! important "PID Provider Notification Requirements"
@@ -360,9 +361,10 @@ Within the eIDAS ecosystem, Wallets need to authenticate toward PID Providers an
 ### Attestation Flow
 
 1. Before issuing a Wallet Attestation, the Wallet Provider Backend checks various inputs, including information from the **Platform Provider** (e.g., mobile OS) about the integrity and version of the Wallet app on the user's device.
-2. Wallet Attestation and Key Attestations are signed by the Wallet Provider Backend.
-3. The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications).
-4. By presenting the Wallet Attestation during issuance, the PID Provider validates the authenticity of the Wallet Unit.
+<!-- RO modification: Trust Validation Overview -- steps 2 to 4 aligned with the RO Wallet architecture and RO_PID_31, RO_PID_33: the Remote WSCA signs the Key Attestation; the PID Provider validates against the trust anchors configured per Wallet Solution -->
+2. The Wallet Instance Attestation (Wallet Attestation) is signed by the Wallet Provider Backend (WPB), and the Key Attestations by the Remote WSCA.
+3. The corresponding Wallet Provider certificates are included in the EU Wallet Providers List (published by the EC based on MS notifications). The PID Provider does not use this list; it configures trust anchors per Wallet Solution (RO_PID_31).
+4. By presenting the Wallet Instance Attestation and the Key Attestation during issuance, the Wallet Unit proves its authenticity to the PID Provider. The PID Provider validates them against the trust anchors it has configured for the Wallet Solution.
 
 There may be multiple Key Attestations from a Wallet Unit during one OpenID4VCI flow. The Wallet Provider may set up a pseudonymous user account for a particular user during the installation and activation of the Wallet Unit.
 
