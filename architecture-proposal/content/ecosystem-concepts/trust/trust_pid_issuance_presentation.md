@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Trust in PID Issuance and Presentation -->
+<!-- RO modification: Trust in PID Issuance and Presentation -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust in PID Issuance and Presentation
 
 <!-- RO modification: Trust in PID Issuance and Presentation -- structure of the German chapter kept; trust statements aligned with the RO PID Rulebook v0.5 (RO_PID_31, RO_PID_33, RO_PID_34, RO_PID_36, RO_PID_47, RO_PID_48, RO_PID_53, RO_PID_54, RO_PID_56 to RO_PID_60) and with the RO Wallet ecosystem (single PID Provider DGEP, WRP Registrar operated by STS, no Orchestrator, national trust lists not yet decided) -->
@@ -10,7 +11,7 @@ format: md
 
 Personal Identification Data (PID) represents core identity data of a person and
 forms the foundational identity layer within the RO Wallet Ecosystem. PID is
-distinct from other attestation types (EAA, QEAA, PubEAA) in that it focuses on
+distinct from other attestation types (EAA, QEAA, Pub-EAA) in that it focuses on
 core identity establishment.
 
 !!! info "Note"

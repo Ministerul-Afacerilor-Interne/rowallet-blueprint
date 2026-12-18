@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Governance and Operating Model -->
+<!-- RO modification: Governance and Operating Model -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # RO Wallet Ecosystem Governance and Operating Model Fundamentals
 
 This section presents the core principles and foundational concepts for the
@@ -92,7 +93,7 @@ Legal recognition and harmonization
 - Every citizen and resident has the right to get access to and to use RO Wallet
   free of charge across all member states
 - Electronic attestations of attributes issued by the public sector have the
-  same legal value as paper attestations across the Union (for PubEAA)
+  same legal value as paper attestations across the Union (for Pub-EAA)
 - Empower citizens and residents to fully benefit from digitalization
 
 Free Qualified Electronic Signatures for non-professional use

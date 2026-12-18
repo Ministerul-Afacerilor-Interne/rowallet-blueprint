@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Trust Validation Overview -->
+<!-- RO modification: Trust Validation Overview -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust Validation Overview
 
 This chapter defines how ecosystem participants establish and validate trust in the RO Wallet Ecosystem. It covers the validation of PIDs, Wallet Unit Attestations (WUA), and Wallet Relying Party certificates, using trust lists based on the [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) specification.
@@ -13,14 +14,14 @@ This chapter defines how ecosystem participants establish and validate trust in 
 
 The following table summarizes the roles and the dependencies for trust validation.
 
-A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Unit via digital interaction. This includes all attestation providers (PID, EAA, QEAA, PubEAA) and Relying Parties. All WRPs require Access Certificates (WRPAC) and Registration Certificates (WRPRC) to interact with the wallet.
+A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Unit via digital interaction. This includes all attestation providers (PID, EAA, QEAA, Pub-EAA) and Relying Parties. All WRPs require Access Certificates (WRPAC) and Registration Certificates (WRPRC) to interact with the wallet.
 
 | Role                                            | WRP | Issues                                    | Credentials Needed     | Validates                    |
 | ----------------------------------------------- | --- | ----------------------------------------- | ---------------------- | ---------------------------- |
 | **PID PROVIDER**                                | ✓   | Person Identification Data (PID)          | WRPAC                  | WUA                          |
 | **EAA PROVIDER**                                | ✓   | Electronic Attestation of Attributes      | WRPAC, WRPRC           | WUA (optional)               |
 | **QEAA PROVIDER**                               | ✓   | Qualified Electronic Attestation of Attr. | WRPAC, WRPRC, TL entry | WUA (optional)               |
-| **PubEAA PROVIDER**                             | ✓   | Public Electronic Attestation of Attr.    | WRPAC, WRPRC, TL entry | WUA (optional)               |
+| **Pub-EAA PROVIDER**                            | ✓   | Public Electronic Attestation of Attr.    | WRPAC, WRPRC, TL entry | WUA (optional)               |
 | **RELYING PARTY (RP)**                          | ✓   | —                                         | WRPAC, WRPRC           | PID, attestations            |
 | **WALLET PROVIDER**                             | —   | Wallet Unit Attestation (WUA)             | TL entry               | —                            |
 | **WALLET UNIT**                                 | —   | —                                         | WUA                    | PID, WRPAC, WRPRC            |
@@ -103,20 +104,20 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
     - Certificate chains to a Trusted Entity Certificate (TEC) published in the same trust list
     - Required service metadata and contact information
 
-### PubEAA Provider
+### Pub-EAA Provider
 
 - **Keys/Certificates:** Public attestation signing keys under TL-listed Trusted Entity Certificate; access cert (WRPAC) and registration cert (WRPRC) for wallet interaction.
 - **Validation duties:** Validate WUA (optional); verify data from authentic source under public authority responsibility.
 - **Revocation:** Revoke attestation signing certs and status credentials as needed.
 
-!!! important "PubEAA Provider Notification Requirements"
+!!! important "Pub-EAA Provider Notification Requirements"
 
     Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:
 
-    1. **Notify** the European Commission of each PubEAA Provider with `serviceTypeIdentifier` values:
-        - `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance` for the issuance service
-        - `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation` for the revocation service
-    2. The Commission **establishes, maintains and publishes** the **EU PubEAA Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`) compiling information from all Member States.
+    1. **Notify** the European Commission of each Pub-EAA Provider with `serviceTypeIdentifier` values:
+        - `http://uri.etsi.org/19602/SvcType/Pub-EAA/Issuance` for the issuance service
+        - `http://uri.etsi.org/19602/SvcType/Pub-EAA/Revocation` for the revocation service
+    2. The Commission **establishes, maintains and publishes** the **EU Pub-EAA Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPub-EAAProvidersList`) compiling information from all Member States.
 
     Each notification must include:
 
@@ -124,7 +125,7 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
     - Certificate chains to a Trusted Entity Certificate (TEC)
     - Required service metadata and contact information
 
-    There is no separate national list for PubEAA Providers; the EC-published list is the authoritative source for cross-border trust discovery.
+    There is no separate national list for Pub-EAA Providers; the EC-published list is the authoritative source for cross-border trust discovery.
 
 ### Wallet Provider
 
@@ -240,7 +241,7 @@ rectangle "**EU Level (Commission publishes)**" <<EU>> {
   rectangle "EU Wallet Providers List" as EU_WP <<EU>>
   rectangle "EU WRPAC Providers List" as EU_ACA <<EU>>
   rectangle "EU WRPRC Providers List" as EU_PRC <<EU>>
-  rectangle "EU PubEAA Providers List" as EU_PUB <<EU>>
+  rectangle "EU Pub-EAA Providers List" as EU_PUB <<EU>>
   rectangle "EU Registrars List" as EU_REG <<EU>>
 }
 
@@ -249,7 +250,7 @@ rectangle "**Member State (RO) notifies**" <<MS>> {
   rectangle "RO Wallet Provider info" as RO_WP <<MS>>
   rectangle "RO WRPAC Provider info" as RO_ACA <<MS>>
   rectangle "RO WRPRC Provider info" as RO_PRC <<MS>>
-  rectangle "RO PubEAA Provider info" as RO_PUB <<MS>>
+  rectangle "RO Pub-EAA Provider info" as RO_PUB <<MS>>
   rectangle "RO Registrar info" as RO_REG <<MS>>
 }
 
@@ -303,19 +304,19 @@ The following table maps ecosystem roles to their canonical
 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)
 (Annexes D-I):
 
-| Role                             | serviceTypeIdentifier                                         |
-| -------------------------------- | ------------------------------------------------------------- |
-| **PID Provider (Issuance)**      | `http://uri.etsi.org/19602/SvcType/PID/Issuance`              |
-| **PID Provider (Revocation)**    | `http://uri.etsi.org/19602/SvcType/PID/Revocation`            |
-| **Wallet Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`   |
-| **Wallet Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` |
-| **WRPAC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`            |
-| **WRPAC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`          |
-| **WRPRC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`            |
-| **WRPRC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`          |
-| **PubEAA Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance`           |
-| **PubEAA Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation`         |
-| **Register**                     | `http://uri.etsi.org/19602/SvcType/Register`                  |
+| Role                              | serviceTypeIdentifier                                         |
+| --------------------------------- | ------------------------------------------------------------- |
+| **PID Provider (Issuance)**       | `http://uri.etsi.org/19602/SvcType/PID/Issuance`              |
+| **PID Provider (Revocation)**     | `http://uri.etsi.org/19602/SvcType/PID/Revocation`            |
+| **Wallet Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`   |
+| **Wallet Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` |
+| **WRPAC Provider (Issuance)**     | `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`            |
+| **WRPAC Provider (Revocation)**   | `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`          |
+| **WRPRC Provider (Issuance)**     | `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`            |
+| **WRPRC Provider (Revocation)**   | `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`          |
+| **Pub-EAA Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/Pub-EAA/Issuance`          |
+| **Pub-EAA Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/Pub-EAA/Revocation`        |
+| **Register**                      | `http://uri.etsi.org/19602/SvcType/Register`                  |
 
 ### LoTE Type URIs
 
@@ -327,7 +328,7 @@ TS 119 602 defines the following LoTE type URIs (see Annex C.2.1) for the aggreg
 | **Wallet Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList`        |
 | **WRPAC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList`         |
 | **WRPRC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`         |
-| **PubEAA Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`        |
+| **Pub-EAA Providers List**        | `http://uri.etsi.org/19602/LoTEType/EUPub-EAAProvidersList`       |
 | **Registrars and Registers List** | `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList` |
 
 !!! note "Service Type Identifiers"

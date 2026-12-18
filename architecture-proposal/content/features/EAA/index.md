@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: EAA Overview -->
+<!-- RO modification: EAA Overview -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Electronic Attestations of Attributes (EAA)
 
 ## Overview
@@ -26,13 +27,12 @@ and the attestation types it intends to issue, and holds an access certificate
 (WRPAC) and a registration certificate (WRPRC). See the
 [Trust Validation Overview](../../ecosystem-concepts/trust/trust-validation.md).
 
-<!-- RO addition: EAA Overview -- phases referenced, not restated -->
+<!-- RO addition: EAA Overview -- all types of EAA supported -->
 !!! info "EAA in the RO Wallet"
-    The RO Wallet is introduced in phases; which attestations each phase covers
-    is set out in the
-    [scope of the RO Wallet Architecture Documentation](https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/architecture-concept/01-scope/01-scope.html).
+    The RO Wallet supports all types of EAA: non-qualified EAAs, QEAAs and
+    Pub-EAAs.
 
-    The certificate of domicile, which DGEP issues from RNEP, is a PubEAA
+    The certificate of domicile, which DGEP issues from RNEP, is a Pub-EAA
     ([Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)).
 
 <!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
@@ -45,8 +45,8 @@ and the attestation types it intends to issue, and holds an access certificate
     <!-- RO modification: EAA Overview -->
     For qualified EAAs (QEAAs), issuers must be listed as qualified trust
     service providers in a national eIDAS Trusted List, which the Commission
-    references in the EU List of Trusted Lists (EU LoTL). PubEAA providers are
-    listed in the EU PubEAA Providers List. For non-qualified EAAs, scheme-specific trust
+    references in the EU List of Trusted Lists (EU LoTL). Pub-EAA providers are
+    listed in the EU Pub-EAA Providers List. For non-qualified EAAs, scheme-specific trust
     lists define authorized issuers.
     See [Catalogue of Attestations](./catalog-of-attestations.md) for how credential
     types reference their trust anchors.
@@ -79,7 +79,7 @@ EAAs can represent virtually any verifiable attribute. Common categories include
 ## Credentials Are Technically Uniform
 
 <!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
-All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or PubEAA—share
+All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or Pub-EAA—share
 the same fundamental structure:
 
 | Component       | Description                                                   |
@@ -97,7 +97,7 @@ The differences between credential types lie in:
 - **Legal effect** (contractual vs. document-equivalent evidentiary value)
 - **Liability regime** (scheme-based vs. statutory)
 - **Trust anchor** (scheme governance vs. national eIDAS Trusted List or EU
-  PubEAA Providers List)
+  Pub-EAA Providers List)
 
 For guidance on choosing the appropriate credential type, see the
 [Trust Decision Guide](../../ecosystem-concepts/trust/decision-guide.md).

@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Trust in the RO Wallet Ecosystem -->
+<!-- RO modification: Trust in the RO Wallet Ecosystem -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust in the RO Wallet Ecosystem
 
 ## Introduction
@@ -29,7 +30,7 @@ depending on the attestation type and the relationship between parties.
 
 ### Uniform Issuer Identity Assurance
 
-All issuers — whether issuing PID, EAA, QEAA, or PubEAA — are identified at the same
+All issuers — whether issuing PID, EAA, QEAA, or Pub-EAA — are identified at the same
 cryptographic security level via **Access Certificates issued by a Registrar**.
 
 Access Certificates:
@@ -54,7 +55,7 @@ Access Certificates do **not** define:
 | **PID**          | Member State certification                              | National law mandate    | Member State               |
 | **EAA**          | Accepted rulebook / scheme                              | Explicit via governance | Contractual / scheme-based |
 | **QEAA**         | QTSP qualification + EU Trusted List                    | Implicit via regulation | Statutory (QTSP)           |
-| **PubEAA**       | Public mandate + certified attributes + EU Trusted List | Explicit via public law | Public authority           |
+| **Pub-EAA**      | Public mandate + certified attributes + EU Trusted List | Explicit via public law | Public authority           |
 
 ---
 
@@ -76,7 +77,7 @@ Understanding liability allocation is crucial when choosing an attestation type:
 - **Recourse:** Direct statutory claims against the QTSP
 - **Insurance:** Mandatory professional liability insurance required for QTSPs
 
-### PubEAA (Public Electronic Attestation of Attributes)
+### Pub-EAA (Public Electronic Attestation of Attributes)
 
 - **Liability:** Public law liability of the issuing authority
 - **Risk allocation:** The public body responsible for the authentic source bears liability
@@ -115,10 +116,10 @@ revocation) are similar across all attestation types. Qualification primarily
 adds conformity assessment, supervision, and statutory liability — not inherently
 stronger technical security.
 
-### "Public bodies should always use PubEAA"
+### "Public bodies should always use Pub-EAA"
 
 **Incorrect.** Public bodies can issue EAAs for attributes that do not require
-document-equivalent evidentiary value. PubEAA is specifically for cases where
+document-equivalent evidentiary value. Pub-EAA is specifically for cases where
 the attestation should have the same legal effect as a paper original.
 
 ---
@@ -130,17 +131,17 @@ the attestation should have the same legal effect as a paper original.
 There are several key factors to consider when choosing an attestation type for
 a given use case:
 
-| Question                                              | Motivation                                                                                                                                    |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Who is the issuer of the credential?                  | Certain rights and obligations for public bodies, responsible for an authentic source, e.g., to issue PubEAA and provide register information |
-| Required evidentiary value of the credential?         | For document-equivalent requirements, QEAA or PubEAA may be legally required                                                                  |
-| Existing trust / acceptance structure?                | Can be used for EAA verification, independent of eIDAS trust lists, e.g., credit scores                                                       |
-| Cross-border scenario, unknown acceptance conditions? | Central eIDAS trust mechanisms for QEAA / PubEAA may be used, e.g., language certificates from certified schools                              |
-| Should issuance be under control of a public body?    | Other parties may issue credentials by verifying attributes against the authentic source (if on Minimum List of Attributes)                   |
+| Question                                              | Motivation                                                                                                                                     |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Who is the issuer of the credential?                  | Certain rights and obligations for public bodies, responsible for an authentic source, e.g., to issue Pub-EAA and provide register information |
+| Required evidentiary value of the credential?         | For document-equivalent requirements, QEAA or Pub-EAA may be legally required                                                                  |
+| Existing trust / acceptance structure?                | Can be used for EAA verification, independent of eIDAS trust lists, e.g., credit scores                                                        |
+| Cross-border scenario, unknown acceptance conditions? | Central eIDAS trust mechanisms for QEAA / Pub-EAA may be used, e.g., language certificates from certified schools                              |
+| Should issuance be under control of a public body?    | Other parties may issue credentials by verifying attributes against the authentic source (if on Minimum List of Attributes)                    |
 
-The requirements for EAA, QEAA, and PubEAA can be compared concisely as follows:
+The requirements for EAA, QEAA, and Pub-EAA can be compared concisely as follows:
 
-| Requirement                                                                               | EAA                                                                                                          | QEAA | PubEAA                                                                                                                                     | PID (for comparison) |
+| Requirement                                                                               | EAA                                                                                                          | QEAA | Pub-EAA                                                                                                                                     | PID (for comparison) |
 |-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|------|--------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | **Evidential value**                                                                       | Trust structures of the issuer                                                                               | Like written document | Like written document                                                                                                                      | Like notified eID system |
 | **Issuer**                                                                                | All, regularly a trust service provider                                                                      | Only a QTSP | Only authentic sources from a public authority or its representative                                                                       | PID Provider |
@@ -165,11 +166,11 @@ The requirements for EAA, QEAA, and PubEAA can be compared concisely as follows:
 | **Special civil law liability for culpable breach of duty?**                              | Yes, only if trust service provider                                                                          | Yes, additionally culpable violation is presumed | No                                                                                                                                         | Via RO Wallet mechanisms according to Art 11 eIDAS |
 | **Attribute in attribute catalogue of EU-Commission?**                                    | Only if based on an authentic source from a public authority                                                 | Only if based on an authentic source from a public authority | Yes                                                                                                                                        | No, but EU trusted list for PID-Provider and PID-Rulebook |
 | **Attribute in catalogue of attribute schemes of EU-Commission?**                         | Yes, but only if relevant                                                                                    | Yes, regularly | Yes                                                                                                                                        | No, but EU-trusted list for PID-Provider and PID-Rulebook |
-| **Sources for validation of the attestation**                                             | If applicable via catalogue of attribute schemes, otherwise through information made available by the issuer | EU trusted list + if applicable, catalogue of attribute schemes | EU trusted list + EU trusted list for PubEAA providers + catalogue of attribute schemes                                                    | EU trusted list for PID Provider + PID Rulebook |
+| **Sources for validation of the attestation**                                             | If applicable via catalogue of attribute schemes, otherwise through information made available by the issuer | EU trusted list + if applicable, catalogue of attribute schemes | EU trusted list + EU trusted list for Pub-EAA providers + catalogue of attribute schemes                                                    | EU trusted list for PID Provider + PID Rulebook |
 
 ### Detailed Decision Criteria
 
-The differences and reasons for issuing EAA, QEAA, and PubEAA described in
+The differences and reasons for issuing EAA, QEAA, and Pub-EAA described in
 detail above provide the following decision-making aid for anyone who, as a
 potential issuer of attribute certificates, is wondering which of the three
 types they should issue.
@@ -193,7 +194,7 @@ types they should issue.
   reasons. Instead of issuing QEAA, an attempt can also be made to
   address these reasons and enable the issuance of EAA
 
-**Speciality for public sector authentic sources: PubEAA**
+**Speciality for public sector authentic sources: Pub-EAA**
 
 - The requirements for issuing a QEAA are met
 - In addition, the highest possible degree of decision-making
@@ -202,7 +203,7 @@ types they should issue.
 
 The following table helps through key questions to identify the most suitable credentials for a specific use case:
 
-| Key Question                                                                           | EAA | QEAA | PubEAA |
+| Key Question                                                                           | EAA | QEAA | Pub-EAA |
 | -------------------------------------------------------------------------------------- | :-: | :--: | :----: |
 | Existing acceptance relationship?                                                      | ✅  |  —   |   —    |
 | Accepted today without originals?                                                      | ✅  |  —   |   —    |
@@ -229,7 +230,7 @@ attestation type:
   Personal Identification Data
 - **[EAA Trust Requirements](./trust_eaa_issuance_presentation.md)** — For
   Electronic Attestations of Attributes
-- **[QEAA and PubEAA Trust Requirements](./trust_q_pub_eaa_issuance_presentation.md)** —
+- **[QEAA and Pub-EAA Trust Requirements](./trust_q_pub_eaa_issuance_presentation.md)** —
   For qualified and public attestations
 
 If you have decided to issue an EAA, see the design guidance:

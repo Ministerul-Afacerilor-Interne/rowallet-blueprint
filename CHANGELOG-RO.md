@@ -3,6 +3,12 @@
 
 Changes of the RO Wallet Blueprint.
 
+## 1.5.0
+
+### Added
+
+- Trust in EAA Issuance and Presentation, Trust in QEAA and PubEAA Issuance and Presentation and Status Management published, adapted to the RO Wallet ecosystem.
+
 ## 1.4.0
 
 ### Added

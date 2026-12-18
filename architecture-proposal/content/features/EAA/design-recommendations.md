@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Designing Well-Made EAAs -->
+<!-- RO modification: Designing Well-Made EAAs -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Designing Well-Made EAAs
 
 ## Overview
@@ -37,8 +38,8 @@ rulebook serves as:
     The [RO PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid)
     shows the expected structure of a national rulebook. The
     [Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)
-    is an example of a PubEAA rulebook: it covers the certificate of
-    domicile, a PubEAA issued by DGEP.
+    is an example of a Pub-EAA rulebook: it covers the certificate of
+    domicile, a Pub-EAA issued by DGEP.
 
 <!-- RO modification: Designing Well-Made EAAs -- the elements below are the fields of the machine-readable catalogue entry (SchemaMeta, ARF TS 11), not of the rulebook document -->
 ### Mandatory Catalogue Entry

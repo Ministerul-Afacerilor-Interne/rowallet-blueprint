@@ -2,6 +2,7 @@
 format: md
 ---
 <!-- RO modification: Trust Management -->
+<!-- RO modification: Trust Management -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust Management in the RO Wallet Ecosystem
 
 ## Overview
@@ -81,7 +82,7 @@ Across the EAA family, the following baseline principles apply:
 | Understand trust models and choose an attestation type    | [Trust Overview and Decision Guide](./decision-guide.md)                                         |
 | Learn about PID specific trust requirements               | [Trust in PID Issuance and Presentation](./trust_pid_issuance_presentation.md)                   |
 | Learn about EAA trust requirements         | [Trust in EAA Issuance and Presentation](./trust_eaa_issuance_presentation.md)                   |
-| Learn about QEAA/PubEAA trust requirements                | [Trust in QEAA and PubEAA Issuance and Presentation](./trust_q_pub_eaa_issuance_presentation.md) |
+| Learn about QEAA/Pub-EAA trust requirements                | [Trust in QEAA and Pub-EAA Issuance and Presentation](./trust_q_pub_eaa_issuance_presentation.md) |
 | Design EAAs: formats, signatures, revocation              | [EAA Design Section](../../features/EAA/index.md)                                                            |
 | Implement trust validation (roles, trust lists, certs)    | [Trust Validation Overview](./trust-validation.md)                                               |
 | Understand the Romanian national trust infrastructure (planned update) | [National RO Wallet Trust List Publication Procedure](./national-trust-list.md) |
@@ -98,7 +99,7 @@ Across the EAA family, the following baseline principles apply:
 2. Read the specific trust requirements for your attestation type:
    - [PID](./trust_pid_issuance_presentation.md) for identity providers
    - [EAA](./trust_eaa_issuance_presentation.md) for standard attestations
-   - [QEAA/PubEAA](./trust_q_pub_eaa_issuance_presentation.md) for qualified/public attestations
+   - [QEAA/Pub-EAA](./trust_q_pub_eaa_issuance_presentation.md) for qualified/public attestations
 3. Review [Trust Validation](./trust-validation.md) for technical implementation details
 
 ### For Relying Parties

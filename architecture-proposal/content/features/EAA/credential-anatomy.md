@@ -2,13 +2,14 @@
 format: md
 ---
 <!-- RO modification: Credential Anatomy -->
+<!-- RO modification: Credential Anatomy -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Anatomy of a Credential
 
 ## Overview
 
 <!-- RO modification: Credential Anatomy -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
 All credentials in the RO Wallet Ecosystem—regardless of their legal classification
-(PID, non-qualified EAA, QEAA, PubEAA)—share common technical mechanisms. Understanding these
+(PID, non-qualified EAA, QEAA, Pub-EAA)—share common technical mechanisms. Understanding these
 mechanisms is essential for designing interoperable and secure credentials.
 
 This page describes the building blocks that every well-designed credential
@@ -124,7 +125,7 @@ The credential is cryptographically bound to a key held in the user's wallet.
 <!-- RO addition: Credential Anatomy -- applies only to attestations that require cryptographic holder binding -->
 !!! info "Key binding in the RO Wallet"
 
-    For attestations other than the PID (non-qualified EAA, QEAA or PubEAA)
+    For attestations other than the PID (non-qualified EAA, QEAA or Pub-EAA)
     that require cryptographic holder binding, the RO Wallet Instance
     generates the holder-binding keys in the hardware-backed key store of the
     device (on Android StrongBox, preferred over the Trusted
@@ -178,7 +179,7 @@ expiry. This is necessary when:
 | Very short-lived credentials (hours/days)         | Usually not          |
 | Attributes that may change during validity period | Yes                  |
 | Credentials where misuse poses significant risk   | Yes                  |
-| High-trust credentials (QEAA, PubEAA)             | Yes, within 24 hours |
+| High-trust credentials (QEAA, Pub-EAA)            | Yes, within 24 hours |
 
 ### Revocation Mechanisms
 
