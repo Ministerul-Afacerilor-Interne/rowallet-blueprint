@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
 <title data-rh="true">index | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="index | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"EAA","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/features/EAA/"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.0e9215de.js" defer="defer"></script>
-<script src="/rowallet-blueprint/assets/js/main.851c58e1.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/runtime~main.ddbbb054.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/main.a17df27f.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -28,17 +28,16 @@ Register of Wallet Relying Parties (RNBP)), declaring the services it offers
 and the attestation types it intends to issue, and holds an access certificate
 (WRPAC) and a registration certificate (WRPRC). See the
 <a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/">Trust Validation Overview</a>.</p>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>EAA in the RO Wallet</div><div class="admonitionContent_BuS1"><p>The RO Wallet is introduced in phases; which attestations each phase covers
-is set out in the
-<a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/architecture-concept/01-scope/01-scope.html" target="_blank" rel="noopener noreferrer" class="">scope of the RO Wallet Architecture Documentation</a>.</p><p>The certificate of domicile, which DGEP issues from RNEP, is a PubEAA
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>EAA in the RO Wallet</div><div class="admonitionContent_BuS1"><p>The RO Wallet supports all types of EAA: non-qualified EAAs, QEAAs and
+Pub-EAAs.</p><p>The certificate of domicile, which DGEP issues from RNEP, is a Pub-EAA
 (<a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb" target="_blank" rel="noopener noreferrer" class="">Romanian Certificate of Domicile Rulebook</a>).</p></div></div>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Issuance vs. acceptance</div><div class="admonitionContent_BuS1"><p>While anyone can technically issue a non-qualified EAA, <strong>relying parties decide which
 issuers they trust</strong>. This decision is based on trust lists that authorize
 specific issuers for specific credential types. An EAA from an unauthorized
 issuer will be rejected during verification.</p><p>For qualified EAAs (QEAAs), issuers must be listed as qualified trust
 service providers in a national eIDAS Trusted List, which the Commission
-references in the EU List of Trusted Lists (EU LoTL). PubEAA providers are
-listed in the EU PubEAA Providers List. For non-qualified EAAs, scheme-specific trust
+references in the EU List of Trusted Lists (EU LoTL). Pub-EAA providers are
+listed in the EU Pub-EAA Providers List. For non-qualified EAAs, scheme-specific trust
 lists define authorized issuers.
 See <a class="" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/">Catalogue of Attestations</a> for how credential
 types reference their trust anchors.</p></div></div>
@@ -92,7 +91,7 @@ applicable regulatory requirements and trust frameworks.</p></div></div>
 <table><thead><tr><th>Category</th><th>Examples</th></tr></thead><tbody><tr><td><strong>Professional</strong></td><td>Medical license, bar admission, pilot certificate, teacher ID</td></tr><tr><td><strong>Educational</strong></td><td>University diploma, professional certification, training badge</td></tr><tr><td><strong>Membership</strong></td><td>Club membership, association card, library card</td></tr><tr><td><strong>Employment</strong></td><td>Employee badge, contractor credential, corporate access card</td></tr><tr><td><strong>Health</strong></td><td>Vaccination record, organ donor status, disability attestation</td></tr><tr><td><strong>Financial</strong></td><td>Bank account ownership, credit status, insurance coverage</td></tr><tr><td><strong>Access &amp; Entitlement</strong></td><td>Public transit pass, event ticket, building access credential</td></tr><tr><td><strong>Commercial</strong></td><td>Loyalty card, subscription status, age verification for retail</td></tr></tbody></table>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="credentials-are-technically-uniform">Credentials Are Technically Uniform<a href="#credentials-are-technically-uniform" class="hash-link" aria-label="Direct link to Credentials Are Technically Uniform" title="Direct link to Credentials Are Technically Uniform" translate="no">​</a></h2>
-<p>All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or PubEAA—share
+<p>All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or Pub-EAA—share
 the same fundamental structure:</p>
 
 
@@ -127,7 +126,7 @@ authorities)</li>
 <li class=""><strong>Legal effect</strong> (contractual vs. document-equivalent evidentiary value)</li>
 <li class=""><strong>Liability regime</strong> (scheme-based vs. statutory)</li>
 <li class=""><strong>Trust anchor</strong> (scheme governance vs. national eIDAS Trusted List or EU
-PubEAA Providers List)</li>
+Pub-EAA Providers List)</li>
 </ul>
 <p>For guidance on choosing the appropriate credential type, see the
 <a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/">Trust Decision Guide</a>.</p>

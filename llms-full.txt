@@ -636,6 +636,7 @@ Infrastructure consists of components that are developed once and reused by mult
 ## Trust in the RO Wallet Ecosystem
 
 <!-- RO modification: Trust in the RO Wallet Ecosystem -->
+<!-- RO modification: Trust in the RO Wallet Ecosystem -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust in the RO Wallet Ecosystem
 
 ## Introduction
@@ -663,7 +664,7 @@ depending on the attestation type and the relationship between parties.
 
 ### Uniform Issuer Identity Assurance
 
-All issuers — whether issuing PID, EAA, QEAA, or PubEAA — are identified at the same
+All issuers — whether issuing PID, EAA, QEAA, or Pub-EAA — are identified at the same
 cryptographic security level via **Access Certificates issued by a Registrar**.
 
 Access Certificates:
@@ -688,7 +689,7 @@ Access Certificates do **not** define:
 | **PID**          | Member State certification                              | National law mandate    | Member State               |
 | **EAA**          | Accepted rulebook / scheme                              | Explicit via governance | Contractual / scheme-based |
 | **QEAA**         | QTSP qualification + EU Trusted List                    | Implicit via regulation | Statutory (QTSP)           |
-| **PubEAA**       | Public mandate + certified attributes + EU Trusted List | Explicit via public law | Public authority           |
+| **Pub-EAA**      | Public mandate + certified attributes + EU Trusted List | Explicit via public law | Public authority           |
 
 ---
 
@@ -710,7 +711,7 @@ Understanding liability allocation is crucial when choosing an attestation type:
 - **Recourse:** Direct statutory claims against the QTSP
 - **Insurance:** Mandatory professional liability insurance required for QTSPs
 
-### PubEAA (Public Electronic Attestation of Attributes)
+### Pub-EAA (Public Electronic Attestation of Attributes)
 
 - **Liability:** Public law liability of the issuing authority
 - **Risk allocation:** The public body responsible for the authentic source bears liability
@@ -749,10 +750,10 @@ revocation) are similar across all attestation types. Qualification primarily
 adds conformity assessment, supervision, and statutory liability — not inherently
 stronger technical security.
 
-### "Public bodies should always use PubEAA"
+### "Public bodies should always use Pub-EAA"
 
 **Incorrect.** Public bodies can issue EAAs for attributes that do not require
-document-equivalent evidentiary value. PubEAA is specifically for cases where
+document-equivalent evidentiary value. Pub-EAA is specifically for cases where
 the attestation should have the same legal effect as a paper original.
 
 ---
@@ -764,17 +765,17 @@ the attestation should have the same legal effect as a paper original.
 There are several key factors to consider when choosing an attestation type for
 a given use case:
 
-| Question                                              | Motivation                                                                                                                                    |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Who is the issuer of the credential?                  | Certain rights and obligations for public bodies, responsible for an authentic source, e.g., to issue PubEAA and provide register information |
-| Required evidentiary value of the credential?         | For document-equivalent requirements, QEAA or PubEAA may be legally required                                                                  |
-| Existing trust / acceptance structure?                | Can be used for EAA verification, independent of eIDAS trust lists, e.g., credit scores                                                       |
-| Cross-border scenario, unknown acceptance conditions? | Central eIDAS trust mechanisms for QEAA / PubEAA may be used, e.g., language certificates from certified schools                              |
-| Should issuance be under control of a public body?    | Other parties may issue credentials by verifying attributes against the authentic source (if on Minimum List of Attributes)                   |
+| Question                                              | Motivation                                                                                                                                     |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Who is the issuer of the credential?                  | Certain rights and obligations for public bodies, responsible for an authentic source, e.g., to issue Pub-EAA and provide register information |
+| Required evidentiary value of the credential?         | For document-equivalent requirements, QEAA or Pub-EAA may be legally required                                                                  |
+| Existing trust / acceptance structure?                | Can be used for EAA verification, independent of eIDAS trust lists, e.g., credit scores                                                        |
+| Cross-border scenario, unknown acceptance conditions? | Central eIDAS trust mechanisms for QEAA / Pub-EAA may be used, e.g., language certificates from certified schools                              |
+| Should issuance be under control of a public body?    | Other parties may issue credentials by verifying attributes against the authentic source (if on Minimum List of Attributes)                    |
 
-The requirements for EAA, QEAA, and PubEAA can be compared concisely as follows:
+The requirements for EAA, QEAA, and Pub-EAA can be compared concisely as follows:
 
-| Requirement                                                                               | EAA                                                                                                          | QEAA | PubEAA                                                                                                                                     | PID (for comparison) |
+| Requirement                                                                               | EAA                                                                                                          | QEAA | Pub-EAA                                                                                                                                     | PID (for comparison) |
 |-------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|------|--------------------------------------------------------------------------------------------------------------------------------------------|--------------|
 | **Evidential value**                                                                       | Trust structures of the issuer                                                                               | Like written document | Like written document                                                                                                                      | Like notified eID system |
 | **Issuer**                                                                                | All, regularly a trust service provider                                                                      | Only a QTSP | Only authentic sources from a public authority or its representative                                                                       | PID Provider |
@@ -799,11 +800,11 @@ The requirements for EAA, QEAA, and PubEAA can be compared concisely as follows:
 | **Special civil law liability for culpable breach of duty?**                              | Yes, only if trust service provider                                                                          | Yes, additionally culpable violation is presumed | No                                                                                                                                         | Via RO Wallet mechanisms according to Art 11 eIDAS |
 | **Attribute in attribute catalogue of EU-Commission?**                                    | Only if based on an authentic source from a public authority                                                 | Only if based on an authentic source from a public authority | Yes                                                                                                                                        | No, but EU trusted list for PID-Provider and PID-Rulebook |
 | **Attribute in catalogue of attribute schemes of EU-Commission?**                         | Yes, but only if relevant                                                                                    | Yes, regularly | Yes                                                                                                                                        | No, but EU-trusted list for PID-Provider and PID-Rulebook |
-| **Sources for validation of the attestation**                                             | If applicable via catalogue of attribute schemes, otherwise through information made available by the issuer | EU trusted list + if applicable, catalogue of attribute schemes | EU trusted list + EU trusted list for PubEAA providers + catalogue of attribute schemes                                                    | EU trusted list for PID Provider + PID Rulebook |
+| **Sources for validation of the attestation**                                             | If applicable via catalogue of attribute schemes, otherwise through information made available by the issuer | EU trusted list + if applicable, catalogue of attribute schemes | EU trusted list + EU trusted list for Pub-EAA providers + catalogue of attribute schemes                                                    | EU trusted list for PID Provider + PID Rulebook |
 
 ### Detailed Decision Criteria
 
-The differences and reasons for issuing EAA, QEAA, and PubEAA described in
+The differences and reasons for issuing EAA, QEAA, and Pub-EAA described in
 detail above provide the following decision-making aid for anyone who, as a
 potential issuer of attribute certificates, is wondering which of the three
 types they should issue.
@@ -827,7 +828,7 @@ types they should issue.
   reasons. Instead of issuing QEAA, an attempt can also be made to
   address these reasons and enable the issuance of EAA
 
-**Speciality for public sector authentic sources: PubEAA**
+**Speciality for public sector authentic sources: Pub-EAA**
 
 - The requirements for issuing a QEAA are met
 - In addition, the highest possible degree of decision-making
@@ -836,7 +837,7 @@ types they should issue.
 
 The following table helps through key questions to identify the most suitable credentials for a specific use case:
 
-| Key Question                                                                           | EAA | QEAA | PubEAA |
+| Key Question                                                                           | EAA | QEAA | Pub-EAA |
 | -------------------------------------------------------------------------------------- | :-: | :--: | :----: |
 | Existing acceptance relationship?                                                      | ✅  |  —   |   —    |
 | Accepted today without originals?                                                      | ✅  |  —   |   —    |
@@ -863,7 +864,7 @@ attestation type:
   Personal Identification Data
 - **[EAA Trust Requirements](./trust_eaa_issuance_presentation.md)** — For
   Electronic Attestations of Attributes
-- **[QEAA and PubEAA Trust Requirements](./trust_q_pub_eaa_issuance_presentation.md)** —
+- **[QEAA and Pub-EAA Trust Requirements](./trust_q_pub_eaa_issuance_presentation.md)** —
   For qualified and public attestations
 
 If you have decided to issue an EAA, see the design guidance:
@@ -887,6 +888,7 @@ For technical details on trust validation mechanisms, see:
 ## Trust Management in the RO Wallet Ecosystem
 
 <!-- RO modification: Trust Management -->
+<!-- RO modification: Trust Management -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust Management in the RO Wallet Ecosystem
 
 ## Overview
@@ -966,7 +968,7 @@ Across the EAA family, the following baseline principles apply:
 | Understand trust models and choose an attestation type    | [Trust Overview and Decision Guide](./decision-guide.md)                                         |
 | Learn about PID specific trust requirements               | [Trust in PID Issuance and Presentation](./trust_pid_issuance_presentation.md)                   |
 | Learn about EAA trust requirements         | [Trust in EAA Issuance and Presentation](./trust_eaa_issuance_presentation.md)                   |
-| Learn about QEAA/PubEAA trust requirements                | [Trust in QEAA and PubEAA Issuance and Presentation](./trust_q_pub_eaa_issuance_presentation.md) |
+| Learn about QEAA/Pub-EAA trust requirements                | [Trust in QEAA and Pub-EAA Issuance and Presentation](./trust_q_pub_eaa_issuance_presentation.md) |
 | Design EAAs: formats, signatures, revocation              | [EAA Design Section](../../features/EAA/index.md)                                                            |
 | Implement trust validation (roles, trust lists, certs)    | [Trust Validation Overview](./trust-validation.md)                                               |
 | Understand the Romanian national trust infrastructure (planned update) | [National RO Wallet Trust List Publication Procedure](./national-trust-list.md) |
@@ -983,7 +985,7 @@ Across the EAA family, the following baseline principles apply:
 2. Read the specific trust requirements for your attestation type:
    - [PID](./trust_pid_issuance_presentation.md) for identity providers
    - [EAA](./trust_eaa_issuance_presentation.md) for standard attestations
-   - [QEAA/PubEAA](./trust_q_pub_eaa_issuance_presentation.md) for qualified/public attestations
+   - [QEAA/Pub-EAA](./trust_q_pub_eaa_issuance_presentation.md) for qualified/public attestations
 3. Review [Trust Validation](./trust-validation.md) for technical implementation details
 
 ### For Relying Parties
@@ -1318,17 +1320,173 @@ This section will be completed and expanded in a future release.
 <!-- RO modification: Status Management -->
 # Status Management
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+Revocation of credentials is a process in which the issuer of PID or (Q/Pub-)EAA
+declares that the credential is no longer valid. Various use cases and scenarios
+may require revocation:
 
-**Planned update**
+- the PID/(Q/Pub-)EAA Provider wants to revoke its issued credential because the
+  contained data is no longer valid
+- the Wallet Provider wants to revoke a Wallet Instance because Wallet Security
+  Cryptographic Device (WSCD) or the Wallet Instance application is compromised
+  or vulnerable
+- the user wants to revoke their Wallet Instance because they lost their
+  smartphone or no longer wants to use it
+- the user wants to revoke their PID or (Q/Pub-)EAA
+- the PID Provider wants to revoke a PID because the person has died
 
-This section will be completed and expanded in a future release.
+Regarding the various PID options, only the issuer-signed variations require
+revocation as the Authenticated Channel variations generate fresh credentials
+for every transaction.
+
+To enable revocation of credentials within the RO Wallet Ecosystem, the
+following mechanism is considered:
+
+- Attestation Status Lists (ASLs)
+
+The specific revocation requirements for each credential type are defined in the
+respective Rulebooks.
+
+For the revocation of relying party or issuer certificates, the following
+mechanisms are considered:
+
+- Certificate Revocation Lists (CRLs)
+- Online Certificate Status Protocol (OCSP)
+- OCSP stapling
+
+## Mechanisms
+
+### Certificate Revocation Lists
+
+Certificate Revocation Lists (CRL) as defined in
+[RFC5280](https://datatracker.ietf.org/doc/rfc5280/) are an established
+revocation mechanism for X509 certificates that has been proven in productive
+environments for a long time. The Issuer maintains a publicly available list
+that contains the serial numbers of revoked certificates. Relying Parties may
+discover this list (e.g. as the URL is contained in the certificate) and
+validate whether the serial number exists in the list.
+
+As the issuer of a certificate always delivers the complete list, it will not
+learn which serial number the Relying Party is interested in, thus guaranteeing
+the unobservability. For credentials, a CRL applies indirectly: revoking the
+certificate of the issuer's signing key invalidates every credential signed with
+that key. Individual credentials are revoked through Status Lists. Additionally,
+CRLs have seen some scalability limitations in the Browser TLS context, and it
+remains open to evaluate if CRL sizes remain manageable within the eIDAS
+ecosystem. Usage of CRL Delta updates may be considered to increase the
+scalability.
+
+### Status List
+
+[IETF Token Status
+List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/) is a new
+mechanism with similar properties to CRLs, which defines a status mechanism for
+JOSE and COSE secured Referenced Tokens. This status links to a Status List in
+JSON and CBOR formats that describe the individual statuses of multiple
+Referenced Tokens. The statuses of all Referenced Tokens are conveyed via a bit
+array in the Status List. Each Referenced Token is allocated an index during
+issuance that represents its position within this bit array. The value of the
+bit(s) at this index correspond to the Referenced Token's status. The Status
+List is provided by the issuer through a public endpoint or as a signed Status
+List Token in JWT or CWT.
+
+As the issuer of a status list always delivers the complete list, it will not
+learn which index the Relying Party is interested in, thus guaranteeing the
+unobservability. Status Lists have shown to have better scalability properties
+than CRLs under most circumstances, but it remains open to evaluate if this is
+sufficient for the eIDAS ecosystem. Status Lists have not been widely adopted
+and proven in productive ecosystems yet. The Status List requires additional
+communication between the issuance and revocation service during the issuance.
+
+### Online Certificate Status Protocol (OCSP)
+
+In the Online Certificate Status Protocol the issuer provides a service (called
+OCSP Responder), which the Relying Party may use to query the revocation status
+of a certificate in real time.
+
+As the Relying Party provides the specific certificate serial number to the
+issuer, unobservability cannot be achieved. OCSP is used for X509 certificates
+only. Furthermore, the system has shown to have bad scalability properties.
+Therefore, usage of OCSP is *not* recommended.
+
+### OCSP stapling
+
+In the OCSP stapling the TLS certificate owner regularly queries the issuer's
+OCSP endpoint and "staples" the result to the response of the TLS handshake,
+thus the other party does not need to fetch it themselves, reducing the traffic
+and cost for the OCSP Responder.
+
+OCSP stapling was introduced to tackle the scalability issues of OCSP but only
+with modest success. OCSP stapling is currently only defined for X509
+certificates, but a [proposal applying the concepts to the PID credential
+formats is under
+development](https://datatracker.ietf.org/doc/draft-demarco-oauth-status-attestations/).
+The concept has privacy potential as the Relying Party does not fetch the
+revocation information itself, but it remains open whether sufficient
+scalability can be achieved.
+
+## Validation procedure
+
+Before validating the status of a credential, the Relying Party should check
+that the credential has not expired yet. A credential is considered invalid if
+it is either expired or revoked.
+
+## Privacy Considerations
+
+It is worth taking a look at the privacy consideration of the different methods
+like the one from [Token Status
+List](https://drafts.oauth.net/draft-ietf-oauth-status-list/draft-ietf-oauth-status-list.html#name-privacy-considerations).
+
+## Recommendations
+
+When using either Attestation Revocation Lists (ARL), which contain the
+identifiers of revoked credentials, or Status Lists, the issuer needs to find
+the balance between privacy and required bandwidth. A large ARL or Status List
+gives herd immunity when fetching the list. However, when the list is too large,
+the Relying Party or the Wallet needs to download a lot of data frequently.
+
+To reduce the frequency of fetching the list, the issuer is able to define a
+Time to Live (TTL) for the list. The Relying Party or Wallet should cache the
+list for the defined TTL. The issuer should also provide a mechanism to fetch
+the list before the TTL expires.
+
+To calculate the maximum size of the list, the issuer has to calculate the worst
+case scenario.
+
+When using an ARL the worst case is the revocation of all credentials. In this
+case the ARL includes all the identifiers of the revoked credentials. The size
+depends on the algorithm to generate these identifiers (UUID, SHA256, etc.).
+**Example**: A UUID has a size of 16 bytes. If the issuer has issued 1 million
+credentials, the ARL has a size of 16 MB.
+
+In case of the Status List, the worst case is a state where the compression
+algorithm finds no pattern to reduce the size. This is not the case when all
+credentials are revoked, because then all values are the same and can be
+compressed very efficiently. **Example**: If the issuer has issued 1 million
+credentials, the Status List has a size of 125 KB, when using a 1 bit per
+credential. In case the status list uses n bits per credential to manage more
+than two states, the size is `125 KB * n`.
+
+When the issuer has reached the defined size, it should consider starting a
+parallel list. It is not recommended to reuse the bit of a credential that is
+expired, because it is not guaranteed that the Relying Party or Wallet has
+fetched the list before. It is the same for the ARL to reduce the risk that an
+identifier is reused and creates a false positive case.
+
+To minimize traceability, the issuer should update the revocation list in
+batches. For example, if the issuer revokes a batch of 50 credentials, Relying
+Parties could deduce that these 50 entries are linked to the same batch issued
+to a single wallet, potentially enabling them to track the wallet. To mitigate
+this risk, the issuer should include decoy entries in the list. These decoy
+entries do not correspond to any actual credentials and serve solely to increase
+the apparent size of credential updates, making it unclear to Relying Parties
+which entries belong to a specific credential batch.
 
 ---
 
 ## Trust Validation Overview
 
 <!-- RO modification: Trust Validation Overview -->
+<!-- RO modification: Trust Validation Overview -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust Validation Overview
 
 This chapter defines how ecosystem participants establish and validate trust in the RO Wallet Ecosystem. It covers the validation of PIDs, Wallet Unit Attestations (WUA), and Wallet Relying Party certificates, using trust lists based on the [ETSI TS 119 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards) specification.
@@ -1340,14 +1498,14 @@ This chapter defines how ecosystem participants establish and validate trust in 
 
 The following table summarizes the roles and the dependencies for trust validation.
 
-A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Unit via digital interaction. This includes all attestation providers (PID, EAA, QEAA, PubEAA) and Relying Parties. All WRPs require Access Certificates (WRPAC) and Registration Certificates (WRPRC) to interact with the wallet.
+A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Unit via digital interaction. This includes all attestation providers (PID, EAA, QEAA, Pub-EAA) and Relying Parties. All WRPs require Access Certificates (WRPAC) and Registration Certificates (WRPRC) to interact with the wallet.
 
 | Role                                            | WRP | Issues                                    | Credentials Needed     | Validates                    |
 | ----------------------------------------------- | --- | ----------------------------------------- | ---------------------- | ---------------------------- |
 | **PID PROVIDER**                                | ✓   | Person Identification Data (PID)          | WRPAC                  | WUA                          |
 | **EAA PROVIDER**                                | ✓   | Electronic Attestation of Attributes      | WRPAC, WRPRC           | WUA (optional)               |
 | **QEAA PROVIDER**                               | ✓   | Qualified Electronic Attestation of Attr. | WRPAC, WRPRC, TL entry | WUA (optional)               |
-| **PubEAA PROVIDER**                             | ✓   | Public Electronic Attestation of Attr.    | WRPAC, WRPRC, TL entry | WUA (optional)               |
+| **Pub-EAA PROVIDER**                            | ✓   | Public Electronic Attestation of Attr.    | WRPAC, WRPRC, TL entry | WUA (optional)               |
 | **RELYING PARTY (RP)**                          | ✓   | —                                         | WRPAC, WRPRC           | PID, attestations            |
 | **WALLET PROVIDER**                             | —   | Wallet Unit Attestation (WUA)             | TL entry               | —                            |
 | **WALLET UNIT**                                 | —   | —                                         | WUA                    | PID, WRPAC, WRPRC            |
@@ -1430,20 +1588,20 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
     - Certificate chains to a Trusted Entity Certificate (TEC) published in the same trust list
     - Required service metadata and contact information
 
-### PubEAA Provider
+### Pub-EAA Provider
 
 - **Keys/Certificates:** Public attestation signing keys under TL-listed Trusted Entity Certificate; access cert (WRPAC) and registration cert (WRPRC) for wallet interaction.
 - **Validation duties:** Validate WUA (optional); verify data from authentic source under public authority responsibility.
 - **Revocation:** Revoke attestation signing certs and status credentials as needed.
 
-!!! important "PubEAA Provider Notification Requirements"
+!!! important "Pub-EAA Provider Notification Requirements"
 
     Per Commission Implementing Regulation (EU) 2024/2980 (Art. 4-5), Romania must:
 
-    1. **Notify** the European Commission of each PubEAA Provider with `serviceTypeIdentifier` values:
-        - `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance` for the issuance service
-        - `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation` for the revocation service
-    2. The Commission **establishes, maintains and publishes** the **EU PubEAA Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`) compiling information from all Member States.
+    1. **Notify** the European Commission of each Pub-EAA Provider with `serviceTypeIdentifier` values:
+        - `http://uri.etsi.org/19602/SvcType/Pub-EAA/Issuance` for the issuance service
+        - `http://uri.etsi.org/19602/SvcType/Pub-EAA/Revocation` for the revocation service
+    2. The Commission **establishes, maintains and publishes** the **EU Pub-EAA Providers List** (`http://uri.etsi.org/19602/LoTEType/EUPub-EAAProvidersList`) compiling information from all Member States.
 
     Each notification must include:
 
@@ -1451,7 +1609,7 @@ A **Wallet Relying Party (WRP)** is any entity that interacts with the Wallet Un
     - Certificate chains to a Trusted Entity Certificate (TEC)
     - Required service metadata and contact information
 
-    There is no separate national list for PubEAA Providers; the EC-published list is the authoritative source for cross-border trust discovery.
+    There is no separate national list for Pub-EAA Providers; the EC-published list is the authoritative source for cross-border trust discovery.
 
 ### Wallet Provider
 
@@ -1567,7 +1725,7 @@ rectangle "**EU Level (Commission publishes)**" <> {
   rectangle "EU Wallet Providers List" as EU_WP <>
   rectangle "EU WRPAC Providers List" as EU_ACA <>
   rectangle "EU WRPRC Providers List" as EU_PRC <>
-  rectangle "EU PubEAA Providers List" as EU_PUB <>
+  rectangle "EU Pub-EAA Providers List" as EU_PUB <>
   rectangle "EU Registrars List" as EU_REG <>
 }
 
@@ -1576,7 +1734,7 @@ rectangle "**Member State (RO) notifies**" <> {
   rectangle "RO Wallet Provider info" as RO_WP <>
   rectangle "RO WRPAC Provider info" as RO_ACA <>
   rectangle "RO WRPRC Provider info" as RO_PRC <>
-  rectangle "RO PubEAA Provider info" as RO_PUB <>
+  rectangle "RO Pub-EAA Provider info" as RO_PUB <>
   rectangle "RO Registrar info" as RO_REG <>
 }
 
@@ -1630,19 +1788,19 @@ The following table maps ecosystem roles to their canonical
 602](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)
 (Annexes D-I):
 
-| Role                             | serviceTypeIdentifier                                         |
-| -------------------------------- | ------------------------------------------------------------- |
-| **PID Provider (Issuance)**      | `http://uri.etsi.org/19602/SvcType/PID/Issuance`              |
-| **PID Provider (Revocation)**    | `http://uri.etsi.org/19602/SvcType/PID/Revocation`            |
-| **Wallet Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`   |
-| **Wallet Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` |
-| **WRPAC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`            |
-| **WRPAC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`          |
-| **WRPRC Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`            |
-| **WRPRC Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`          |
-| **PubEAA Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/PubEAA/Issuance`           |
-| **PubEAA Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/PubEAA/Revocation`         |
-| **Register**                     | `http://uri.etsi.org/19602/SvcType/Register`                  |
+| Role                              | serviceTypeIdentifier                                         |
+| --------------------------------- | ------------------------------------------------------------- |
+| **PID Provider (Issuance)**       | `http://uri.etsi.org/19602/SvcType/PID/Issuance`              |
+| **PID Provider (Revocation)**     | `http://uri.etsi.org/19602/SvcType/PID/Revocation`            |
+| **Wallet Provider (Issuance)**    | `http://uri.etsi.org/19602/SvcType/WalletSolution/Issuance`   |
+| **Wallet Provider (Revocation)**  | `http://uri.etsi.org/19602/SvcType/WalletSolution/Revocation` |
+| **WRPAC Provider (Issuance)**     | `http://uri.etsi.org/19602/SvcType/WRPAC/Issuance`            |
+| **WRPAC Provider (Revocation)**   | `http://uri.etsi.org/19602/SvcType/WRPAC/Revocation`          |
+| **WRPRC Provider (Issuance)**     | `http://uri.etsi.org/19602/SvcType/WRPRC/Issuance`            |
+| **WRPRC Provider (Revocation)**   | `http://uri.etsi.org/19602/SvcType/WRPRC/Revocation`          |
+| **Pub-EAA Provider (Issuance)**   | `http://uri.etsi.org/19602/SvcType/Pub-EAA/Issuance`          |
+| **Pub-EAA Provider (Revocation)** | `http://uri.etsi.org/19602/SvcType/Pub-EAA/Revocation`        |
+| **Register**                      | `http://uri.etsi.org/19602/SvcType/Register`                  |
 
 ### LoTE Type URIs
 
@@ -1654,7 +1812,7 @@ TS 119 602 defines the following LoTE type URIs (see Annex C.2.1) for the aggreg
 | **Wallet Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUWalletProvidersList`        |
 | **WRPAC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPACProvidersList`         |
 | **WRPRC Providers List**          | `http://uri.etsi.org/19602/LoTEType/EUWRPRCProvidersList`         |
-| **PubEAA Providers List**         | `http://uri.etsi.org/19602/LoTEType/EUPubEAAProvidersList`        |
+| **Pub-EAA Providers List**        | `http://uri.etsi.org/19602/LoTEType/EUPub-EAAProvidersList`       |
 | **Registrars and Registers List** | `http://uri.etsi.org/19602/LoTEType/EURegistrarsAndRegistersList` |
 
 !!! note "Service Type Identifiers"
@@ -1727,19 +1885,354 @@ Transparency features accompany the trust mechanisms:
 ## Trust in EAA Issuance and Presentation
 
 <!-- RO modification: Trust in EAA Issuance and Presentation -->
+<!-- RO modification: Trust in EAA Issuance and Presentation -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust in EAA Issuance and Presentation
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Overview
 
-**Planned update**
+Electronic Attestations of Attributes (EAA) provide a flexible
+form of attestations under eIDAS. They rely on
+scheme-based trust and existing acceptance structures, offering flexibility,
+scalability, and cost efficiency for use cases where document-equivalent
+evidentiary value is not required.
 
-This section will be completed and expanded in a future release.
+!!! tip "EAA are appropriate when"
+
+    - Acceptance relationships exist between issuer and relying parties
+    - Document-equivalent evidentiary value is not legally required
+    - Trust can be established through scheme-based governance
+    - Cost efficiency and flexibility are important considerations
+
+For guidance on choosing between EAA, QEAA, and Pub-EAA, see the
+[Trust Overview and Decision Guide](./decision-guide.md).
+
+<!-- RO addition: Trust in EAA Issuance and Presentation -->
+!!! info "EAA in the RO Wallet Ecosystem"
+
+    This chapter applies to attestation providers, public or private organizations,
+    that issue EAA to the RO Wallet.
+
+---
+
+## Trust Model for EAA
+
+### Scheme-Based Trust
+
+For EAA, trust is established through **rulebooks or schemes** accepted by the
+relying party. These schemes define:
+
+- Credential semantics and attribute definitions
+- Authorized issuers and their requirements
+- Trust anchors and validation procedures
+- Acceptance conditions
+
+Relying parties explicitly decide which schemes they accept and validate
+attestations accordingly. This makes EAA:
+
+- **Contextual:** Trust depends on the specific scheme
+- **Purpose-bound:** Schemes are designed for specific use cases
+- **Verifier-driven:** Relying parties choose which schemes to trust
+
+### Issuer Identity Assurance
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -->
+EAA providers are identified via **access certificates (WRPACs)**, as any other registered Relying Party into RO Wallet ecosystem. An
+EAA provider must registers with the WRP Registrar (STS) in the National Register of
+Wallet Relying Parties (RNBP), declaring the services it offers, the
+attestation types it intends to issue, and the data that will request from the Wallet user. After registration, the EAA provider will receive an
+ WRPAC and an WRPRC certificates from STS.
+
+The key difference from QEAA is not security, but the trust model:
+
+| Aspect                           | EAA                               | QEAA                              |
+|----------------------------------| --------------------------------- | --------------------------------- |
+| **Issuer identity verification** | WRPAC (Access Certificate Issuer) | WRPAC (Access Certificate Issuer) |
+| **Trust anchor**                 | Scheme governance                 | EU Trusted List                   |
+| **Evidentiary value**            | Contextual / scheme-dependent     | Document-equivalent by law        |
+| **Liability**                    | Contractual / scheme-based        | Statutory                         |
+
+---
+
+## Catalogues of Schemes for Attestation of Attributes
+
+### National Catalogues
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -->
+In Romania, the WRP Registrar (STS) hosts and maintains the Catalogue of
+Attestations (see [Trust Validation Overview](./trust-validation.md)). For each
+scheme, it includes:
+
+- Scheme definitions and identifiers
+- Trust anchors and validation requirements
+- List of authorized issuers per scheme
+
+For details on catalogue structure, registration, and governance, see
+[Attribute Catalogues](../../features/EAA/catalog-of-attestations.md).
+
+### Trust-Relevant Content of a Credential Scheme
+
+From a trust perspective, a credential scheme defines:
+
+1. **Issuer requirements:** Who may issue attestations under this scheme
+2. **Verification rules:** How relying parties validate the attestation
+3. **Trust anchors:** What certificates or keys are trusted
+
+For credential design aspects (attribute definitions, revocation mechanisms,
+signatures), see [Design Recommendations](../../features/EAA/design-recommendations.md)
+
+---
+
+## Trust Architecture
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -- figure trust-eaa.png replaced by a PlantUML diagram with the RO actors; EAA keys in the hardware-backed key store of the device, not in the Remote WSCA (RO Wallet Architecture Documentation, 3.3.1); Key Attestations not shown, as the RO Wallet initially does not support them for EAAs -->
+<!-- Removed in RO Wallet -- "Orchestrator" and "Ecosystem Management Portal" of the figure; in Romania STS operates the WRP Registrar and issues the certificates of wallet-relying parties -->
+```plantuml
+@startuml
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+skinparam ArrowFontSize 12
+skinparam rectangle {
+  BackgroundColor WHITE
+  BorderColor BLACK
+}
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+!define WALLET #2E7D32
+!define ISSUER #EF6C00
+!define RPTRUST #C62828
+
+actor "User" as User
+rectangle "Wallet Unit" as WU #E3F2FD {
+  component "Wallet Instance" as WI
+  component "Hardware-backed key store\nof the device\n(holds the EAA keys)" as HKS
+}
+
+node "Wallet Provider (DGCTI)" as WP {
+  component "Wallet Provider Backend\n(signs WIA)" as WPB
+}
+
+rectangle "EAA Provider\n(signs EAA)" as EAAP #E3F2FD
+database "Token Status List\n(EAA, optional)" as EAATSL
+rectangle "Relying Party Instance" as RPI #E3F2FD
+
+node "EU Lists of Trusted Entities (published by the Commission)" as EU {
+  database "EU Wallet\nProviders List" as EU_WP
+  database "EU WRPAC\nProviders List" as EU_ACA
+  database "EU WRPRC\nProviders List" as EU_PRC
+  database "EU Registrars and\nRegisters List" as EU_REG
+}
+
+node "STS" as STS {
+  rectangle "WRP Registrar" as REG {
+    database "RNBP\n(registered wallet-\nrelying parties)" as RNBP
+    database "Catalogue of\nAttestations\n(EAA schemes)" as CAT
+  }
+  component "Access Certificate\nIssuer" as ACA
+  component "Registration Certificate\nIssuer" as PRC
+  database "CRL / OCSP" as CRL
+  database "WRPRC\nstatus list" as PRCSL
+}
+
+User .. WU
+WI - HKS
+WP -[WALLET]-> WU : WIA
+EAAP <-[ISSUER]-> WU : EAA issuance\n(WRPAC, WRPRC)
+WU <-[RPTRUST]-> RPI : EAA presentation\n(WRPAC, WRPRC)
+
+EAAP -[ISSUER]-> EAATSL : publishes
+EAAP .[ISSUER].> RNBP : registered in\n(services,\nattestation types)
+EAAP .[ISSUER].> CAT : scheme listed in
+RPI .[RPTRUST].> RNBP : registered in\n(intended use)
+
+ACA --> CRL
+PRC --> PRCSL
+
+WP .[WALLET].> EU_WP : listed in
+ACA .[RPTRUST].> EU_ACA : listed in
+PRC .[RPTRUST].> EU_PRC : listed in
+RNBP .[RPTRUST].> EU_REG : listed in
+
+EAAP .[WALLET].> EU_WP : look up\n(validate WIA)
+WU .[RPTRUST].> EU_ACA : look up\n(validate WRPAC)
+WU .[RPTRUST].> EU_PRC : look up\n(validate WRPRC)
+WU .[RPTRUST].> CRL : check
+WU .[RPTRUST].> PRCSL : check
+RPI .[ISSUER].> CAT : look up\nEAA scheme
+RPI .[ISSUER].> EAATSL : check status
+
+legend right
+  <#GhostWhite,#GhostWhite>|        |= __Legend__ |
+  |<#2E7D32>| Wallet trust management|
+  |<#EF6C00>| Issuer trust management|
+  |<#C62828>| RP trust management|
+endlegend
+@enduml
+```
+
+Figure: Trust architecture for issuance and presentation of EAAs
+
+For a description of general trust management between the participants of the
+ecosystem see [Trust Validation Overview](./trust-validation.md).
+
+---
+
+## During EAA Issuance
+
+The EAA provider must:
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -- key storage and user authentication for EAAs, and initially no Key Attestation, as in the RO Wallet Architecture Documentation (3.3.1) -->
+1. **Authenticate to the Wallet** using its access certificate (WRPAC)
+2. **Verify the Wallet Unit** through its Wallet Instance Attestation,
+   against the trust anchors of the Wallet Provider in the EU Wallet Providers
+   List. The RO Wallet holds the holder-binding keys of EAAs in the
+   hardware-backed key store of the device, not in the Remote WSCA, and their
+   use requires authentication of the user by the platform authenticator of the
+   device. Initially, the RO Wallet does not support Key Attestations for EAAs
+   (see the
+   [EAA Issuance Flow](../../features/EAA/EAA-Issuance-OpenID4VC.md))
+3. **Obtain attribute data** from the authentic source (issuer's own data or
+   authorized source)
+4. **Issue the EAA** signed according to the scheme requirements
+
+The Wallet Unit:
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -->
+1. **Verifies the issuer's access certificate (WRPAC)** against the EU WRPAC
+   Providers List, and its registration certificate (WRPRC) against the EU
+   WRPRC Providers List
+2. **Checks the revocation status** of the issuer's certificates (CRL or OCSP
+   for the WRPAC, status list for the WRPRC)
+3. **Optionally verifies scheme membership** if required by the scheme
+4. **Stores the EAA** after successful validation
+
+---
+
+## During EAA Verification
+
+The Relying Party Instance:
+
+1. **Presents its Access Certificate and Registration Certificate** to the
+   Wallet Unit
+2. **Requests specific attributes** according to its registered intended use
+3. **Receives the EAA presentation** from the Wallet
+
+The Wallet Unit:
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -->
+1. **Validates the RP's certificates** against the EU WRPAC Providers List and
+   the EU WRPRC Providers List, and checks their revocation status
+2. **Checks the RP's intended use** against the requested attributes, as stated
+   in its registration certificate and registered in the RNBP
+3. **Obtains user consent** for the presentation
+4. **Creates and sends the presentation**
+
+The Relying Party then:
+
+<!-- RO modification: Trust in EAA Issuance and Presentation -->
+1. **Validates the EAA signature** against the scheme's trust anchors
+2. **Checks the EAA's validity** via its Token Status List, if the issuer
+   provides one
+3. **Verifies the scheme membership** of the issuer (if applicable)
+4. **Applies acceptance rules** according to its policies
+
+<!-- RO addition: Trust in EAA Issuance and Presentation -->
+For the handling of `revoked` and `unknown` revocation results, see the
+revocation semantics in the [Trust Validation Overview](./trust-validation.md).
+
+---
+
+## Legal Effect and Acceptance
+
+EAA shall not be denied legal effect or admissibility as evidence in legal
+proceedings solely on the ground that:
+
+- They are in electronic form, or
+- They do not meet the requirements for qualified electronic attestations of
+  attributes
+
+Acceptance of EAA depends on:
+
+- Relying party policies
+- Contractual agreements
+- Market-related customs, conditions, and practices
+- Scheme governance rules
+
+---
+
+## Use Cases for EAA
+
+EAA are appropriate for:
+
+- **Private sector attestations:** Membership cards, loyalty programs,
+  professional certifications (where document equivalence is not required)
+- **Low to medium risk scenarios:** Where official document quality is not
+  legally mandated
+- **Established trust relationships:** Where issuer and relying parties have
+  existing acceptance structures
+- **Sector-specific schemes:** Industry credentials with established governance
+- **Self-issued attributes:** Where the issuer attests their own characteristics
+
+---
+
+## Related Resources
+
+- [Trust Overview and Decision Guide](./decision-guide.md) — For choosing between
+  attestation types
+- [Trust in QEAA and Pub-EAA](./trust_q_pub_eaa_issuance_presentation.md) — For
+  qualified attestations
+- [Trust Validation Overview](./trust-validation.md) — For technical validation
+  details
+- [Wallet-Relying Party Authentication](./wallet-relying-party-authentication.md) —
+  For RP registration and certificates
+- [EAA Design Section](../../features/EAA/index.md) — For credential design, formats,
+  signatures, and revocation mechanisms
+- [Design Recommendations](../../features/EAA/design-recommendations.md) — Best practices for
+  well-made EAAs
+
+---
+
+## Legal References
+
+### Primary Regulation
+
+**Regulation (EU) No 910/2014 (eIDAS)** as amended by **Regulation (EU)
+2024/1183** (eIDAS).
+
+Key articles for EAA:
+
+| Article            | Topic                                                    |
+| ------------------ |----------------------------------------------------------|
+| **Article 45d**    | Electronic attestation of attributes (general framework) |
+| **Article 45d(3)** | Legal effect of electronic attestation of attributes     |
+
+<!-- RO addition: Trust in EAA Issuance and Presentation -->
+### Implementing Acts
+
+| Implementing Act                                      | Topic                                                                  |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| **Commission Implementing Regulation (EU) 2025/848**  | Registration of wallet-relying parties (WRP Registrar, WRPAC, WRPRC)   |
+| **Commission Implementing Regulation (EU) 2025/1569** | Catalogue of schemes for attestation of attributes                     |
+
+### ETSI Standards
+
+| Standard                                                                                     | Topic                                                          |
+|----------------------------------------------------------------------------------------------| -------------------------------------------------------------- |
+| **[ETSI TS 119 472-1](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | General requirements for electronic attestations of attributes |
+| **[ETSI TS 119 472-2](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Presentation requirements                                      |
+| **[ETSI TS 119 472-3](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Issuance requirements                                          |
+| **[ETSI TS 119 411-8](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Access Certificates                                            |
+| **[ETSI TS 119 475](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)**                                                                        | Registration Certificates                                      |
 
 ---
 
 ## Trust in PID Issuance and Presentation
 
 <!-- RO modification: Trust in PID Issuance and Presentation -->
+<!-- RO modification: Trust in PID Issuance and Presentation -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Trust in PID Issuance and Presentation
 
 <!-- RO modification: Trust in PID Issuance and Presentation -- structure of the German chapter kept; trust statements aligned with the RO PID Rulebook v0.5 (RO_PID_31, RO_PID_33, RO_PID_34, RO_PID_36, RO_PID_47, RO_PID_48, RO_PID_53, RO_PID_54, RO_PID_56 to RO_PID_60) and with the RO Wallet ecosystem (single PID Provider DGEP, WRP Registrar operated by STS, no Orchestrator, national trust lists not yet decided) -->
@@ -1748,7 +2241,7 @@ This section will be completed and expanded in a future release.
 
 Personal Identification Data (PID) represents core identity data of a person and
 forms the foundational identity layer within the RO Wallet Ecosystem. PID is
-distinct from other attestation types (EAA, QEAA, PubEAA) in that it focuses on
+distinct from other attestation types (EAA, QEAA, Pub-EAA) in that it focuses on
 core identity establishment.
 
 !!! info "Note"
@@ -2028,16 +2521,425 @@ Providers.
 
 ---
 
-## Trust in QEAA and PubEAA Issuance and Presentation
+## Trust in QEAA and Pub-EAA Issuance and Presentation
 
-<!-- RO modification: Trust in QEAA and PubEAA Issuance and Presentation -->
-# Trust in QEAA and PubEAA Issuance and Presentation
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
+# Trust in QEAA and Pub-EAA Issuance and Presentation
 
-<!-- Removed in RO Wallet -- not part of this release; the chapter follows in a later release -->
+## Overview
 
-**Planned update**
+Qualified Electronic Attestations of Attributes (QEAA) and Public Electronic
+Attestations of Attributes (Pub-EAA) provide the highest level of legal assurance
+in the eIDAS framework. Both offer **document-equivalent evidentiary value**—the
+same legal effect as lawfully issued attestations in paper form.
 
-This section will be completed and expanded in a future release.
+!!! warning "QEAA and Pub-EAA are special-purpose instruments"
+
+    QEAA and Pub-EAA are not the default choice for all use cases. They should be
+    used only when document-equivalent evidentiary value is legally or
+    practically required.
+
+For guidance on choosing between EAA, QEAA, and Pub-EAA, see the
+[Trust Overview and Decision Guide](./decision-guide.md).
+
+---
+
+## QEAA: Qualified Electronic Attestations of Attributes
+
+### When QEAA is Required
+
+QEAA are appropriate in **exceptional cases**, particularly when:
+
+1. **No existing trust or acceptance structure** exists between issuer, user,
+   and relying party
+2. **Regulatory requirements explicitly demand** original-document equivalence
+3. **Cross-border use is intended** and acceptance conditions in other Member
+   States are unknown
+4. **Risk must be outsourced** to a supervised third party via statutory
+   liability
+
+### Trust Model for QEAA
+
+Trust in QEAA is anchored in the **qualified status of the Trust Service
+Provider (QTSP)**, including:
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -- national eIDAS Trusted List, not the EU LoTL -->
+| Trust Element                  | Description                                                        |
+| ------------------------------ | ------------------------------------------------------------------ |
+| **Conformity assessment**      | Verification by a Conformity Assessment Body               |
+| **Supervision**                | Ex-ante supervision by the national Supervisory Body               |
+| **Trusted List inclusion**     | Publication in the national eIDAS Trusted List of QTSPs |
+| **Qualified signatures/seals** | QEAA must be signed with a qualified electronic signature or seal  |
+| **Statutory liability**        | QTSP assumes liability for damages under eIDAS                     |
+
+### QEAA Providers
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+- QEAA may **only be issued by QTSPs** (Qualified Trust Service Providers)
+- QTSPs must undergo conformity assessment and be supervised
+- QTSPs must be listed in the national eIDAS Trusted List of their Member State,
+  which the Commission references in the EU List of Trusted Lists (EU LoTL)
+- QTSPs must verify attributes against authentic sources per Article 45e eIDAS
+
+### Liability under QEAA
+
+The QTSP is liable for damages caused to any natural or legal person due to
+failure to comply with the obligations under eIDAS. This statutory liability
+regime provides:
+
+- **Mandatory professional liability insurance**
+- **Presumption of fault** (QTSP must prove absence of negligence)
+- **Direct statutory claims** against the QTSP
+
+---
+
+## Pub-EAA: Public Electronic Attestations of Attributes
+
+### When Pub-EAA is Appropriate
+
+Pub-EAA are specifically for **public bodies responsible for authentic sources**
+that need to:
+
+1. Issue attestations with document-equivalent evidentiary value
+2. Maintain issuance **under their own authority and control**
+3. Issue attestations **in their own name** (not via a QTSP)
+4. Avoid the obligation to provide verification mechanisms for QTSPs per
+   Article 45e
+
+### Trust Model for Pub-EAA
+
+Trust in Pub-EAA is anchored in the **public-law mandate** of the issuing
+authority:
+
+| Trust Element                       | Description                                                      |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| **Public mandate**                  | Authorization by the Member State under public law               |
+| **Authentic source responsibility** | The public body is responsible for the authentic source          |
+| **Certified attributes**            | Authorization evidenced via qualified certificates               |
+| **Annex VII compliance**            | Must meet requirements specified in Annex VII of eIDAS           |
+| **Member State notification**       | Public body must be notified to the EU Commission as Pub-EAA provider by the Member State |
+
+### Pub-EAA Providers
+
+- Issue Pub-EAA by or on behalf of a **public body responsible for an authentic source**
+- The public body must be **designated by the Member State**
+- Must be **notified by the Member State to the European Commission and published in the EU Pub-EAA Providers list**
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+
+### Public vs. QTSP Issuance
+
+Public bodies have a choice:
+
+| Option            | Issuer      | Control | Name on Attestation | Cost   |
+| ----------------- | ----------- | ------- | ------------------- | ------ |
+| **Pub-EAA**        | Public body | Full    | Public body         | Higher |
+| **QEAA via QTSP** | QTSP        | Shared  | QTSP                | Lower  |
+
+The decision depends on whether the public body needs to maintain control and
+issue in its own name versus leveraging QTSP infrastructure.
+
+<!-- Removed in RO Wallet -- section "Pub-EAA in the RO Wallet Ecosystem" (certificate of domicile); this chapter stays generic, attestation-specific trust rules belong to the Rulebook of each Pub-EAA -->
+
+---
+
+## EU Catalogue of Schemes for Attestation
+
+QEAA and Pub-EAA schemes are registered in the EU catalogue of schemes for the
+attestation of attributes, as defined in [EU Implementing Act 2025/1569](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202501569),
+Article 8.
+
+### EU Catalogue for Trust Validation
+
+The EU catalogue serves as a **trust anchor** for cross-border recognition:
+
+| Aspect                       | National Catalogue | EU Catalogue             |
+|------------------------------| ------------------ | ------------------------ |
+| **Initial publication**      | Required           | Optional                 |
+| **Cross-border recognition** | National only      | EU-wide                  |
+| **Trust level**              | Member State       | EU-wide interoperability |
+
+Relying parties verify QEAA/Pub-EAA by looking up the scheme in the EU catalog
+to confirm it meets qualified requirements.
+
+For general catalogue concepts, structure, and governance, see
+[Attribute Catalogs](../../features/EAA/catalog-of-attestations.md).
+
+---
+
+## Trust Architecture
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -- figure trust-qeaa-pubeaa.png replaced by a PlantUML diagram with the RO actors -->
+<!-- Removed in RO Wallet -- "Orchestrator" and "Ecosystem Management Portal" of the figure; in Romania STS operates the WRP Registrar and issues the certificates of wallet-relying parties -->
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -- figure laid out again to avoid crossing lines: issuer trust on the left, relying-party trust on the right, the trust lists used by both in between, wallet and certificate trust at the bottom; STS entities named as in the Deployment View; Remote WSCA and Key Attestations not shown, as the keys of QEAAs and Pub-EAAs are not held in the Remote WSCA and the RO Wallet initially does not support Key Attestations for them -->
+```plantuml
+@startuml
+left to right direction
+skinparam backgroundColor #ffffff
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam defaultTextAlignment center
+skinparam ArrowFontSize 12
+skinparam nodesep 25
+skinparam ranksep 110
+skinparam rectangle {
+  BackgroundColor WHITE
+  BorderColor BLACK
+}
+skinparam legend {
+  backgroundColor #GhostWhite
+  entrySeparator #GhostWhite
+}
+!define WALLET #2E7D32
+!define ISSUER #EF6C00
+!define RPTRUST #C62828
+
+' rank 0: user, wallet provider, issuer
+actor "User" as User
+node "Wallet Provider (DGCTI)" as WP {
+  component "Wallet Provider Backend\n(signs WIA)" as WPB
+}
+rectangle "QEAA / Pub-EAA Provider\n(qualified seal or signature)" as QP #E3F2FD
+
+' rank 1: wallet unit, wallet trust, issuer trust
+rectangle "Wallet Unit" as WU #E3F2FD
+database "EU Wallet\nProviders List" as EU_WP
+database "EU Pub-EAA\nProviders List" as EU_PUB
+rectangle " " as QTRUST #white;line:white {
+  database "National eIDAS\nTrusted Lists\n(QTSPs)" as NAT_TL
+  database "EU List of\nTrusted Lists\n(EU LoTL)" as EU_LOTL
+}
+database "Token Status List\n(QEAA / Pub-EAA)" as QTSL
+database "EU catalogue of\nattestation schemes" as EU_CAT
+node "WRP Registrar (STS)" as REG {
+  database "Catalogue of\nAttestations" as CAT
+  database "National Register of\nWallet Relying Parties\n(RNBP)" as RNBP
+}
+
+' rank 2: certificate trust, relying party
+database "CRL / OCSP\n(STS)" as CRL
+database "WRPRC status list\n(STS)" as PRCSL
+database "EU WRPAC\nProviders List" as EU_ACA
+database "EU WRPRC\nProviders List" as EU_PRC
+rectangle "Relying Party Instance" as RPI #E3F2FD
+database "EU Registrars and\nRegisters List" as EU_REG
+
+' rank 3: certificate issuers
+component "Access Certificate\nIssuer (STS)" as ACA
+component "Registration Certificate\nIssuer (STS)" as PRC
+
+' wallet trust management
+User .. WU
+WPB -[WALLET]-> WU : WIA
+WPB -[hidden]-> WU
+EU_WP <.[WALLET]. WP : listed in
+EU_WP <.[WALLET]. QP : look up\n(validate WIA)
+
+' issuance and presentation
+QP <-[ISSUER]-> WU : QEAA / Pub-EAA issuance\n(WRPAC, WRPRC)
+WU <-[RPTRUST]-> RPI : QEAA / Pub-EAA presentation\n(WRPAC, WRPRC)
+
+' issuer trust management: the provider on one side, the relying party on the other
+QP -[ISSUER]-> QTSL : publishes
+QP .[ISSUER].> EU_CAT : scheme listed in
+QP .[ISSUER].> EU_PUB : Pub-EAA provider\nlisted in
+QP .[ISSUER].> NAT_TL : QEAA provider (QTSP)\nlisted in
+QP .[ISSUER].> RNBP : registered in\n(services,\nattestation types)
+EU_CAT <.[ISSUER]. RPI : look up scheme
+CAT <.[ISSUER]. RPI : look up scheme\n(if not in EU catalogue)
+EU_PUB <.[ISSUER]. RPI : look up\n(Pub-EAA trust anchor)
+NAT_TL <.[ISSUER]. RPI : look up\n(QEAA trust anchor)
+QTSL <.[ISSUER]. RPI : check status
+RNBP <.[RPTRUST]. RPI : registered in\n(intended use)
+EU_LOTL <.[ISSUER]. RPI : look up\n(locate national\nTrusted List)
+EU_LOTL -[#EF6C00,dashed,norank]-> NAT_TL : references
+RNBP .[RPTRUST].> EU_REG : listed in
+
+' relying party trust management: certificates
+WU .[RPTRUST].> EU_ACA : look up\n(validate WRPAC)
+WU .[RPTRUST].> EU_PRC : look up\n(validate WRPRC)
+WU .[RPTRUST].> CRL : check
+WU .[RPTRUST].> PRCSL : check
+CRL <-- ACA
+PRCSL <-- PRC
+EU_ACA <.[RPTRUST]. ACA : listed in
+EU_PRC <.[RPTRUST]. PRC : listed in
+
+legend right
+  <#GhostWhite,#GhostWhite>|        |= __Legend__ |
+  |<#2E7D32>| Wallet trust management|
+  |<#EF6C00>| Issuer trust management|
+  |<#C62828>| RP trust management|
+endlegend
+@enduml
+```
+
+Figure: Trust architecture for QEAA / Pub-EAA issuance and presentation
+
+For a description of general trust management between the participants of the
+ecosystem see [Trust Validation Overview](./trust-validation.md).
+
+---
+
+## During QEAA/Pub-EAA Issuance
+
+### QEAA Issuance
+
+The QTSP must:
+
+1. **Verify the holder's identity** according to Article 24(1) eIDAS
+2. **Verify attributes** against authentic sources per Article 45e
+3. **Issue the QEAA** signed with a qualified electronic signature or seal
+4. **Ensure inclusion** in the EU catalogue of schemes
+
+### Pub-EAA Issuance
+
+The public body must:
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+1. **Verify the holder's identity** (Article 24(1) applies indirectly; higher
+   levels possible)
+2. **Verify attributes** directly from the authentic source (the public body is
+   the authentic source)
+3. **Issue the Pub-EAA** signed with a qualified electronic signature or seal
+4. **Ensure inclusion** in the EU Pub-EAA Providers List, through notification
+   by the Member State
+
+---
+
+## During QEAA/Pub-EAA Presentation
+
+The Relying Party Instance verifies:
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+1. **Look up the scheme** by name from the credential in the EU catalogue of
+   attestations
+   - If not found in EU catalogue: look up in national catalogue
+2. **Verify credential type** (QEAA or Pub-EAA)
+3. **Validate the qualified signature/seal**: for QEAA, against the national
+   eIDAS Trusted List of the QTSP's Member State, located through the EU List of
+   Trusted Lists (EU LoTL); for Pub-EAA, against the EU Pub-EAA Providers List
+4. **Check status/revocation** via Token Status List
+
+### Trust Chain Validation
+
+For QEAA:
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+1. Verify the issuing QTSP is listed in the national eIDAS Trusted List of its
+   Member State, located through the EU List of Trusted Lists (EU LoTL)
+2. Verify the signature certificate chains to a qualified trust anchor
+3. Verify the scheme is registered in the catalogue
+
+For Pub-EAA:
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+1. Verify the issuing public body is in the EU Pub-EAA Providers List
+2. Verify the qualified seal/signature, whose certificate chains to a trust
+   anchor of that public body in the EU Pub-EAA Providers List
+3. Verify the scheme is registered in the catalogue
+
+---
+
+## Legal Effect and Recognition
+
+Both QEAA and Pub-EAA have:
+
+- **Same legal effect as lawfully issued attestations in paper form**
+- **Recognition across all Member States** under eIDAS qualified trust services
+- **Admissibility as evidence** in legal proceedings throughout the EU
+
+---
+
+## Use Cases
+
+### QEAA Use Cases
+
+- **Banking and insurance sector:** Regulatory requirements demand document
+  equivalence
+- **Cross-border transactions:** Unknown acceptance conditions in other Member
+  States
+- **High-risk scenarios:** Where statutory liability and supervision provide
+  assurance to relying parties
+
+### Pub-EAA Use Cases
+
+- **Government-issued attestations:** Driving licenses, professional
+  qualifications, residence permits
+- **Authentic source attestations:** Where the public body is the authoritative
+  source of the data
+- **Exemption from Article 45e:** To avoid providing verification mechanisms for
+  QTSPs
+
+---
+
+## Related Resources
+
+- [Trust Overview and Decision Guide](./decision-guide.md) — For choosing between
+  attestation types
+- [Trust in EAA](./trust_eaa_issuance_presentation.md) — For EAA
+- [Trust Validation Overview](./trust-validation.md) — For technical validation
+  details
+- [EAA Design Section](../../features/EAA/index.md) — For credential design, formats, and
+  technical mechanisms
+- [Design Recommendations](../../features/EAA/design-recommendations.md) — Best practices
+  applicable to all credential types
+
+---
+
+## Legal References
+
+The following are the primary normative sources for QEAA and Pub-EAA:
+
+### Primary Regulation
+
+**Regulation (EU) No 910/2014 (eIDAS)** on electronic identification and trust
+services for electronic transactions in the internal market, **as amended by
+Regulation (EU) 2024/1183** (eIDAS).
+
+Key articles for QEAA and Pub-EAA:
+
+| Article           | Topic                                                        |
+| ----------------- | ------------------------------------------------------------ |
+| **Article 45a**   | European Digital Identity Wallets                            |
+| **Article 45b**   | Relying parties of European Digital Identity Wallets         |
+| **Article 45d**   | Electronic attestation of attributes                         |
+| **Article 45e**   | Verification of attributes against authentic sources         |
+| **Article 45f**   | Qualified electronic attestation of attributes               |
+| **Article 45g**   | Electronic attestation of attributes issued by public bodies |
+| **Article 24(1)** | Identity verification requirements for trust services        |
+
+### Annexes to eIDAS
+
+| Annex         | Content                                                                        | Applies to         |
+| ------------- | ------------------------------------------------------------------------------ | ------------------ |
+| **Annex V**   | Requirements for qualified electronic attestations of attributes               | QEAA               |
+| **Annex VI**  | Minimum list of attributes (attribute catalogue context)                       | EAA, QEAA, Pub-EAA |
+| **Annex VII** | Requirements for electronic attestations of attributes issued by public bodies | Pub-EAA            |
+
+### Implementing Acts
+
+<!-- RO modification: Trust in QEAA and Pub-EAA Issuance and Presentation -->
+| Implementing Act                                      | Topic                                                             |
+| ----------------------------------------------------- | ----------------------------------------------------------------- |
+| **Commission Implementing Regulation (EU) 2025/1569** | Notification of Pub-EAA providers (Art. 5); catalogue of schemes for attestation of attributes (Art. 8) |
+| **Commission Implementing Regulation (EU) 2025/848**  | Registration of wallet-relying parties (WRP Registrar, WRPAC, WRPRC) |
+| **Commission Implementing Regulation (EU) 2025/2160** | Risk management measures for the provision of non-qualified trust services (Article 19a(2) of eIDAS) |
+
+### ETSI Standards
+
+| Standard                                                                                     | Topic                                                          |
+|----------------------------------------------------------------------------------------------| -------------------------------------------------------------- |
+| **[ETSI TS 119 472-1](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | General requirements for electronic attestations of attributes |
+| **[ETSI TS 119 472-2](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Presentation requirements                                      |
+| **[ETSI TS 119 472-3](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Issuance requirements                                          |
+| **[ETSI TS 119 411-8](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)** | Access Certificates                                            |
+| **[ETSI TS 119 475](../../ecosystem-vision-and-fundamentals/standards.md#etsi-standards)**                                                                        | Registration Certificates                                      |
+
+!!! info "Legal Disclaimer"
+    This document reflects a systematic interpretation of the eIDAS framework
+    and supports informed decision-making. It does not replace legal analysis
+    for individual cases.
 
 ---
 
@@ -2193,6 +3095,7 @@ opportunities for organizations:
 ## RO Wallet Ecosystem Governance and Operating Model Fundamentals
 
 <!-- RO modification: Governance and Operating Model -->
+<!-- RO modification: Governance and Operating Model -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # RO Wallet Ecosystem Governance and Operating Model Fundamentals
 
 This section presents the core principles and foundational concepts for the
@@ -2283,7 +3186,7 @@ Legal recognition and harmonization
 - Every citizen and resident has the right to get access to and to use RO Wallet
   free of charge across all member states
 - Electronic attestations of attributes issued by the public sector have the
-  same legal value as paper attestations across the Union (for PubEAA)
+  same legal value as paper attestations across the Union (for Pub-EAA)
 - Empower citizens and residents to fully benefit from digitalization
 
 Free Qualified Electronic Signatures for non-professional use
@@ -3189,13 +4092,14 @@ This section will be completed and expanded in a future release.
 ## Anatomy of a Credential
 
 <!-- RO modification: Credential Anatomy -->
+<!-- RO modification: Credential Anatomy -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Anatomy of a Credential
 
 ## Overview
 
 <!-- RO modification: Credential Anatomy -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
 All credentials in the RO Wallet Ecosystem—regardless of their legal classification
-(PID, non-qualified EAA, QEAA, PubEAA)—share common technical mechanisms. Understanding these
+(PID, non-qualified EAA, QEAA, Pub-EAA)—share common technical mechanisms. Understanding these
 mechanisms is essential for designing interoperable and secure credentials.
 
 This page describes the building blocks that every well-designed credential
@@ -3311,7 +4215,7 @@ The credential is cryptographically bound to a key held in the user's wallet.
 <!-- RO addition: Credential Anatomy -- applies only to attestations that require cryptographic holder binding -->
 !!! info "Key binding in the RO Wallet"
 
-    For attestations other than the PID (non-qualified EAA, QEAA or PubEAA)
+    For attestations other than the PID (non-qualified EAA, QEAA or Pub-EAA)
     that require cryptographic holder binding, the RO Wallet Instance
     generates the holder-binding keys in the hardware-backed key store of the
     device (on Android StrongBox, preferred over the Trusted
@@ -3365,7 +4269,7 @@ expiry. This is necessary when:
 | Very short-lived credentials (hours/days)         | Usually not          |
 | Attributes that may change during validity period | Yes                  |
 | Credentials where misuse poses significant risk   | Yes                  |
-| High-trust credentials (QEAA, PubEAA)             | Yes, within 24 hours |
+| High-trust credentials (QEAA, Pub-EAA)            | Yes, within 24 hours |
 
 ### Revocation Mechanisms
 
@@ -3468,6 +4372,7 @@ EAAs in the RO Wallet Ecosystem may be issued in two formats:
 ## Designing Well-Made EAAs
 
 <!-- RO modification: Designing Well-Made EAAs -->
+<!-- RO modification: Designing Well-Made EAAs -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Designing Well-Made EAAs
 
 ## Overview
@@ -3503,8 +4408,8 @@ rulebook serves as:
     The [RO PID Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid)
     shows the expected structure of a national rulebook. The
     [Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)
-    is an example of a PubEAA rulebook: it covers the certificate of
-    domicile, a PubEAA issued by DGEP.
+    is an example of a Pub-EAA rulebook: it covers the certificate of
+    domicile, a Pub-EAA issued by DGEP.
 
 <!-- RO modification: Designing Well-Made EAAs -- the elements below are the fields of the machine-readable catalogue entry (SchemaMeta, ARF TS 11), not of the rulebook document -->
 ### Mandatory Catalogue Entry
@@ -3794,6 +4699,7 @@ This section will be completed and expanded in a future release.
 ## Electronic Attestations of Attributes (EAA)
 
 <!-- RO modification: EAA Overview -->
+<!-- RO modification: EAA Overview -- "Pub-EAA" instead of "PubEAA" throughout, as in the Glossary -->
 # Electronic Attestations of Attributes (EAA)
 
 ## Overview
@@ -3818,13 +4724,12 @@ and the attestation types it intends to issue, and holds an access certificate
 (WRPAC) and a registration certificate (WRPRC). See the
 [Trust Validation Overview](../../ecosystem-concepts/trust/trust-validation.md).
 
-<!-- RO addition: EAA Overview -- phases referenced, not restated -->
+<!-- RO addition: EAA Overview -- all types of EAA supported -->
 !!! info "EAA in the RO Wallet"
-    The RO Wallet is introduced in phases; which attestations each phase covers
-    is set out in the
-    [scope of the RO Wallet Architecture Documentation](https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/architecture-concept/01-scope/01-scope.html).
+    The RO Wallet supports all types of EAA: non-qualified EAAs, QEAAs and
+    Pub-EAAs.
 
-    The certificate of domicile, which DGEP issues from RNEP, is a PubEAA
+    The certificate of domicile, which DGEP issues from RNEP, is a Pub-EAA
     ([Romanian Certificate of Domicile Rulebook](https://github.com/Ministerul-Afacerilor-Interne/rowallet-domicile-address-rb)).
 
 <!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
@@ -3837,8 +4742,8 @@ and the attestation types it intends to issue, and holds an access certificate
     <!-- RO modification: EAA Overview -->
     For qualified EAAs (QEAAs), issuers must be listed as qualified trust
     service providers in a national eIDAS Trusted List, which the Commission
-    references in the EU List of Trusted Lists (EU LoTL). PubEAA providers are
-    listed in the EU PubEAA Providers List. For non-qualified EAAs, scheme-specific trust
+    references in the EU List of Trusted Lists (EU LoTL). Pub-EAA providers are
+    listed in the EU Pub-EAA Providers List. For non-qualified EAAs, scheme-specific trust
     lists define authorized issuers.
     See [Catalogue of Attestations](./catalog-of-attestations.md) for how credential
     types reference their trust anchors.
@@ -3871,7 +4776,7 @@ EAAs can represent virtually any verifiable attribute. Common categories include
 ## Credentials Are Technically Uniform
 
 <!-- RO modification: EAA Overview -- "non-qualified EAA" where non-qualified EAAs are meant (TS 11 4.3.1) -->
-All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or PubEAA—share
+All credentials in the RO Wallet Ecosystem—whether PID, non-qualified EAA, QEAA, or Pub-EAA—share
 the same fundamental structure:
 
 | Component       | Description                                                   |
@@ -3889,7 +4794,7 @@ The differences between credential types lie in:
 - **Legal effect** (contractual vs. document-equivalent evidentiary value)
 - **Liability regime** (scheme-based vs. statutory)
 - **Trust anchor** (scheme governance vs. national eIDAS Trusted List or EU
-  PubEAA Providers List)
+  Pub-EAA Providers List)
 
 For guidance on choosing the appropriate credential type, see the
 [Trust Decision Guide](../../ecosystem-concepts/trust/decision-guide.md).

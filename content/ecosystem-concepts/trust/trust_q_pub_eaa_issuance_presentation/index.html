@@ -3,16 +3,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.2">
-<title data-rh="true">trust_q_pub_eaa_issuance_presentation | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="trust_q_pub_eaa_issuance_presentation | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Planned update"><meta data-rh="true" property="og:description" content="Planned update"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ecosystem Concepts","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/"},{"@type":"ListItem","position":2,"name":"Trust","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/"},{"@type":"ListItem","position":3,"name":"QEAA/PubEAA","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
-<script src="/rowallet-blueprint/assets/js/runtime~main.0e9215de.js" defer="defer"></script>
-<script src="/rowallet-blueprint/assets/js/main.851c58e1.js" defer="defer"></script>
+<title data-rh="true">trust_q_pub_eaa_issuance_presentation | RO Wallet Blueprint</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:url" content="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="trust_q_pub_eaa_issuance_presentation | RO Wallet Blueprint"><meta data-rh="true" name="description" content="Overview"><meta data-rh="true" property="og:description" content="Overview"><link data-rh="true" rel="icon" href="/rowallet-blueprint/img/favicon.svg"><link data-rh="true" rel="canonical" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/" hreflang="en"><link data-rh="true" rel="alternate" href="https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ecosystem Concepts","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/"},{"@type":"ListItem","position":2,"name":"Trust","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/"},{"@type":"ListItem","position":3,"name":"QEAA/PubEAA","item":"https://ministerul-afacerilor-interne.github.io/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation"}]}</script><link rel="stylesheet" href="/rowallet-blueprint/assets/css/styles.f9443a28.css">
+<script src="/rowallet-blueprint/assets/js/runtime~main.ddbbb054.js" defer="defer"></script>
+<script src="/rowallet-blueprint/assets/js/main.a17df27f.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
-<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Collapse sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/"><span class="linkLabel_WmDU">Introduction and Goals</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/"><span class="linkLabel_WmDU">Constraints and Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/building-block-view/"><span class="linkLabel_WmDU">Building Block View</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/deployment-view/"><span class="linkLabel_WmDU">Deployment View</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/"><span class="categoryLinkLabel_W154">Crosscutting Concepts</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span class="categoryLinkLabel_W154">Trust</span></a><button aria-label="Collapse sidebar category &#x27;Trust&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/"><span class="linkLabel_WmDU">Decision Guide</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><span class="linkLabel_WmDU">Validation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_pid_issuance_presentation/"><span class="linkLabel_WmDU">PID</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><span class="linkLabel_WmDU">EAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><span class="linkLabel_WmDU">QEAA/PubEAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><span class="linkLabel_WmDU">Wallet Relying Party Authentication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><span class="linkLabel_WmDU">Overasking Protection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><span class="linkLabel_WmDU">Status Management</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/pki-and-trust-anchor/"><span class="linkLabel_WmDU">PKI and Trust Anchor</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/national-trust-list/"><span class="linkLabel_WmDU">National Trust List (Planned update)</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false"><span class="categoryLinkLabel_W154">Features</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/"><span>Ecosystem Concepts</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span>Trust</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">QEAA/PubEAA</span></li></ul></nav><div class="theme-doc-markdown markdown"><header><h1>Trust in QEAA and PubEAA Issuance and Presentation</h1></header>
-<p><strong>Planned update</strong></p>
-<p>This section will be completed and expanded in a future release.</p></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">EAA</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Wallet Relying Party Authentication</div></a></nav></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg"><div role="region" aria-label="Skip to main content"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Skip to main content</a></div><nav aria-label="Main" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Toggle navigation bar" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/rowallet-blueprint/"><div class="navbar__logo"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/rowallet-blueprint/img/ro-wallet-logo-horizontal-white.svg" alt="RO Wallet" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Blueprint</b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/">latest</a><div class="navbar__item dropdown dropdown--hoverable"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link">Documentation</a><ul class="dropdown__menu"><li><a aria-current="page" class="dropdown__link dropdown__link--active" href="/rowallet-blueprint/">Blueprint</a></li><li><a href="https://ministerul-afacerilor-interne.github.io/rowallet-documentation/latest/" target="_blank" rel="noopener noreferrer" class="dropdown__link">Wallet Architecture<svg width="12" height="12" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-blueprint" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Repository<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="system mode" aria-label="Switch between dark and light mode (currently system mode)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><div class="navbar__search searchBarContainer_NW3z" dir="ltr"><svg aria-hidden="true" class="searchIcon_T3tP" focusable="false" viewBox="0 0 16 16"><path fill="currentColor" d="M6.02945 10.20327a4.17382 4.17382 0 1 1 4.17382-4.17382 4.15609 4.15609 0 0 1-4.17382 4.17382Zm9.69195 4.2199-4.8225-4.82338A5.88021 5.88021 0 0 0 12.058 6.02856 6.00467 6.00467 0 1 0 9.59979 10.8989l4.82338 4.82338a.89729.89729 0 0 0 1.29912 0 .89749.89749 0 0 0-.00087-1.29909Z"></path></svg><input placeholder="Search" aria-label="Search" class="navbar__search-input searchInput_YFbd" value=""><div class="loadingRing_RJI3 searchBarLoadingRing_YnHq"><div></div><div></div><div></div><div></div></div></div></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Scroll back to top" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/"><span class="linkLabel_WmDU">Home</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/how-to-read-the-blueprint/"><span class="linkLabel_WmDU">How to Read This Blueprint</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/what-is-the-ecosystem/"><span class="categoryLinkLabel_W154">Ecosystem Vision &amp; Fundamentals</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" href="/rowallet-blueprint/content/ecosystem-concepts/"><span class="categoryLinkLabel_W154">Ecosystem Concepts</span></a><button aria-label="Collapse sidebar category &#x27;Ecosystem Concepts&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/introduction-and-goals/"><span class="linkLabel_WmDU">Introduction and Goals</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/constraints-and-decisions/"><span class="linkLabel_WmDU">Constraints and Decisions</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/building-block-view/"><span class="linkLabel_WmDU">Building Block View</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/deployment-view/"><span class="linkLabel_WmDU">Deployment View</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/crosscutting-concepts/privacy-requirements/"><span class="categoryLinkLabel_W154">Crosscutting Concepts</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--active" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span class="categoryLinkLabel_W154">Trust</span></a><button aria-label="Collapse sidebar category &#x27;Trust&#x27;" aria-expanded="true" type="button" class="clean-btn menu__caret"></button></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/"><span class="linkLabel_WmDU">Decision Guide</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/"><span class="linkLabel_WmDU">Validation</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_pid_issuance_presentation/"><span class="linkLabel_WmDU">PID</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><span class="linkLabel_WmDU">EAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_q_pub_eaa_issuance_presentation/"><span class="linkLabel_WmDU">QEAA/PubEAA</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><span class="linkLabel_WmDU">Wallet Relying Party Authentication</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/overasking-protection/"><span class="linkLabel_WmDU">Overasking Protection</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/status-management/"><span class="linkLabel_WmDU">Status Management</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/pki-and-trust-anchor/"><span class="linkLabel_WmDU">PKI and Trust Anchor</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/rowallet-blueprint/content/ecosystem-concepts/trust/national-trust-list/"><span class="linkLabel_WmDU">National Trust List (Planned update)</span></a></li></ul></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a href="https://github.com/Ministerul-Afacerilor-Interne/rowallet-pid" target="_blank" rel="noopener noreferrer" class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false"><span class="categoryLinkLabel_W154">Features</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist" href="/rowallet-blueprint/content/upcoming-features/"><span class="categoryLinkLabel_W154">Upcoming Features</span></a><button aria-label="Expand sidebar category &#x27;Upcoming Features&#x27;" aria-expanded="false" type="button" class="clean-btn menu__caret"></button></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/rowallet-blueprint/content/glossary/"><span class="linkLabel_WmDU">Glossary</span></a></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Home page" class="breadcrumbs__link" href="/rowallet-blueprint/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/"><span>Ecosystem Concepts</span></a></li><li class="breadcrumbs__item"><a class="breadcrumbs__link" href="/rowallet-blueprint/content/ecosystem-concepts/trust/"><span>Trust</span></a></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">QEAA/PubEAA</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">On this page</button></div><div class="theme-doc-markdown markdown"><header><h1>Trust in QEAA and Pub-EAA Issuance and Presentation</h1></header>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="overview">Overview<a href="#overview" class="hash-link" aria-label="Direct link to Overview" title="Direct link to Overview" translate="no">​</a></h2>
+<p>Qualified Electronic Attestations of Attributes (QEAA) and Public Electronic
+Attestations of Attributes (Pub-EAA) provide the highest level of legal assurance
+in the eIDAS framework. Both offer <strong>document-equivalent evidentiary value</strong>—the
+same legal effect as lawfully issued attestations in paper form.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>QEAA and Pub-EAA are special-purpose instruments</div><div class="admonitionContent_BuS1"><p>QEAA and Pub-EAA are not the default choice for all use cases. They should be
+used only when document-equivalent evidentiary value is legally or
+practically required.</p></div></div>
+<p>For guidance on choosing between EAA, QEAA, and Pub-EAA, see the
+<a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/">Trust Overview and Decision Guide</a>.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="qeaa-qualified-electronic-attestations-of-attributes">QEAA: Qualified Electronic Attestations of Attributes<a href="#qeaa-qualified-electronic-attestations-of-attributes" class="hash-link" aria-label="Direct link to QEAA: Qualified Electronic Attestations of Attributes" title="Direct link to QEAA: Qualified Electronic Attestations of Attributes" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="when-qeaa-is-required">When QEAA is Required<a href="#when-qeaa-is-required" class="hash-link" aria-label="Direct link to When QEAA is Required" title="Direct link to When QEAA is Required" translate="no">​</a></h3>
+<p>QEAA are appropriate in <strong>exceptional cases</strong>, particularly when:</p>
+<ol>
+<li class=""><strong>No existing trust or acceptance structure</strong> exists between issuer, user,
+and relying party</li>
+<li class=""><strong>Regulatory requirements explicitly demand</strong> original-document equivalence</li>
+<li class=""><strong>Cross-border use is intended</strong> and acceptance conditions in other Member
+States are unknown</li>
+<li class=""><strong>Risk must be outsourced</strong> to a supervised third party via statutory
+liability</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-model-for-qeaa">Trust Model for QEAA<a href="#trust-model-for-qeaa" class="hash-link" aria-label="Direct link to Trust Model for QEAA" title="Direct link to Trust Model for QEAA" translate="no">​</a></h3>
+<p>Trust in QEAA is anchored in the <strong>qualified status of the Trust Service
+Provider (QTSP)</strong>, including:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Trust Element</th><th>Description</th></tr></thead><tbody><tr><td><strong>Conformity assessment</strong></td><td>Verification by a Conformity Assessment Body</td></tr><tr><td><strong>Supervision</strong></td><td>Ex-ante supervision by the national Supervisory Body</td></tr><tr><td><strong>Trusted List inclusion</strong></td><td>Publication in the national eIDAS Trusted List of QTSPs</td></tr><tr><td><strong>Qualified signatures/seals</strong></td><td>QEAA must be signed with a qualified electronic signature or seal</td></tr><tr><td><strong>Statutory liability</strong></td><td>QTSP assumes liability for damages under eIDAS</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="qeaa-providers">QEAA Providers<a href="#qeaa-providers" class="hash-link" aria-label="Direct link to QEAA Providers" title="Direct link to QEAA Providers" translate="no">​</a></h3>
+<ul>
+<li class="">QEAA may <strong>only be issued by QTSPs</strong> (Qualified Trust Service Providers)</li>
+<li class="">QTSPs must undergo conformity assessment and be supervised</li>
+<li class="">QTSPs must be listed in the national eIDAS Trusted List of their Member State,
+which the Commission references in the EU List of Trusted Lists (EU LoTL)</li>
+<li class="">QTSPs must verify attributes against authentic sources per Article 45e eIDAS</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="liability-under-qeaa">Liability under QEAA<a href="#liability-under-qeaa" class="hash-link" aria-label="Direct link to Liability under QEAA" title="Direct link to Liability under QEAA" translate="no">​</a></h3>
+<p>The QTSP is liable for damages caused to any natural or legal person due to
+failure to comply with the obligations under eIDAS. This statutory liability
+regime provides:</p>
+<ul>
+<li class=""><strong>Mandatory professional liability insurance</strong></li>
+<li class=""><strong>Presumption of fault</strong> (QTSP must prove absence of negligence)</li>
+<li class=""><strong>Direct statutory claims</strong> against the QTSP</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pub-eaa-public-electronic-attestations-of-attributes">Pub-EAA: Public Electronic Attestations of Attributes<a href="#pub-eaa-public-electronic-attestations-of-attributes" class="hash-link" aria-label="Direct link to Pub-EAA: Public Electronic Attestations of Attributes" title="Direct link to Pub-EAA: Public Electronic Attestations of Attributes" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="when-pub-eaa-is-appropriate">When Pub-EAA is Appropriate<a href="#when-pub-eaa-is-appropriate" class="hash-link" aria-label="Direct link to When Pub-EAA is Appropriate" title="Direct link to When Pub-EAA is Appropriate" translate="no">​</a></h3>
+<p>Pub-EAA are specifically for <strong>public bodies responsible for authentic sources</strong>
+that need to:</p>
+<ol>
+<li class="">Issue attestations with document-equivalent evidentiary value</li>
+<li class="">Maintain issuance <strong>under their own authority and control</strong></li>
+<li class="">Issue attestations <strong>in their own name</strong> (not via a QTSP)</li>
+<li class="">Avoid the obligation to provide verification mechanisms for QTSPs per
+Article 45e</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-model-for-pub-eaa">Trust Model for Pub-EAA<a href="#trust-model-for-pub-eaa" class="hash-link" aria-label="Direct link to Trust Model for Pub-EAA" title="Direct link to Trust Model for Pub-EAA" translate="no">​</a></h3>
+<p>Trust in Pub-EAA is anchored in the <strong>public-law mandate</strong> of the issuing
+authority:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Trust Element</th><th>Description</th></tr></thead><tbody><tr><td><strong>Public mandate</strong></td><td>Authorization by the Member State under public law</td></tr><tr><td><strong>Authentic source responsibility</strong></td><td>The public body is responsible for the authentic source</td></tr><tr><td><strong>Certified attributes</strong></td><td>Authorization evidenced via qualified certificates</td></tr><tr><td><strong>Annex VII compliance</strong></td><td>Must meet requirements specified in Annex VII of eIDAS</td></tr><tr><td><strong>Member State notification</strong></td><td>Public body must be notified to the EU Commission as Pub-EAA provider by the Member State</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pub-eaa-providers">Pub-EAA Providers<a href="#pub-eaa-providers" class="hash-link" aria-label="Direct link to Pub-EAA Providers" title="Direct link to Pub-EAA Providers" translate="no">​</a></h3>
+<ul>
+<li class="">Issue Pub-EAA by or on behalf of a <strong>public body responsible for an authentic source</strong></li>
+<li class="">The public body must be <strong>designated by the Member State</strong></li>
+<li class="">Must be <strong>notified by the Member State to the European Commission and published in the EU Pub-EAA Providers list</strong></li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="public-vs-qtsp-issuance">Public vs. QTSP Issuance<a href="#public-vs-qtsp-issuance" class="hash-link" aria-label="Direct link to Public vs. QTSP Issuance" title="Direct link to Public vs. QTSP Issuance" translate="no">​</a></h3>
+<p>Public bodies have a choice:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Option</th><th>Issuer</th><th>Control</th><th>Name on Attestation</th><th>Cost</th></tr></thead><tbody><tr><td><strong>Pub-EAA</strong></td><td>Public body</td><td>Full</td><td>Public body</td><td>Higher</td></tr><tr><td><strong>QEAA via QTSP</strong></td><td>QTSP</td><td>Shared</td><td>QTSP</td><td>Lower</td></tr></tbody></table>
+<p>The decision depends on whether the public body needs to maintain control and
+issue in its own name versus leveraging QTSP infrastructure.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eu-catalogue-of-schemes-for-attestation">EU Catalogue of Schemes for Attestation<a href="#eu-catalogue-of-schemes-for-attestation" class="hash-link" aria-label="Direct link to EU Catalogue of Schemes for Attestation" title="Direct link to EU Catalogue of Schemes for Attestation" translate="no">​</a></h2>
+<p>QEAA and Pub-EAA schemes are registered in the EU catalogue of schemes for the
+attestation of attributes, as defined in <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202501569" target="_blank" rel="noopener noreferrer" class="">EU Implementing Act 2025/1569</a>,
+Article 8.</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="eu-catalogue-for-trust-validation">EU Catalogue for Trust Validation<a href="#eu-catalogue-for-trust-validation" class="hash-link" aria-label="Direct link to EU Catalogue for Trust Validation" title="Direct link to EU Catalogue for Trust Validation" translate="no">​</a></h3>
+<p>The EU catalogue serves as a <strong>trust anchor</strong> for cross-border recognition:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Aspect</th><th>National Catalogue</th><th>EU Catalogue</th></tr></thead><tbody><tr><td><strong>Initial publication</strong></td><td>Required</td><td>Optional</td></tr><tr><td><strong>Cross-border recognition</strong></td><td>National only</td><td>EU-wide</td></tr><tr><td><strong>Trust level</strong></td><td>Member State</td><td>EU-wide interoperability</td></tr></tbody></table>
+<p>Relying parties verify QEAA/Pub-EAA by looking up the scheme in the EU catalog
+to confirm it meets qualified requirements.</p>
+<p>For general catalogue concepts, structure, and governance, see
+<a class="" href="/rowallet-blueprint/content/features/EAA/catalog-of-attestations/">Attribute Catalogs</a>.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-architecture">Trust Architecture<a href="#trust-architecture" class="hash-link" aria-label="Direct link to Trust Architecture" title="Direct link to Trust Architecture" translate="no">​</a></h2>
+<img decoding="async" loading="lazy" src="/rowallet-blueprint/generated/plantuml/368f824894309829656cce78bcc46b440e67bd70d551a55962754d85fe03b24d.svg" alt="PlantUML diagram" class="img_ev3q">
+<p>Figure: Trust architecture for QEAA / Pub-EAA issuance and presentation</p>
+<p>For a description of general trust management between the participants of the
+ecosystem see <a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/">Trust Validation Overview</a>.</p>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="during-qeaapub-eaa-issuance">During QEAA/Pub-EAA Issuance<a href="#during-qeaapub-eaa-issuance" class="hash-link" aria-label="Direct link to During QEAA/Pub-EAA Issuance" title="Direct link to During QEAA/Pub-EAA Issuance" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="qeaa-issuance">QEAA Issuance<a href="#qeaa-issuance" class="hash-link" aria-label="Direct link to QEAA Issuance" title="Direct link to QEAA Issuance" translate="no">​</a></h3>
+<p>The QTSP must:</p>
+<ol>
+<li class=""><strong>Verify the holder&#x27;s identity</strong> according to Article 24(1) eIDAS</li>
+<li class=""><strong>Verify attributes</strong> against authentic sources per Article 45e</li>
+<li class=""><strong>Issue the QEAA</strong> signed with a qualified electronic signature or seal</li>
+<li class=""><strong>Ensure inclusion</strong> in the EU catalogue of schemes</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pub-eaa-issuance">Pub-EAA Issuance<a href="#pub-eaa-issuance" class="hash-link" aria-label="Direct link to Pub-EAA Issuance" title="Direct link to Pub-EAA Issuance" translate="no">​</a></h3>
+<p>The public body must:</p>
+<ol>
+<li class=""><strong>Verify the holder&#x27;s identity</strong> (Article 24(1) applies indirectly; higher
+levels possible)</li>
+<li class=""><strong>Verify attributes</strong> directly from the authentic source (the public body is
+the authentic source)</li>
+<li class=""><strong>Issue the Pub-EAA</strong> signed with a qualified electronic signature or seal</li>
+<li class=""><strong>Ensure inclusion</strong> in the EU Pub-EAA Providers List, through notification
+by the Member State</li>
+</ol>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="during-qeaapub-eaa-presentation">During QEAA/Pub-EAA Presentation<a href="#during-qeaapub-eaa-presentation" class="hash-link" aria-label="Direct link to During QEAA/Pub-EAA Presentation" title="Direct link to During QEAA/Pub-EAA Presentation" translate="no">​</a></h2>
+<p>The Relying Party Instance verifies:</p>
+<ol>
+<li class=""><strong>Look up the scheme</strong> by name from the credential in the EU catalogue of
+attestations
+<ul>
+<li class="">If not found in EU catalogue: look up in national catalogue</li>
+</ul>
+</li>
+<li class=""><strong>Verify credential type</strong> (QEAA or Pub-EAA)</li>
+<li class=""><strong>Validate the qualified signature/seal</strong>: for QEAA, against the national
+eIDAS Trusted List of the QTSP&#x27;s Member State, located through the EU List of
+Trusted Lists (EU LoTL); for Pub-EAA, against the EU Pub-EAA Providers List</li>
+<li class=""><strong>Check status/revocation</strong> via Token Status List</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="trust-chain-validation">Trust Chain Validation<a href="#trust-chain-validation" class="hash-link" aria-label="Direct link to Trust Chain Validation" title="Direct link to Trust Chain Validation" translate="no">​</a></h3>
+<p>For QEAA:</p>
+<ol>
+<li class="">Verify the issuing QTSP is listed in the national eIDAS Trusted List of its
+Member State, located through the EU List of Trusted Lists (EU LoTL)</li>
+<li class="">Verify the signature certificate chains to a qualified trust anchor</li>
+<li class="">Verify the scheme is registered in the catalogue</li>
+</ol>
+<p>For Pub-EAA:</p>
+<ol>
+<li class="">Verify the issuing public body is in the EU Pub-EAA Providers List</li>
+<li class="">Verify the qualified seal/signature, whose certificate chains to a trust
+anchor of that public body in the EU Pub-EAA Providers List</li>
+<li class="">Verify the scheme is registered in the catalogue</li>
+</ol>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="legal-effect-and-recognition">Legal Effect and Recognition<a href="#legal-effect-and-recognition" class="hash-link" aria-label="Direct link to Legal Effect and Recognition" title="Direct link to Legal Effect and Recognition" translate="no">​</a></h2>
+<p>Both QEAA and Pub-EAA have:</p>
+<ul>
+<li class=""><strong>Same legal effect as lawfully issued attestations in paper form</strong></li>
+<li class=""><strong>Recognition across all Member States</strong> under eIDAS qualified trust services</li>
+<li class=""><strong>Admissibility as evidence</strong> in legal proceedings throughout the EU</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="use-cases">Use Cases<a href="#use-cases" class="hash-link" aria-label="Direct link to Use Cases" title="Direct link to Use Cases" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="qeaa-use-cases">QEAA Use Cases<a href="#qeaa-use-cases" class="hash-link" aria-label="Direct link to QEAA Use Cases" title="Direct link to QEAA Use Cases" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Banking and insurance sector:</strong> Regulatory requirements demand document
+equivalence</li>
+<li class=""><strong>Cross-border transactions:</strong> Unknown acceptance conditions in other Member
+States</li>
+<li class=""><strong>High-risk scenarios:</strong> Where statutory liability and supervision provide
+assurance to relying parties</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="pub-eaa-use-cases">Pub-EAA Use Cases<a href="#pub-eaa-use-cases" class="hash-link" aria-label="Direct link to Pub-EAA Use Cases" title="Direct link to Pub-EAA Use Cases" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>Government-issued attestations:</strong> Driving licenses, professional
+qualifications, residence permits</li>
+<li class=""><strong>Authentic source attestations:</strong> Where the public body is the authoritative
+source of the data</li>
+<li class=""><strong>Exemption from Article 45e:</strong> To avoid providing verification mechanisms for
+QTSPs</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="related-resources">Related Resources<a href="#related-resources" class="hash-link" aria-label="Direct link to Related Resources" title="Direct link to Related Resources" translate="no">​</a></h2>
+<ul>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/decision-guide/">Trust Overview and Decision Guide</a> — For choosing between
+attestation types</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/">Trust in EAA</a> — For EAA</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust-validation/">Trust Validation Overview</a> — For technical validation
+details</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/features/EAA/">EAA Design Section</a> — For credential design, formats, and
+technical mechanisms</li>
+<li class=""><a class="" href="/rowallet-blueprint/content/features/EAA/design-recommendations/">Design Recommendations</a> — Best practices
+applicable to all credential types</li>
+</ul>
+<hr>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="legal-references">Legal References<a href="#legal-references" class="hash-link" aria-label="Direct link to Legal References" title="Direct link to Legal References" translate="no">​</a></h2>
+<p>The following are the primary normative sources for QEAA and Pub-EAA:</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="primary-regulation">Primary Regulation<a href="#primary-regulation" class="hash-link" aria-label="Direct link to Primary Regulation" title="Direct link to Primary Regulation" translate="no">​</a></h3>
+<p><strong>Regulation (EU) No 910/2014 (eIDAS)</strong> on electronic identification and trust
+services for electronic transactions in the internal market, <strong>as amended by
+Regulation (EU) 2024/1183</strong> (eIDAS).</p>
+<p>Key articles for QEAA and Pub-EAA:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Article</th><th>Topic</th></tr></thead><tbody><tr><td><strong>Article 45a</strong></td><td>European Digital Identity Wallets</td></tr><tr><td><strong>Article 45b</strong></td><td>Relying parties of European Digital Identity Wallets</td></tr><tr><td><strong>Article 45d</strong></td><td>Electronic attestation of attributes</td></tr><tr><td><strong>Article 45e</strong></td><td>Verification of attributes against authentic sources</td></tr><tr><td><strong>Article 45f</strong></td><td>Qualified electronic attestation of attributes</td></tr><tr><td><strong>Article 45g</strong></td><td>Electronic attestation of attributes issued by public bodies</td></tr><tr><td><strong>Article 24(1)</strong></td><td>Identity verification requirements for trust services</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="annexes-to-eidas">Annexes to eIDAS<a href="#annexes-to-eidas" class="hash-link" aria-label="Direct link to Annexes to eIDAS" title="Direct link to Annexes to eIDAS" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Annex</th><th>Content</th><th>Applies to</th></tr></thead><tbody><tr><td><strong>Annex V</strong></td><td>Requirements for qualified electronic attestations of attributes</td><td>QEAA</td></tr><tr><td><strong>Annex VI</strong></td><td>Minimum list of attributes (attribute catalogue context)</td><td>EAA, QEAA, Pub-EAA</td></tr><tr><td><strong>Annex VII</strong></td><td>Requirements for electronic attestations of attributes issued by public bodies</td><td>Pub-EAA</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="implementing-acts">Implementing Acts<a href="#implementing-acts" class="hash-link" aria-label="Direct link to Implementing Acts" title="Direct link to Implementing Acts" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Implementing Act</th><th>Topic</th></tr></thead><tbody><tr><td><strong>Commission Implementing Regulation (EU) 2025/1569</strong></td><td>Notification of Pub-EAA providers (Art. 5); catalogue of schemes for attestation of attributes (Art. 8)</td></tr><tr><td><strong>Commission Implementing Regulation (EU) 2025/848</strong></td><td>Registration of wallet-relying parties (WRP Registrar, WRPAC, WRPRC)</td></tr><tr><td><strong>Commission Implementing Regulation (EU) 2025/2160</strong></td><td>Risk management measures for the provision of non-qualified trust services (Article 19a(2) of eIDAS)</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="etsi-standards">ETSI Standards<a href="#etsi-standards" class="hash-link" aria-label="Direct link to ETSI Standards" title="Direct link to ETSI Standards" translate="no">​</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Standard</th><th>Topic</th></tr></thead><tbody><tr><td><strong><a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#etsi-standards">ETSI TS 119 472-1</a></strong></td><td>General requirements for electronic attestations of attributes</td></tr><tr><td><strong><a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#etsi-standards">ETSI TS 119 472-2</a></strong></td><td>Presentation requirements</td></tr><tr><td><strong><a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#etsi-standards">ETSI TS 119 472-3</a></strong></td><td>Issuance requirements</td></tr><tr><td><strong><a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#etsi-standards">ETSI TS 119 411-8</a></strong></td><td>Access Certificates</td></tr><tr><td><strong><a class="" href="/rowallet-blueprint/content/ecosystem-vision-and-fundamentals/standards/#etsi-standards">ETSI TS 119 475</a></strong></td><td>Registration Certificates</td></tr></tbody></table>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>Legal Disclaimer</div><div class="admonitionContent_BuS1"><p>This document reflects a systematic interpretation of the eIDAS framework
+and supports informed decision-making. It does not replace legal analysis
+for individual cases.</p></div></div></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rowallet-blueprint/content/ecosystem-concepts/trust/trust_eaa_issuance_presentation/"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">EAA</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rowallet-blueprint/content/ecosystem-concepts/trust/wallet-relying-party-authentication/"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Wallet Relying Party Authentication</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#overview" class="table-of-contents__link toc-highlight">Overview</a></li><li><a href="#qeaa-qualified-electronic-attestations-of-attributes" class="table-of-contents__link toc-highlight">QEAA: Qualified Electronic Attestations of Attributes</a><ul><li><a href="#when-qeaa-is-required" class="table-of-contents__link toc-highlight">When QEAA is Required</a></li><li><a href="#trust-model-for-qeaa" class="table-of-contents__link toc-highlight">Trust Model for QEAA</a></li><li><a href="#qeaa-providers" class="table-of-contents__link toc-highlight">QEAA Providers</a></li><li><a href="#liability-under-qeaa" class="table-of-contents__link toc-highlight">Liability under QEAA</a></li></ul></li><li><a href="#pub-eaa-public-electronic-attestations-of-attributes" class="table-of-contents__link toc-highlight">Pub-EAA: Public Electronic Attestations of Attributes</a><ul><li><a href="#when-pub-eaa-is-appropriate" class="table-of-contents__link toc-highlight">When Pub-EAA is Appropriate</a></li><li><a href="#trust-model-for-pub-eaa" class="table-of-contents__link toc-highlight">Trust Model for Pub-EAA</a></li><li><a href="#pub-eaa-providers" class="table-of-contents__link toc-highlight">Pub-EAA Providers</a></li><li><a href="#public-vs-qtsp-issuance" class="table-of-contents__link toc-highlight">Public vs. QTSP Issuance</a></li></ul></li><li><a href="#eu-catalogue-of-schemes-for-attestation" class="table-of-contents__link toc-highlight">EU Catalogue of Schemes for Attestation</a><ul><li><a href="#eu-catalogue-for-trust-validation" class="table-of-contents__link toc-highlight">EU Catalogue for Trust Validation</a></li></ul></li><li><a href="#trust-architecture" class="table-of-contents__link toc-highlight">Trust Architecture</a></li><li><a href="#during-qeaapub-eaa-issuance" class="table-of-contents__link toc-highlight">During QEAA/Pub-EAA Issuance</a><ul><li><a href="#qeaa-issuance" class="table-of-contents__link toc-highlight">QEAA Issuance</a></li><li><a href="#pub-eaa-issuance" class="table-of-contents__link toc-highlight">Pub-EAA Issuance</a></li></ul></li><li><a href="#during-qeaapub-eaa-presentation" class="table-of-contents__link toc-highlight">During QEAA/Pub-EAA Presentation</a><ul><li><a href="#trust-chain-validation" class="table-of-contents__link toc-highlight">Trust Chain Validation</a></li></ul></li><li><a href="#legal-effect-and-recognition" class="table-of-contents__link toc-highlight">Legal Effect and Recognition</a></li><li><a href="#use-cases" class="table-of-contents__link toc-highlight">Use Cases</a><ul><li><a href="#qeaa-use-cases" class="table-of-contents__link toc-highlight">QEAA Use Cases</a></li><li><a href="#pub-eaa-use-cases" class="table-of-contents__link toc-highlight">Pub-EAA Use Cases</a></li></ul></li><li><a href="#related-resources" class="table-of-contents__link toc-highlight">Related Resources</a></li><li><a href="#legal-references" class="table-of-contents__link toc-highlight">Legal References</a><ul><li><a href="#primary-regulation" class="table-of-contents__link toc-highlight">Primary Regulation</a></li><li><a href="#annexes-to-eidas" class="table-of-contents__link toc-highlight">Annexes to eIDAS</a></li><li><a href="#implementing-acts" class="table-of-contents__link toc-highlight">Implementing Acts</a></li><li><a href="#etsi-standards" class="table-of-contents__link toc-highlight">ETSI Standards</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 <a href="https://www.mai.gov.ro/">MAI-DGCTI</a><br>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></div></footer></div>
 </body>
 </html>
